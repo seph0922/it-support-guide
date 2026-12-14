@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>J-Support | Enterprise IT Troubleshooting & Field SOP Knowledge Base</title>
-  <meta name="description" content="J-Support — High-speed IT Support Troubleshooting Knowledge Base for Hardware, Software, Network (VPN, LAN, Wi-Fi, VLAN), and Security operations." />
+  <title>J-Support | Beginner-to-Pro IT Troubleshooting & Field SOP Knowledge Base</title>
+  <meta name="description" content="J-Support — High-contrast Black & Red IT Support Knowledge Base with beginner-friendly click-by-click steps for Hardware, Software, Network (VPN, LAN, Wi-Fi, VLAN), Printers & Peripherals, and Security." />
   <meta name="theme-color" content="#09090b" />
 
   <!-- OpenGraph / Social Deployment Meta for Vercel -->
   <meta property="og:title" content="J-Support | IT Troubleshooting & Field SOP Knowledge Base" />
-  <meta property="og:description" content="Interactive step-by-step IT troubleshooting runbooks with severity ratings, CLI commands, subnet/port cheat sheets, and ticket note generation." />
+  <meta property="og:description" content="Step-by-step IT troubleshooting runbooks for beginners and IT technicians. Includes click-by-click Admin CMD/PowerShell instructions, severity ratings, printer fixes, VLAN/VPN guides, and ticket worklog generation." />
   <meta property="og:type" content="website" />
 
-  <!-- Inline SVG Shield & Terminal Favicon (Zero External Asset Dependencies) -->
+  <!-- Inline Red & Black SVG Shield + Terminal Favicon (Zero External Asset Dependencies) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b'/%3E%3Cpath d='M32 8L12 16v15c0 13.8 8.5 26.6 20 31 11.5-4.4 20-17.2 20-31V16L32 8z' fill='%23dc2626'/%3E%3Cpath d='M22 26l6 6-6 6M31 38h11' stroke='%23ffffff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
 
   <!-- Tailwind CSS CDN -->
@@ -34,8 +34,8 @@
           },
           colors: {
             void: '#09090b',
-            carbon: '#111113',
-            surface: '#18181b',
+            carbon: '#121216',
+            surface: '#18181f',
             crimson: {
               400: '#f87171',
               500: '#ef4444',
@@ -71,13 +71,13 @@
     /* Subtle Technical Grid Background */
     .bg-tech-grid {
       background-image:
-        linear-gradient(to right, rgba(220, 38, 38, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(220, 38, 38, 0.045) 1px, transparent 1px);
+        linear-gradient(to right, rgba(239, 68, 68, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(239, 68, 68, 0.045) 1px, transparent 1px);
       background-size: 36px 36px;
     }
 
     /* Step Checkbox Strikethrough Transition */
-    .step-checkbox:checked + .step-label {
+    .step-checkbox:checked + .step-body .step-title-text {
       text-decoration: line-through;
       color: #71717a;
     }
@@ -103,16 +103,17 @@
   <!-- Toast Notification Stack -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- TOP NAVIGATION HEADER -->
-  <header class="sticky top-0 z-30 bg-void/90 backdrop-blur-xl border-b border-zinc-800/90 shadow-2xl shadow-black/70">
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION HEADER                                                 -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-30 bg-void/95 backdrop-blur-xl border-b border-crimson-900/40 shadow-2xl shadow-black/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3.5">
 
-        <!-- Brand Logo & Status -->
-        <div class="flex items-center justify-between">
+        <!-- Brand Logo & Mobile Quick Actions -->
+        <div class="flex items-center justify-between gap-3">
           <a href="#" onclick="resetAllFilters(); return false;" class="flex items-center gap-3 group focus:outline-none">
-            <div class="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-crimson-600 to-crimson-900 border border-crimson-500/40 shadow-lg shadow-crimson-950/60 group-hover:scale-105 transition-transform">
-              <!-- Custom Shield + Terminal SVG Icon -->
+            <div class="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-crimson-600 to-crimson-950 border border-crimson-500/50 shadow-lg shadow-crimson-950/70 group-hover:scale-105 transition-transform">
               <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                 <polyline points="8.5 10.5 11 13 8.5 15.5" />
@@ -128,17 +129,21 @@
                 <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
                   J-<span class="text-crimson-500">Support</span>
                 </span>
-                <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold uppercase tracking-wider bg-crimson-950/80 text-crimson-400 border border-crimson-800/60">
-                  NOC / Tier 1–3
+                <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold uppercase tracking-wider bg-crimson-950/90 text-crimson-400 border border-crimson-800/70">
+                  Beginner &rarr; Pro SOPs
                 </span>
               </div>
-              <p class="text-xs text-zinc-400">Hardware • Software • VPN / LAN / Wi-Fi / VLAN</p>
+              <p class="text-xs text-zinc-400">Hardware • Software • Network • Printers • Security</p>
             </div>
           </a>
 
-          <!-- Mobile Quick Action Trigger -->
-          <div class="flex lg:hidden items-center gap-1.5">
-            <button onclick="openCheatSheetModal()" title="CLI & Network Cheat Sheet" class="p-2.5 rounded-xl bg-surface hover:bg-zinc-800 border border-zinc-800 text-zinc-200 transition">
+          <!-- Mobile / Tablet Quick Action Buttons -->
+          <div class="flex xl:hidden items-center gap-1.5">
+            <button onclick="openBeginnerGuideModal()" title="Beginner Basics & How-To Guide" class="px-2.5 py-2 rounded-xl bg-crimson-950/80 hover:bg-crimson-900 border border-crimson-700/70 text-xs font-bold text-crimson-300 flex items-center gap-1.5 transition">
+              <svg class="w-4 h-4 text-crimson-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span class="hidden sm:inline">Beginner Guide</span>
+            </button>
+            <button onclick="openCheatSheetModal()" title="CLI, Ports & Subnet Cheat Sheet" class="p-2.5 rounded-xl bg-surface hover:bg-zinc-800 border border-zinc-800 text-zinc-200 transition">
               <svg class="w-4 h-4 text-crimson-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
             </button>
             <button onclick="openAddSopModal()" title="Add Custom SOP" class="p-2.5 rounded-xl bg-crimson-600 hover:bg-crimson-500 text-white font-semibold transition">
@@ -160,11 +165,11 @@
               id="search-input"
               type="text"
               autocomplete="off"
-              placeholder="Search BSOD, VLAN, VPN, No POST, DNS, 0x80070002, Outlook..."
+              placeholder="Search Printer Offline, BSOD, VLAN, VPN, No POST, DNS, Outlook..."
               class="w-full pl-10 pr-20 py-2.5 bg-carbon border border-zinc-800 focus:border-crimson-500 focus:ring-2 focus:ring-crimson-500/20 rounded-xl text-sm text-zinc-100 placeholder-zinc-500 outline-none transition-all"
             />
             <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center gap-1.5">
-              <button id="clear-search-btn" onclick="clearSearch()" class="hidden text-xs text-zinc-400 hover:text-white px-1.5 py-0.5 rounded bg-zinc-800">
+              <button id="clear-search-btn" onclick="clearSearch()" class="hidden text-xs text-zinc-300 hover:text-white px-2 py-0.5 rounded bg-zinc-800 hover:bg-crimson-600 transition">
                 Clear
               </button>
               <kbd class="hidden sm:inline-block px-2 py-0.5 text-[11px] font-mono text-zinc-400 bg-surface border border-zinc-700/80 rounded-md">
@@ -175,7 +180,19 @@
         </div>
 
         <!-- Desktop Utility Action Buttons -->
-        <div class="hidden lg:flex items-center gap-2">
+        <div class="hidden xl:flex items-center gap-2">
+          <button
+            onclick="openBeginnerGuideModal()"
+            class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-crimson-950/80 hover:bg-crimson-900/90 border border-crimson-700/70 text-xs font-bold text-crimson-200 shadow-lg shadow-crimson-950/40 transition-all"
+          >
+            <svg class="w-4 h-4 text-crimson-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            Beginner Basics Guide
+          </button>
+
           <button
             onclick="openCheatSheetModal()"
             class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-surface hover:bg-zinc-800/90 border border-zinc-800 hover:border-crimson-500/50 text-xs font-semibold text-zinc-200 transition-all"
@@ -189,25 +206,26 @@
 
           <button
             onclick="openBackupModal()"
-            class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-surface hover:bg-zinc-800/90 border border-zinc-800 hover:border-zinc-700 text-xs font-semibold text-zinc-300 transition-all"
+            class="inline-flex items-center gap-2 px-3 py-2.5 rounded-xl bg-surface hover:bg-zinc-800/90 border border-zinc-800 hover:border-zinc-700 text-xs font-semibold text-zinc-300 transition-all"
+            title="Export or Import JSON Backup"
           >
             <svg class="w-4 h-4 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
               <polyline points="7 10 12 15 17 10"></polyline>
               <line x1="12" y1="15" x2="12" y2="3"></line>
             </svg>
-            Backup / Restore
+            Backup
           </button>
 
           <button
             onclick="openAddSopModal()"
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-crimson-600 hover:bg-crimson-500 text-xs font-bold text-white shadow-lg shadow-crimson-950/60 border border-crimson-500/40 transition-all"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-crimson-600 hover:bg-crimson-500 text-xs font-bold text-white shadow-lg shadow-crimson-950/70 border border-crimson-500/50 transition-all"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <line x1="12" y1="5" x2="12" y2="19"></line>
               <line x1="5" y1="12" x2="19" y2="12"></line>
             </svg>
-            Add SOP Guide
+            + Add SOP
           </button>
         </div>
 
@@ -215,12 +233,50 @@
     </div>
   </header>
 
-  <!-- MAIN CONTENT CONTAINER -->
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT CONTAINER                                                -->
+  <!-- ===================================================================== -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- BEGINNER BANNER & MODE TOGGLE -->
+    <section class="bg-gradient-to-r from-crimson-950/70 via-carbon to-carbon border border-crimson-800/50 rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl shadow-black/50">
+      <div class="flex items-start sm:items-center gap-3.5">
+        <div class="w-10 h-10 rounded-xl bg-crimson-600/20 border border-crimson-500/40 flex items-center justify-center text-crimson-400 shrink-0 mt-0.5 sm:mt-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-sm sm:text-base font-extrabold text-white">Self-Guided IT Troubleshooting &amp; Step-by-Step Repair Hub</h1>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase bg-emerald-950/90 text-emerald-400 border border-emerald-700/60">
+              No Tech Experience Needed
+            </span>
+          </div>
+          <p class="text-xs text-zinc-300 mt-1 leading-relaxed">
+            New to IT? Every guide includes exact click-by-click instructions on how to open <strong>Admin CMD</strong>, <strong>Admin PowerShell</strong>, <strong>Services</strong>, and <strong>Device Manager</strong> safely on your own.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+        <button
+          onclick="openBeginnerGuideModal()"
+          class="px-3.5 py-2 rounded-xl bg-void hover:bg-zinc-900 border border-crimson-600/60 text-xs font-bold text-crimson-300 transition"
+        >
+          How to Open Admin Tools &rarr;
+        </button>
+
+        <!-- Beginner Mode Toggle Switch -->
+        <label class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-surface border border-zinc-800 cursor-pointer select-none">
+          <input id="beginner-mode-toggle" type="checkbox" checked onchange="toggleBeginnerMode(this.checked)" class="sr-only peer" />
+          <div class="relative w-9 h-5 bg-zinc-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-crimson-600"></div>
+          <span class="text-xs font-semibold text-zinc-200">Click-by-Click Paths: <strong id="beginner-mode-label" class="text-crimson-400">ON</strong></span>
+        </label>
+      </div>
+    </section>
 
     <!-- TELEMETRY / STATS BAR -->
     <section class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-      <div class="bg-carbon/90 border border-zinc-800/90 rounded-2xl p-3.5 flex items-center justify-between">
+      <div onclick="setSeverityFilter('All')" class="cursor-pointer bg-carbon/90 hover:border-zinc-700 border border-zinc-800/90 rounded-2xl p-3.5 flex items-center justify-between transition">
         <div>
           <p class="text-[11px] font-mono uppercase tracking-wider text-zinc-400">Total Runbooks</p>
           <p id="stat-total" class="text-2xl font-extrabold text-white mt-0.5">0</p>
@@ -230,52 +286,52 @@
         </div>
       </div>
 
-      <div onclick="setSeverityFilter('High')" class="cursor-pointer bg-carbon/90 hover:border-crimson-600/60 border border-zinc-800/90 rounded-2xl p-3.5 flex items-center justify-between transition">
+      <div onclick="setSeverityFilter('High')" class="cursor-pointer bg-carbon/90 hover:border-crimson-600/70 border border-zinc-800/90 rounded-2xl p-3.5 flex items-center justify-between transition">
         <div>
           <p class="text-[11px] font-mono uppercase tracking-wider text-crimson-400">High Severity</p>
           <p id="stat-high" class="text-2xl font-extrabold text-crimson-500 mt-0.5">0</p>
         </div>
-        <div class="w-9 h-9 rounded-xl bg-crimson-950/60 border border-crimson-800/50 flex items-center justify-center text-crimson-500">
+        <div class="w-9 h-9 rounded-xl bg-crimson-950/70 border border-crimson-800/60 flex items-center justify-center text-crimson-500">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
         </div>
       </div>
 
-      <div onclick="setSeverityFilter('Medium')" class="cursor-pointer bg-carbon/90 hover:border-amber-500/50 border border-zinc-800/90 rounded-2xl p-3.5 flex items-center justify-between transition">
+      <div onclick="setSeverityFilter('Medium')" class="cursor-pointer bg-carbon/90 hover:border-amber-500/60 border border-zinc-800/90 rounded-2xl p-3.5 flex items-center justify-between transition">
         <div>
           <p class="text-[11px] font-mono uppercase tracking-wider text-amber-400">Medium Severity</p>
           <p id="stat-medium" class="text-2xl font-extrabold text-amber-400 mt-0.5">0</p>
         </div>
-        <div class="w-9 h-9 rounded-xl bg-amber-950/40 border border-amber-800/40 flex items-center justify-center text-amber-400">
+        <div class="w-9 h-9 rounded-xl bg-amber-950/50 border border-amber-800/50 flex items-center justify-center text-amber-400">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
         </div>
       </div>
 
-      <div onclick="setSeverityFilter('Low')" class="cursor-pointer bg-carbon/90 hover:border-emerald-500/50 border border-zinc-800/90 rounded-2xl p-3.5 flex items-center justify-between transition">
+      <div onclick="setSeverityFilter('Low')" class="cursor-pointer bg-carbon/90 hover:border-emerald-500/60 border border-zinc-800/90 rounded-2xl p-3.5 flex items-center justify-between transition">
         <div>
-          <p class="text-[11px] font-mono uppercase tracking-wider text-emerald-400">Low Severity</p>
+          <p class="text-[11px] font-mono uppercase tracking-wider text-emerald-400">Low (Beginner Safe)</p>
           <p id="stat-low" class="text-2xl font-extrabold text-emerald-400 mt-0.5">0</p>
         </div>
-        <div class="w-9 h-9 rounded-xl bg-emerald-950/40 border border-emerald-800/40 flex items-center justify-center text-emerald-400">
+        <div class="w-9 h-9 rounded-xl bg-emerald-950/50 border border-emerald-800/50 flex items-center justify-center text-emerald-400">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
         </div>
       </div>
     </section>
 
     <!-- FILTER CONTROL PANEL (CATEGORIES, SEVERITY & QUICK TAGS) -->
-    <section class="bg-carbon/95 border border-zinc-800/90 rounded-2xl p-4 sm:p-5 space-y-4 shadow-xl shadow-black/40">
+    <section class="bg-carbon/95 border border-zinc-800/90 rounded-2xl p-4 sm:p-5 space-y-4 shadow-xl shadow-black/50">
 
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
         <!-- Category Selector Tabs -->
-        <div class="space-y-1.5">
-          <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 block">Domain / Category</span>
+        <div class="space-y-2 flex-1">
+          <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-400 block">1. Choose Problem Domain / Category</span>
           <div id="category-tabs" class="flex flex-wrap gap-2">
             <!-- Populated dynamically by JS -->
           </div>
         </div>
 
         <!-- Severity Rating Filter Pills -->
-        <div class="space-y-1.5">
-          <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 block">Incident Severity Rating</span>
+        <div class="space-y-2 shrink-0">
+          <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-400 block">2. Filter by Severity Rating</span>
           <div id="severity-pills" class="flex flex-wrap gap-2">
             <!-- Populated dynamically by JS -->
           </div>
@@ -284,7 +340,7 @@
 
       <!-- Quick-Filter Tag Chips -->
       <div class="pt-3 border-t border-zinc-800/80 flex flex-wrap items-center gap-2">
-        <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 mr-1">Quick Tags:</span>
+        <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 mr-1">Popular Issues:</span>
         <div id="quick-tags" class="flex flex-wrap gap-1.5">
           <!-- Populated dynamically by JS -->
         </div>
@@ -295,7 +351,7 @@
     <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400">
       <p id="results-summary">Showing all troubleshooting guides</p>
       <div class="flex items-center gap-3">
-        <button onclick="openBackupModal()" class="lg:hidden text-zinc-400 hover:text-crimson-400 underline">Backup / Restore JSON</button>
+        <button onclick="openBackupModal()" class="xl:hidden text-zinc-400 hover:text-crimson-400 underline">Backup / Restore JSON</button>
         <button id="reset-filters-btn" onclick="resetAllFilters()" class="hidden text-crimson-400 hover:text-crimson-300 font-semibold transition">
           Reset all filters &times;
         </button>
@@ -307,7 +363,7 @@
       <!-- Populated dynamically by JS -->
     </section>
 
-    <!-- EMPTY STATE (When Search/Filters Return 0 Results) -->
+    <!-- EMPTY STATE -->
     <section id="empty-state" class="hidden bg-carbon border border-zinc-800 rounded-2xl p-10 text-center space-y-4">
       <div class="w-14 h-14 mx-auto rounded-2xl bg-crimson-950/60 border border-crimson-800/50 flex items-center justify-center text-crimson-500">
         <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -317,14 +373,14 @@
       </div>
       <div class="space-y-1">
         <h3 class="text-lg font-bold text-white">No matching troubleshooting SOPs found</h3>
-        <p class="text-sm text-zinc-400 max-w-md mx-auto">Try searching with broader keywords (e.g., DNS, VLAN, BSOD, VPN, Printer) or create a custom SOP for this issue.</p>
+        <p class="text-sm text-zinc-400 max-w-md mx-auto">Try searching with simpler keywords (e.g., Printer, Wi-Fi, VPN, BSOD, Sound, Monitor) or add your own custom fix guide.</p>
       </div>
       <div class="flex items-center justify-center gap-3 pt-2">
         <button onclick="resetAllFilters()" class="px-4 py-2 rounded-xl bg-surface hover:bg-zinc-800 border border-zinc-700 text-xs font-semibold text-zinc-200 transition">
           Reset Filters
         </button>
         <button onclick="openAddSopModal()" class="px-4 py-2 rounded-xl bg-crimson-600 hover:bg-crimson-500 text-xs font-bold text-white transition">
-          + Create Custom SOP
+          + Add Custom SOP
         </button>
       </div>
     </section>
@@ -332,11 +388,11 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="border-t border-zinc-800/90 bg-void/90 mt-12">
+  <footer class="border-t border-zinc-800/90 bg-void/95 mt-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
       <div class="flex items-center gap-2">
         <span class="w-2 h-2 rounded-full bg-crimson-500"></span>
-        <span><strong class="text-zinc-300">J-Support</strong> IT Operations &amp; Troubleshooting Runbook</span>
+        <span><strong class="text-zinc-300">J-Support</strong> Self-Guided IT Support &amp; Troubleshooting Runbook</span>
       </div>
       <div class="flex flex-wrap items-center justify-center gap-4 font-mono text-[11px]">
         <span>Shortcuts: <kbd class="px-1.5 py-0.5 bg-surface border border-zinc-800 rounded text-zinc-300">/</kbd> Search</span>
@@ -347,9 +403,36 @@
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 1: INTERACTIVE SOP TROUBLESHOOTING & TICKET NOTE WORKSPACE      -->
+  <!-- MODAL 1: BEGINNER BASICS & HOW TO OPEN ADMIN TOOLS GUIDE              -->
   <!-- ===================================================================== -->
-  <div id="sop-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto">
+  <div id="beginner-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto">
+    <div class="relative w-full max-w-4xl bg-carbon border border-crimson-800/60 rounded-2xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+
+      <div class="px-5 sm:px-6 py-4 bg-void border-b border-zinc-800 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-crimson-600/20 border border-crimson-500/40 flex items-center justify-center text-crimson-400">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-white">Beginner Basics: How to Open Windows Admin Tools</h2>
+            <p class="text-xs text-zinc-400">Follow these exact keyboard &amp; mouse steps before running any troubleshooting fix</p>
+          </div>
+        </div>
+        <button onclick="closeBeginnerGuideModal()" class="p-2 rounded-xl bg-surface hover:bg-zinc-800 border border-zinc-700 text-zinc-400 hover:text-white transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div id="beginner-guide-content" class="p-5 sm:p-6 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: INTERACTIVE SOP TROUBLESHOOTING & TICKET NOTE WORKSPACE      -->
+  <!-- ===================================================================== -->
+  <div id="sop-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto">
     <div class="relative w-full max-w-4xl bg-carbon border border-zinc-800 rounded-2xl shadow-2xl shadow-black overflow-hidden my-auto max-h-[92vh] flex flex-col">
 
       <!-- Modal Header -->
@@ -369,20 +452,20 @@
       </div>
 
       <!-- Modal Body (Scrollable) -->
-      <div class="p-5 sm:p-6 overflow-y-auto space-y-6">
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-5">
 
         <!-- Metadata Strip -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-void/80 border border-zinc-800/90 rounded-xl p-3.5 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-void/90 border border-zinc-800/90 rounded-xl p-3.5 text-xs">
           <div>
-            <span class="text-zinc-500 font-mono uppercase block text-[10px]">Est. Resolution Time</span>
+            <span class="text-zinc-500 font-mono uppercase block text-[10px]">Est. Fix Time</span>
             <span id="modal-time" class="text-zinc-200 font-semibold mt-0.5 block"></span>
           </div>
           <div>
-            <span class="text-zinc-500 font-mono uppercase block text-[10px]">Required Tools / Access</span>
+            <span class="text-zinc-500 font-mono uppercase block text-[10px]">Tools / Window Needed</span>
             <span id="modal-tools" class="text-zinc-200 font-semibold mt-0.5 block"></span>
           </div>
           <div>
-            <span class="text-zinc-500 font-mono uppercase block text-[10px]">Checklist Progress</span>
+            <span class="text-zinc-500 font-mono uppercase block text-[10px]">Your Repair Progress</span>
             <div class="flex items-center gap-2 mt-1">
               <div class="flex-1 h-2 bg-zinc-800 rounded-full overflow-hidden">
                 <div id="modal-progress-bar" class="h-full bg-crimson-600 transition-all duration-300" style="width: 0%"></div>
@@ -392,31 +475,58 @@
           </div>
         </div>
 
+        <!-- Safety & Quick Check Callout -->
+        <div class="bg-emerald-950/30 border border-emerald-700/40 rounded-xl p-4 flex items-start gap-3">
+          <div class="w-7 h-7 rounded-lg bg-emerald-900/60 border border-emerald-600/40 flex items-center justify-center text-emerald-400 shrink-0 mt-0.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div class="space-y-1">
+            <h3 class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-bold">What to Check First (Safe Beginner Quick Checks)</h3>
+            <p id="modal-quickcheck" class="text-xs sm:text-sm text-zinc-200 leading-relaxed"></p>
+          </div>
+        </div>
+
         <!-- Symptoms & Root Cause -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="bg-surface/70 border border-zinc-800 rounded-xl p-4 space-y-1.5">
-            <h3 class="text-xs font-mono uppercase tracking-wider text-crimson-400 font-bold">Observed Symptoms</h3>
-            <p id="modal-symptoms" class="text-sm text-zinc-300 leading-relaxed"></p>
+          <div class="bg-surface/80 border border-zinc-800 rounded-xl p-4 space-y-1.5">
+            <h3 class="text-xs font-mono uppercase tracking-wider text-crimson-400 font-bold">What You Will See (Symptoms)</h3>
+            <p id="modal-symptoms" class="text-xs sm:text-sm text-zinc-300 leading-relaxed"></p>
           </div>
-          <div class="bg-surface/70 border border-zinc-800 rounded-xl p-4 space-y-1.5">
-            <h3 class="text-xs font-mono uppercase tracking-wider text-amber-400 font-bold">Common Root Causes</h3>
-            <p id="modal-causes" class="text-sm text-zinc-300 leading-relaxed"></p>
+          <div class="bg-surface/80 border border-zinc-800 rounded-xl p-4 space-y-1.5">
+            <h3 class="text-xs font-mono uppercase tracking-wider text-amber-400 font-bold">Why This Happens (Root Causes)</h3>
+            <p id="modal-causes" class="text-xs sm:text-sm text-zinc-300 leading-relaxed"></p>
           </div>
         </div>
 
         <!-- Interactive Step-by-Step Troubleshooting Checklist -->
         <div class="space-y-3">
-          <div class="flex items-center justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="text-sm font-bold uppercase tracking-wider text-white flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-crimson-500"></span>
-              Step-by-Step Resolution Procedure
+              Step-by-Step Fix Instructions (Check Each Box as You Go)
             </h3>
-            <button onclick="resetChecklist()" class="text-xs text-zinc-400 hover:text-crimson-400 font-mono transition">
-              Reset Checkboxes
-            </button>
+            <div class="flex items-center gap-3">
+              <button onclick="openBeginnerGuideModal()" class="text-xs text-crimson-400 hover:text-crimson-300 underline font-medium">
+                Need help opening Admin CMD/PowerShell?
+              </button>
+              <button onclick="resetChecklist()" class="text-xs text-zinc-400 hover:text-white font-mono transition">
+                Reset Boxes
+              </button>
+            </div>
           </div>
-          <div id="modal-steps-list" class="space-y-2.5">
+          <div id="modal-steps-list" class="space-y-3">
             <!-- Steps populated by JS -->
+          </div>
+        </div>
+
+        <!-- When to Escalate / Hardware Replacement Warning -->
+        <div class="bg-crimson-950/35 border border-crimson-700/50 rounded-xl p-4 flex items-start gap-3">
+          <div class="w-7 h-7 rounded-lg bg-crimson-900/60 border border-crimson-600/50 flex items-center justify-center text-crimson-400 shrink-0 mt-0.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div class="space-y-1">
+            <h3 class="text-xs font-mono uppercase tracking-wider text-crimson-400 font-bold">When to Stop &amp; Escalate / Replace Hardware</h3>
+            <p id="modal-escalate" class="text-xs sm:text-sm text-zinc-200 leading-relaxed"></p>
           </div>
         </div>
 
@@ -425,7 +535,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h3 class="text-xs font-mono uppercase tracking-wider text-crimson-400 font-bold">IT Ticket Worklog / Resolution Note Generator</h3>
-              <p class="text-xs text-zinc-400">Auto-compiles checked steps for Jira, ServiceNow, Zendesk, or Freshdesk.</p>
+              <p class="text-xs text-zinc-400">Automatically compiles checked steps so you can paste into Jira, ServiceNow, Zendesk, or Freshdesk.</p>
             </div>
             <div class="flex items-center gap-2">
               <select id="ticket-status-select" onchange="updateTicketNotePreview()" class="bg-surface border border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 outline-none focus:border-crimson-500">
@@ -445,7 +555,7 @@
             id="ticket-tech-note"
             type="text"
             oninput="updateTicketNotePreview()"
-            placeholder="Optional: Add technician remarks (e.g., Replaced faulty Cat6 patch cable on port Gi1/0/14)..."
+            placeholder="Optional: Add technician remarks (e.g., Cleared print spooler and assigned static IP 192.168.1.55)..."
             class="w-full px-3 py-2 bg-surface border border-zinc-800 focus:border-crimson-500 rounded-lg text-xs text-zinc-200 placeholder-zinc-500 outline-none"
           />
 
@@ -457,9 +567,9 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 2: CLI, CISCO VLAN, PORTS & SUBNET CHEAT SHEET                  -->
+  <!-- MODAL 3: CLI, CISCO VLAN, PORTS & SUBNET CHEAT SHEET                  -->
   <!-- ===================================================================== -->
-  <div id="cheatsheet-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto">
+  <div id="cheatsheet-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto">
     <div class="relative w-full max-w-4xl bg-carbon border border-zinc-800 rounded-2xl shadow-2xl overflow-hidden my-auto max-h-[90vh] flex flex-col">
 
       <div class="px-5 sm:px-6 py-4 bg-void border-b border-zinc-800 flex items-center justify-between">
@@ -469,7 +579,7 @@
           </div>
           <div>
             <h2 class="text-base sm:text-lg font-extrabold text-white">IT Technician CLI, Port &amp; Subnet Reference</h2>
-            <p class="text-xs text-zinc-400">Click any command to copy immediately to clipboard</p>
+            <p class="text-xs text-zinc-400">Click any command to copy immediately to your clipboard</p>
           </div>
         </div>
         <button onclick="closeCheatSheetModal()" class="p-2 rounded-xl bg-surface hover:bg-zinc-800 border border-zinc-700 text-zinc-400 hover:text-white transition">
@@ -500,14 +610,14 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 3: ADD NEW CUSTOM SOP GUIDE                                     -->
+  <!-- MODAL 4: ADD NEW CUSTOM SOP GUIDE                                     -->
   <!-- ===================================================================== -->
-  <div id="add-sop-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto">
+  <div id="add-sop-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto">
     <div class="relative w-full max-w-2xl bg-carbon border border-zinc-800 rounded-2xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
 
       <div class="px-5 py-4 bg-void border-b border-zinc-800 flex items-center justify-between">
         <div>
-          <h2 class="text-lg font-extrabold text-white">Create Custom IT Troubleshooting SOP</h2>
+          <h2 class="text-lg font-extrabold text-white">Add Custom IT Troubleshooting SOP</h2>
           <p class="text-xs text-zinc-400">Saved locally in your browser &amp; exportable via JSON</p>
         </div>
         <button onclick="closeAddSopModal()" class="p-2 rounded-xl bg-surface hover:bg-zinc-800 border border-zinc-700 text-zinc-400 hover:text-white">
@@ -518,7 +628,7 @@
       <form id="add-sop-form" onsubmit="handleCreateSop(event)" class="p-5 overflow-y-auto space-y-4 text-sm">
         <div>
           <label class="block text-xs font-mono uppercase text-zinc-400 mb-1">Problem Title *</label>
-          <input required name="title" type="text" placeholder="e.g., Cisco AnyConnect VPN Stuck at 'Establishing VPN Session'" class="w-full px-3.5 py-2.5 bg-void border border-zinc-800 focus:border-crimson-500 rounded-xl text-zinc-100 outline-none" />
+          <input required name="title" type="text" placeholder="e.g., Zebra Label Printer Not Printing Barcodes" class="w-full px-3.5 py-2.5 bg-void border border-zinc-800 focus:border-crimson-500 rounded-xl text-zinc-100 outline-none" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -528,47 +638,59 @@
               <option value="Hardware">Hardware</option>
               <option value="Software">Software</option>
               <option value="Network">Network (VPN/LAN/Wi-Fi/VLAN)</option>
-              <option value="Other">Other (Security/Printers/AD)</option>
+              <option value="Printers & Peripherals">Printers &amp; Peripherals</option>
+              <option value="Other">Other (Security/AD/MFA)</option>
             </select>
           </div>
           <div>
             <label class="block text-xs font-mono uppercase text-zinc-400 mb-1">Severity Rating *</label>
             <select name="severity" class="w-full px-3 py-2.5 bg-void border border-zinc-800 focus:border-crimson-500 rounded-xl text-zinc-100 outline-none">
-              <option value="Low">Low</option>
+              <option value="Low">Low (Beginner Safe)</option>
               <option value="Medium" selected>Medium</option>
               <option value="High">High</option>
             </select>
           </div>
           <div>
             <label class="block text-xs font-mono uppercase text-zinc-400 mb-1">Est. Time *</label>
-            <input required name="estTime" type="text" value="15–25 mins" class="w-full px-3 py-2.5 bg-void border border-zinc-800 focus:border-crimson-500 rounded-xl text-zinc-100 outline-none" />
+            <input required name="estTime" type="text" value="15–20 mins" class="w-full px-3.5 py-2.5 bg-void border border-zinc-800 focus:border-crimson-500 rounded-xl text-zinc-100 outline-none" />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-mono uppercase text-zinc-400 mb-1">Tags (comma-separated)</label>
-            <input name="tags" type="text" placeholder="VPN, TLS, Firewall, MTU" class="w-full px-3.5 py-2 bg-void border border-zinc-800 focus:border-crimson-500 rounded-xl text-zinc-100 outline-none" />
+            <input name="tags" type="text" placeholder="Printer, USB, Driver, Spooler" class="w-full px-3.5 py-2 bg-void border border-zinc-800 focus:border-crimson-500 rounded-xl text-zinc-100 outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-mono uppercase text-zinc-400 mb-1">Tools / Permissions Required</label>
-            <input name="tools" type="text" placeholder="Local Admin, PowerShell, Firewall Access" class="w-full px-3.5 py-2 bg-void border border-zinc-800 focus:border-crimson-500 rounded-xl text-zinc-100 outline-none" />
+            <label class="block text-xs font-mono uppercase text-zinc-400 mb-1">Tools / Windows Needed</label>
+            <input name="tools" type="text" placeholder="Command Prompt (Admin), Control Panel" class="w-full px-3.5 py-2 bg-void border border-zinc-800 focus:border-crimson-500 rounded-xl text-zinc-100 outline-none" />
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-mono uppercase text-zinc-400 mb-1">Symptoms *</label>
-          <textarea required name="symptoms" rows="2" placeholder="Describe error codes, user impact, and behavior..." class="w-full px-3.5 py-2 bg-void border border-zinc-800 focus:border-crimson-500 rounded-xl text-zinc-100 outline-none"></textarea>
+          <label class="block text-xs font-mono uppercase text-zinc-400 mb-1">What to Check First (Safe Beginner Quick Check)</label>
+          <input name="quickCheck" type="text" placeholder="Check power cable, paper tray, and restart the device before changing settings." class="w-full px-3.5 py-2 bg-void border border-zinc-800 focus:border-crimson-500 rounded-xl text-zinc-100 outline-none" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-mono uppercase text-zinc-400 mb-1">Symptoms *</label>
+            <textarea required name="symptoms" rows="2" placeholder="Describe error codes, user impact, and behavior..." class="w-full px-3.5 py-2 bg-void border border-zinc-800 focus:border-crimson-500 rounded-xl text-zinc-100 outline-none"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-mono uppercase text-zinc-400 mb-1">Root Causes *</label>
+            <textarea required name="causes" rows="2" placeholder="Underlying hardware, OS, or network causes..." class="w-full px-3.5 py-2 bg-void border border-zinc-800 focus:border-crimson-500 rounded-xl text-zinc-100 outline-none"></textarea>
+          </div>
         </div>
 
         <div>
-          <label class="block text-xs font-mono uppercase text-zinc-400 mb-1">Common Root Causes *</label>
-          <textarea required name="causes" rows="2" placeholder="Underlying hardware, OS, or network causes..." class="w-full px-3.5 py-2 bg-void border border-zinc-800 focus:border-crimson-500 rounded-xl text-zinc-100 outline-none"></textarea>
+          <label class="block text-xs font-mono uppercase text-zinc-400 mb-1">Step-by-Step Instructions (One step per line; wrap commands in backticks `like this`) *</label>
+          <textarea required name="steps" rows="5" placeholder="Open Command Prompt as Admin (Press Windows Key, type cmd, click Run as administrator) and run `net stop spooler`&#10;Clear stuck files with `del /Q /F /S %systemroot%\System32\spool\PRINTERS\*.*`&#10;Restart the print service by running `net start spooler`" class="w-full px-3.5 py-2 bg-void border border-zinc-800 focus:border-crimson-500 rounded-xl font-mono text-xs text-zinc-100 outline-none"></textarea>
         </div>
 
         <div>
-          <label class="block text-xs font-mono uppercase text-zinc-400 mb-1">Troubleshooting Steps (One step per line; wrap CLI commands in backticks `like this`) *</label>
-          <textarea required name="steps" rows="5" placeholder="Verify internet connectivity using `ping 8.8.8.8`&#10;Flush local DNS cache with `ipconfig /flushdns`&#10;Restart the VPN service or reset the virtual TAP adapter" class="w-full px-3.5 py-2 bg-void border border-zinc-800 focus:border-crimson-500 rounded-xl font-mono text-xs text-zinc-100 outline-none"></textarea>
+          <label class="block text-xs font-mono uppercase text-zinc-400 mb-1">When to Escalate / Replace Hardware</label>
+          <input name="escalate" type="text" placeholder="If the issue persists after driver reinstall and cable swap, escalate to Tier 2 or replace the unit." class="w-full px-3.5 py-2 bg-void border border-zinc-800 focus:border-crimson-500 rounded-xl text-zinc-100 outline-none" />
         </div>
 
         <div class="pt-2 flex items-center justify-end gap-3 border-t border-zinc-800">
@@ -580,9 +702,9 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 4: JSON BACKUP / RESTORE / FACTORY RESET                        -->
+  <!-- MODAL 5: JSON BACKUP / RESTORE / FACTORY RESET                        -->
   <!-- ===================================================================== -->
-  <div id="backup-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+  <div id="backup-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
     <div class="relative w-full max-w-lg bg-carbon border border-zinc-800 rounded-2xl shadow-2xl p-6 space-y-5">
       <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
         <h2 class="text-lg font-extrabold text-white">Knowledge Base Backup &amp; Portability</h2>
@@ -601,7 +723,7 @@
         </label>
       </div>
       <div class="pt-3 border-t border-zinc-800 flex items-center justify-between">
-        <span class="text-[11px] text-zinc-500">Restore original 21 built-in SOPs:</span>
+        <span class="text-[11px] text-zinc-500">Restore original 29 built-in SOPs:</span>
         <button onclick="resetToDefaultKnowledgeBase()" class="text-xs font-semibold text-crimson-400 hover:text-crimson-300 underline">
           Factory Reset SOPs
         </button>
@@ -610,388 +732,1282 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT APPLICATION LOGIC & FIELD-TESTED IT KNOWLEDGE BASE         -->
+  <!-- JAVASCRIPT APPLICATION LOGIC & 29 BEGINNER-TO-PRO IT RUNBOOKS         -->
   <!-- ===================================================================== -->
   <script>
-    const STORAGE_KEY = 'jsupport_kb_v1';
+    const STORAGE_KEY = 'jsupport_kb_v2';
 
-    // Comprehensive 21-item IT Support Knowledge Base covering Hardware, Software, Network (VPN/LAN/Wi-Fi/VLAN), and Security/Other
+    // Beginner Click-by-Click Reference Cards for Windows Admin Tools
+    const BEGINNER_HOWTO_CARDS = [
+      {
+        title: '1. Open Command Prompt (CMD) as Administrator',
+        badge: 'Most Used Tool',
+        shortcut: 'Win Key -> type cmd -> Run as administrator',
+        steps: [
+          'Press the <strong>Windows Key</strong> on your keyboard (or click the Start icon on the bottom taskbar).',
+          'Type <code class="text-crimson-400 font-mono">cmd</code> (do not press Enter yet).',
+          'Look on the right side of the search menu and click <strong>Run as administrator</strong>.',
+          'When the User Account Control (UAC) popup asks <em>"Do you want to allow this app to make changes?"</em>, click <strong>Yes</strong>.',
+          'Confirm the black window title bar says <strong>Administrator: Command Prompt</strong>.'
+        ]
+      },
+      {
+        title: '2. Open Windows PowerShell as Administrator',
+        badge: 'Advanced / Network',
+        shortcut: 'Win + X -> Terminal (Admin) / PowerShell (Admin)',
+        steps: [
+          'Right-click the <strong>Windows Start button</strong> in the bottom-left corner (or press <kbd class="px-1.5 py-0.5 bg-void border border-zinc-700 rounded text-[11px]">Win + X</kbd>).',
+          'In the menu that pops up, click <strong>Terminal (Admin)</strong> or <strong>Windows PowerShell (Admin)</strong>.',
+          'Click <strong>Yes</strong> on the permission popup window.',
+          'A blue or black window with <code class="text-crimson-400 font-mono">PS C:\\Windows\\System32&gt;</code> will open ready for commands.'
+        ]
+      },
+      {
+        title: '3. Open Device Manager (Fix Drivers, USB, Wi-Fi, Audio)',
+        badge: 'Hardware & Drivers',
+        shortcut: 'Win + X -> Device Manager',
+        steps: [
+          'Press <kbd class="px-1.5 py-0.5 bg-void border border-zinc-700 rounded text-[11px]">Win + X</kbd> on your keyboard (or right-click the Start button).',
+          'Click <strong>Device Manager</strong> from the list.',
+          'Look for any device with a <strong>yellow triangle exclamation mark (!)</strong> — that indicates a broken or missing driver.',
+          'Right-click the device to <strong>Update driver</strong>, <strong>Disable/Enable</strong>, or <strong>Uninstall device</strong> (then restart PC to auto-reinstall).'
+        ]
+      },
+      {
+        title: '4. Open Windows Services (Restart Print Spooler / Update)',
+        badge: 'Background Services',
+        shortcut: 'Win + R -> type services.msc -> Enter',
+        steps: [
+          'Press <kbd class="px-1.5 py-0.5 bg-void border border-zinc-700 rounded text-[11px]">Win + R</kbd> to open the small Run box in the bottom-left corner.',
+          'Type <code class="text-crimson-400 font-mono">services.msc</code> and press <strong>Enter</strong>.',
+          'Click any service name and type the first few letters (e.g., <em>Print Spooler</em> or <em>Windows Update</em>) to jump straight to it.',
+          'Right-click the service and choose <strong>Restart</strong> (or <strong>Start</strong> if stopped).'
+        ]
+      },
+      {
+        title: '5. Open Network Connections (Wi-Fi & Ethernet Adapters)',
+        badge: 'LAN / Wi-Fi / VPN',
+        shortcut: 'Win + R -> type ncpa.cpl -> Enter',
+        steps: [
+          'Press <kbd class="px-1.5 py-0.5 bg-void border border-zinc-700 rounded text-[11px]">Win + R</kbd> on your keyboard.',
+          'Type <code class="text-crimson-400 font-mono">ncpa.cpl</code> and press <strong>Enter</strong>.',
+          'You will see icons for <strong>Ethernet</strong> (wired cable), <strong>Wi-Fi</strong>, and any <strong>VPN</strong> adapters.',
+          'Right-click an adapter to <strong>Disable</strong>, wait 5 seconds, and click <strong>Enable</strong>, or click <strong>Properties -> IPv4</strong> to check DNS/IP settings.'
+        ]
+      },
+      {
+        title: '6. Open Task Manager & Event Viewer (Slow PC & Crash Logs)',
+        badge: 'Diagnostics',
+        shortcut: 'Ctrl + Shift + Esc (Task Manager)',
+        steps: [
+          'Press <kbd class="px-1.5 py-0.5 bg-void border border-zinc-700 rounded text-[11px]">Ctrl + Shift + Esc</kbd> together to open <strong>Task Manager</strong> immediately.',
+          'Click <strong>More details</strong> at the bottom if it opens in compact view. Check <strong>CPU</strong>, <strong>Memory</strong>, and <strong>Disk</strong> columns for anything stuck at 99%–100%.',
+          'To check crash logs: Press <kbd class="px-1.5 py-0.5 bg-void border border-zinc-700 rounded text-[11px]">Win + R</kbd>, type <code class="text-crimson-400 font-mono">eventvwr.msc</code>, press Enter, and check <strong>Windows Logs -> System / Application</strong>.'
+        ]
+      },
+      {
+        title: '7. Open Control Panel & Devices and Printers',
+        badge: 'Printers & Legacy Settings',
+        shortcut: 'Win + R -> type control printers -> Enter',
+        steps: [
+          'Press <kbd class="px-1.5 py-0.5 bg-void border border-zinc-700 rounded text-[11px]">Win + R</kbd> on your keyboard.',
+          'Type <code class="text-crimson-400 font-mono">control printers</code> and press <strong>Enter</strong> to open the classic Devices and Printers screen.',
+          'Right-click any printer and select <strong>See what\'s printing</strong> to cancel stuck documents, or <strong>Printer properties</strong> to check its IP port.'
+        ]
+      },
+      {
+        title: '8. Enter BIOS / UEFI Setup Before Windows Boots',
+        badge: 'Pre-Boot Hardware',
+        shortcut: 'Tap F2, Delete, F10, or F12 during startup',
+        steps: [
+          'Completely shut down or restart the computer.',
+          'As soon as the power button lights up, repeatedly tap the BIOS key every half-second before the Windows logo appears:',
+          '<strong>Dell:</strong> F2 or F12 | <strong>HP:</strong> F10 or Esc | <strong>Lenovo:</strong> F1, F2, or Novo pinhole | <strong>ASUS / MSI / Gigabyte:</strong> Delete or F2.',
+          'Inside BIOS, you can check if your SSD/Hard Drive is detected, check CPU temperature, or press <strong>F9 / Load Optimized Defaults</strong>.'
+        ]
+      }
+    ];
+
+    // Comprehensive 29-Item Beginner-to-Pro IT Support Knowledge Base
     const DEFAULT_SOPS = [
-      // ===================== HARDWARE =====================
+      // ===================== HARDWARE (7 SOPs) =====================
       {
         id: 'hw-no-post',
-        title: 'PC No POST / Black Screen on Power-On',
+        title: '1. PC Turns On (Fans Spin) But Black Screen / No Display / No POST',
         category: 'Hardware',
         severity: 'High',
         estTime: '20–40 mins',
-        tools: 'Screwdriver, PSU Tester, Spare Display Cable',
-        tags: ['No POST', 'RAM', 'PSU', 'Motherboard', 'CMOS'],
-        symptoms: 'Fans spin and RGB lights turn on, but monitor shows "No Signal", no BIOS splash screen appears, or motherboard emits diagnostic beep/LED codes.',
-        causes: 'Unseated RAM modules, loose 24-pin ATX / 8-pin EPS power cables, corrupted CMOS settings, faulty GPU output, or failing PSU.',
+        tools: 'Phillips Screwdriver, Spare HDMI/DisplayPort Cable',
+        tags: ['No POST', 'Black Screen', 'RAM', 'Monitor', 'CMOS', 'Hardware'],
+        quickCheck: 'Make sure the monitor power LED is ON, the monitor input button is set to the right port (HDMI 1 / DP), and your display cable is plugged into the Graphics Card (lower horizontal slots), NOT the top motherboard ports.',
+        symptoms: 'PC power light turns on and fans spin, but the monitor stays completely black ("No Signal"), no manufacturer logo appears, and keyboard Caps Lock/Num Lock lights do not toggle.',
+        causes: 'Loose monitor cable, unseated RAM memory stick after moving the PC, static charge buildup in motherboard capacitors, or corrupted BIOS/CMOS settings.',
         steps: [
-          'Verify monitor power, input source (HDMI/DP), and test with a known-good display cable plugged into the discrete GPU (or motherboard if using iGPU).',
-          'Perform a hard flea-power drain: unplug AC power cable and hold the chassis power button for 20 seconds.',
-          'Check motherboard EZ-Debug LEDs (CPU, DRAM, VGA, BOOT) or listen for POST beep patterns to isolate the failing subsystem.',
-          'Reseat RAM sticks firmly until latches click; test booting with a single RAM stick in slot A2.',
-          'Clear CMOS by removing the CR2032 coin battery for 2 minutes or shorting the JBAT1 / CLR_CMOS jumper pins.',
-          'Disconnect non-essential peripherals, USB hubs, and secondary drives (minimal boot test) to rule out short circuits.'
-        ]
+          {
+            title: 'Verify Monitor & Cable Connection',
+            beginnerPath: 'Look at the back of your PC tower. If you have a separate Graphics Card (horizontal ports near the middle/bottom), plug your HDMI/DisplayPort cable there—not into the vertical ports near the USB plugs.',
+            detail: 'Test with a known-good HDMI or DisplayPort cable and press the physical Input/Source button on your monitor to cycle through HDMI1, HDMI2, and DisplayPort.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Perform a Hard Power Drain (Flea Power Reset)',
+            beginnerPath: 'Unplug the black power cord from the back of the PC (or unplug laptop charger and hold power button).',
+            detail: 'With the power cable completely unplugged from the wall/PC, press and hold the PC chassis Power Button for 20 full seconds to drain residual static electricity, then plug back in and test.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Check Motherboard Diagnostic Lights or Beep Codes',
+            beginnerPath: 'Look inside the PC case near the RAM sticks or top-right corner of the motherboard for tiny glowing LEDs labeled CPU, DRAM, VGA, or BOOT.',
+            detail: 'If the DRAM light stays lit orange/red, the PC cannot read the RAM. If VGA stays lit, check the graphics card seating and PCIe power cables.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Reseat the RAM Memory Sticks (Most Common Fix)',
+            beginnerPath: 'Turn off PC and unplug power. Open the side panel, press down the plastic clips at the ends of the RAM sticks, pull them straight out, and push them back in firmly until both clips snap locked.',
+            detail: 'If you have 2 RAM sticks, test booting with only ONE RAM stick inserted into the 2nd slot from the CPU (usually labeled A2).',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Reset BIOS / Clear CMOS Battery',
+            beginnerPath: 'With the PC unplugged, locate the shiny silver coin battery (CR2032) on the motherboard, push its tiny metal release tab to pop it out, wait 2 minutes, and snap it back in.',
+            detail: 'Removing the CMOS battery resets corrupted BIOS hardware settings back to safe factory defaults.',
+            cmd: '',
+            cmdExplain: ''
+          }
+        ],
+        escalate: 'If the PC still gives zero display with one verified RAM stick and cleared CMOS, escalate to Tier 2 hardware repair to test with a spare Power Supply (PSU) or motherboard.'
       },
       {
         id: 'hw-overheating',
-        title: 'CPU / GPU Thermal Throttling & Sudden Thermal Shutdown',
+        title: '2. Computer Overheating, Loud Fans, or Sudden Thermal Shutdown',
         category: 'Hardware',
-        severity: 'High',
-        estTime: '30–45 mins',
-        tools: 'HWiNFO64, Compressed Air, Isopropyl Alcohol 99%, Thermal Paste',
-        tags: ['Overheating', 'Thermal', 'CPU', 'GPU', 'Fan'],
-        symptoms: 'Severe FPS drops, sluggish OS responsiveness, loud fan ramping, CPU temperatures hitting 95°C–100°C, or abrupt power-off under load.',
-        causes: 'Clogged dust filters/heatsinks, dried-out thermal compound, failed AIO liquid pump, or obstructed case airflow.',
+        severity: 'Medium',
+        estTime: '25–45 mins',
+        tools: 'Can of Compressed Air, Soft Brush, Thermal Paste (if repasting)',
+        tags: ['Overheating', 'Loud Fan', 'Thermal Shutdown', 'CPU', 'Dust'],
+        quickCheck: 'Check that the PC tower or laptop is not sitting on thick carpet, blankets, or pushed tight against a wall blocking the air vents.',
+        symptoms: 'Fans roar at maximum speed even when doing light tasks, games/apps stutter badly, bottom of laptop feels burning hot, or PC suddenly turns completely off without a Windows shutdown screen.',
+        causes: 'Dust blankets clogging air intake filters and heatsinks, dried-out thermal paste between CPU and cooler, or a stopped cooling fan.',
         steps: [
-          'Inspect real-time package temperatures, clock speeds, and fan RPMs using HWiNFO64 or BIOS Hardware Monitor.',
-          'Check physical intake/exhaust fans and radiator fins for dust buildup; clean thoroughly with compressed air while holding fan blades stationary.',
-          'For liquid-cooled systems, feel both AIO tubes (one warm, one cool) and verify pump RPM in BIOS to rule out pump failure.',
-          'Remove the CPU heatsink/block, clean old thermal paste with 99% isopropyl alcohol, apply fresh thermal compound, and remount with even pressure.',
-          'Verify intake-to-exhaust airflow orientation and reset aggressive overclocking/voltage profiles in BIOS.'
-        ]
+          {
+            title: 'Check Which Program Is Heating Up the CPU',
+            beginnerPath: 'Press Ctrl + Shift + Esc on your keyboard to open Task Manager -> Click "More details" -> Click the "CPU" column header to sort highest usage to the top.',
+            detail: 'Close any stuck background app consuming 80%–100% CPU continuously.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Set Windows Power Plan to Balanced',
+            beginnerPath: 'Press the Windows Key -> Type "Edit power plan" -> Press Enter -> Click "Power Options" in the top address bar -> Select "Balanced".',
+            detail: 'Switching off "High Performance" allows the CPU to lower its voltage and cool down when idle.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Clean Dust Out of Vents, Fans & Filters',
+            beginnerPath: 'Shut down the computer and unplug the power cord. Remove magnetic dust filters on the front/bottom/top of the PC case and rinse/wipe them clean.',
+            detail: 'Use short bursts of compressed air to blow dust out of the CPU heatsink fins, GPU fans, and laptop exhaust vents (hold fan blades gently with a finger so they do not overspin).',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Verify All Fans & Liquid Cooler Pump Are Spinning',
+            beginnerPath: 'Power on the PC with the side cover open and visually check that the CPU cooler fan, front intake fans, and graphics card fans spin smoothly.',
+            detail: 'If a fan wobbles, clicks, or does not spin at all, replace that cooling fan.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Replace Old Thermal Paste (If PC Is 3+ Years Old)',
+            beginnerPath: 'Unscrew the CPU cooler, wipe old dry gray paste off both the CPU and cooler with 90%+ isopropyl alcohol on a lint-free cloth, apply a pea-sized dot of fresh thermal paste, and screw the cooler back on evenly.',
+            detail: 'Fresh thermal compound typically drops peak temperatures by 15°C–25°C.',
+            cmd: '',
+            cmdExplain: ''
+          }
+        ],
+        escalate: 'If temperatures still reach 95°C–100°C immediately after dust cleaning and fresh thermal paste, the liquid AIO pump may be dead or a laptop heatpipe has failed — escalate for hardware replacement.'
       },
       {
         id: 'hw-whea-bsod',
-        title: 'BSOD: WHEA_UNCORRECTABLE_ERROR / Hardware Fault',
+        title: '3. Blue Screen of Death (BSOD) — WHEA_UNCORRECTABLE_ERROR / Hardware Fault',
         category: 'Hardware',
         severity: 'High',
         estTime: '30–60 mins',
-        tools: 'Event Viewer, MemTest86, CrystalDiskInfo, WinDbg',
-        tags: ['BSOD', 'WHEA', 'RAM', 'NVMe', 'Overclock'],
-        symptoms: 'Blue Screen of Death displaying WHEA_UNCORRECTABLE_ERROR (Stop Code 0x00000124) or MACHINE_CHECK_EXCEPTION under load or idle.',
-        causes: 'Unstable CPU voltage/XMP/EXPO RAM profile, failing NVMe SSD controller, overheating VRM, or PCIe slot hardware fault.',
+        tools: 'Windows Memory Diagnostic, Event Viewer, UEFI/BIOS',
+        tags: ['BSOD', 'Blue Screen', 'WHEA', 'RAM', 'SSD', 'Crash'],
+        quickCheck: 'Unplug all non-essential USB devices (external hard drives, USB hubs, controllers, webcams) and restart to see if a faulty USB device is triggering the crash.',
+        symptoms: 'Computer crashes to a blue screen with a sad face :( and error code WHEA_UNCORRECTABLE_ERROR, MEMORY_MANAGEMENT, or MACHINE_CHECK_EXCEPTION.',
+        causes: 'Unstable RAM memory or aggressive XMP/EXPO overclocking in BIOS, failing NVMe SSD drive, outdated chipset drivers, or overheating.',
         steps: [
-          'Open Event Viewer (`eventvwr.msc`) -> System Log and filter for Critical Event ID 41 and WHEA-Logger Event ID 18/19 to identify the reporting hardware component.',
-          'Enter UEFI/BIOS and load Optimized Defaults (temporarily disable XMP/DOCP/EXPO memory overclocking and PBO).',
-          'Check NVMe SSD SMART health and temperature; ensure the M.2 drive is properly seated and secured with its standoff screw.',
-          'Run Windows Memory Diagnostic (`mdsched.exe`) or bootable MemTest86 for at least 2 full passes to detect faulty RAM cells.',
-          'Update motherboard chipset drivers and UEFI BIOS firmware to the latest stable vendor release.'
-        ]
+          {
+            title: 'Run Windows Built-in Memory (RAM) Diagnostic Test',
+            beginnerPath: 'Press the Windows Key -> Type "Windows Memory Diagnostic" -> Press Enter -> Click "Restart now and check for problems (recommended)".',
+            detail: 'Your PC will reboot into a blue diagnostic screen and test your RAM sticks for errors (takes ~10 minutes). If it reports "Hardware problems were detected", at least one RAM stick is faulty.',
+            cmd: 'mdsched.exe',
+            cmdExplain: 'Opens the Windows Memory Diagnostic tool to test your physical RAM sticks for errors.'
+          },
+          {
+            title: 'Check SSD Drive Health Status via Admin PowerShell',
+            beginnerPath: 'Right-click the Windows Start button -> Click "Terminal (Admin)" or "Windows PowerShell (Admin)" -> Click Yes -> Paste the command below and press Enter.',
+            detail: 'Verify that OperationalStatus says "OK" and HealthStatus says "Healthy" for every installed drive.',
+            cmd: 'Get-PhysicalDisk | Select-Object FriendlyName, MediaType, HealthStatus, OperationalStatus',
+            cmdExplain: 'Safely reads hardware health sensors from all SSDs and Hard Drives without modifying any files.'
+          },
+          {
+            title: 'Reset BIOS Overclocking / XMP Profile to Default',
+            beginnerPath: 'Restart PC and repeatedly tap F2 or Delete during boot to enter BIOS -> Press F9 (or click "Load Optimized Defaults") -> Press F10 to Save & Exit.',
+            detail: 'Unstable RAM XMP/EXPO speeds or CPU voltage offsets are a top cause of WHEA blue screens.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Repair Corrupted Windows System Files After Crashes',
+            beginnerPath: 'Click Start -> Type "cmd" -> Right-click Command Prompt and click "Run as administrator" -> Click Yes -> Paste the command below.',
+            detail: 'Repeated Blue Screens often corrupt Windows system files; SFC scans and repairs them automatically.',
+            cmd: 'sfc /scannow',
+            cmdExplain: 'Scans all protected Windows system files and replaces corrupted ones with clean cached copies.'
+          }
+        ],
+        escalate: 'If Windows Memory Diagnostic finds hardware errors or HealthStatus shows "Warning/Unhealthy", replace the faulty RAM stick or back up data immediately and replace the SSD.'
       },
       {
         id: 'hw-storage-missing',
-        title: 'Secondary HDD / NVMe SSD Not Detected in Windows',
+        title: '4. New or Secondary SSD / Hard Drive Not Showing Up in File Explorer',
         category: 'Hardware',
-        severity: 'Medium',
-        estTime: '15–30 mins',
-        tools: 'Disk Management, Diskpart, CrystalDiskInfo',
-        tags: ['SSD', 'NVMe', 'Storage', 'Disk Management', 'BIOS'],
-        symptoms: 'Newly installed or existing drive does not appear in File Explorer, or shows as "Unknown / Not Initialized" or RAW.',
-        causes: 'Uninitialized partition table, missing drive letter, M.2/SATA port lane sharing conflict on motherboard, or corrupted file system.',
+        severity: 'Low',
+        estTime: '10–20 mins',
+        tools: 'Windows Disk Management (diskmgmt.msc)',
+        tags: ['SSD', 'Hard Drive', 'Storage', 'Disk Management', 'Drive Letter'],
+        quickCheck: 'If it is an external USB hard drive, try plugging it directly into a rear USB port on the PC (not a USB hub or keyboard port).',
+        symptoms: 'You installed a brand-new internal SSD/HDD or plugged in an external drive, and it does not appear under "This PC" in File Explorer.',
+        causes: 'Brand-new drives ship unformatted ("Unallocated") without a partition or drive letter assigned, or an M.2/SATA cable came loose.',
         steps: [
-          'Reboot into UEFI/BIOS and confirm whether the physical drive is detected under Storage / NVMe Configuration.',
-          'Check motherboard manual for M.2/SATA bandwidth sharing (some M.2 slots disable SATA ports 5/6 when populated).',
-          'Open Disk Management (`diskmgmt.msc`); if the drive appears as Unallocated, right-click to Initialize (GPT) and create a New Simple Volume.',
-          'If the volume exists without a drive letter, right-click -> Change Drive Letter and Paths -> Assign an available letter.',
-          'Run `chkdsk D: /f /r` in an elevated Command Prompt if the partition reports file system corruption.'
-        ]
+          {
+            title: 'Open Windows Disk Management',
+            beginnerPath: 'Right-click the Windows Start button (or press Win + X) -> Click "Disk Management" in the menu.',
+            detail: 'Look at the bottom half of the window (Disk 0, Disk 1, Disk 2) to find your missing drive.',
+            cmd: 'diskmgmt.msc',
+            cmdExplain: 'Opens Windows Disk Management where all physical drives and partitions are listed.'
+          },
+          {
+            title: 'Scenario A: Drive Says "Unknown / Not Initialized" (Brand-New Drive)',
+            beginnerPath: 'Right-click the box on the left that says "Disk 1 - Not Initialized" -> Click "Initialize Disk" -> Choose "GPT (GUID Partition Table)" -> Click OK.',
+            detail: 'Next, right-click the black bar labeled "Unallocated" -> Click "New Simple Volume" -> Click Next through the wizard to assign a drive letter and format as NTFS.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Scenario B: Drive Has a Blue Bar (Healthy Partition) But No Drive Letter',
+            beginnerPath: 'Right-click the blue partition bar -> Click "Change Drive Letter and Paths..." -> Click "Add..." -> Pick a letter like D: or E: -> Click OK.',
+            detail: 'The drive will immediately pop up in File Explorer with all existing files intact.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Scenario C: Drive Does Not Appear in Disk Management at All',
+            beginnerPath: 'Shut down PC, unplug power, and check that both the SATA data cable and SATA power cable (or M.2 standoff screw) are firmly plugged into the drive and motherboard.',
+            detail: 'Note: On some motherboards, plugging an M.2 SSD into slot M2_2 automatically disables SATA ports 5 and 6 — move the SATA cable to port 1 or 2.',
+            cmd: '',
+            cmdExplain: ''
+          }
+        ],
+        escalate: 'If the drive is properly plugged in but does not show up inside BIOS/UEFI Storage settings, the drive or motherboard SATA/M.2 slot is defective.'
       },
       {
         id: 'hw-usb-malfunction',
-        title: 'USB Device Not Recognized / Power Surge on USB Port',
+        title: '5. USB Ports Stopped Working or "Power Surge on the USB Port" Error',
         category: 'Hardware',
         severity: 'Low',
         estTime: '10–15 mins',
-        tools: 'Device Manager, Power Options',
-        tags: ['USB', 'Peripherals', 'Drivers', 'Docking Station'],
-        symptoms: 'Windows notification "USB device not recognized" or docking station/peripherals randomly disconnect and reconnect.',
-        causes: 'Corrupted USB root hub controller state, Windows USB selective suspend power saving, or damaged cable/port.',
+        tools: 'Device Manager, Windows Power Options',
+        tags: ['USB', 'Keyboard', 'Mouse', 'Docking Station', 'Port'],
+        quickCheck: 'Unplug the USB device, inspect inside the USB plug and port for bent metal pins or lint, and test the device in a different USB port.',
+        symptoms: 'Windows pops up "USB device not recognized" or "Power surge on the USB port", or your mouse/keyboard/dock keeps disconnecting and reconnecting.',
+        causes: 'Windows power-saving feature putting USB hubs to sleep, glitched USB Root Hub driver, or a short-circuited USB cable.',
         steps: [
-          'Disconnect the device, test on a rear motherboard I/O port (bypassing front-panel hubs), and swap the USB cable.',
-          'Open Device Manager (`devmgmt.msc`), expand Universal Serial Bus controllers, right-click USB Root Hub entries, and select Uninstall device, then reboot.',
-          'Open Power Options (`powercfg.cpl`) -> Change plan settings -> Change advanced power settings -> Disable "USB selective suspend setting".',
-          'For USB-C / Thunderbolt docking stations, power-cycle the dock for 30 seconds and update dock firmware.'
-        ]
+          {
+            title: 'Disconnect All USB Devices & Drain Static Power',
+            beginnerPath: 'Unplug every USB device from the PC (except mouse/keyboard if needed), restart the PC, and plug devices back in one by one.',
+            detail: 'If plugging in one specific cable triggers "Power surge on the USB port", that cable or device has an internal electrical short and must be replaced.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Reinstall USB Root Hub Controllers in Device Manager',
+            beginnerPath: 'Press Win + X -> Click "Device Manager" -> Scroll to the bottom and double-click "Universal Serial Bus controllers".',
+            detail: 'Right-click each "USB Root Hub (USB 3.0)" -> Click "Uninstall device" -> Confirm -> Restart the computer so Windows automatically reinstalls clean USB drivers.',
+            cmd: 'devmgmt.msc',
+            cmdExplain: 'Opens Device Manager so you can refresh broken USB controller drivers.'
+          },
+          {
+            title: 'Disable USB Selective Suspend (Stops Random Disconnects)',
+            beginnerPath: 'Press Windows Key -> Type "Edit power plan" -> Press Enter -> Click "Change advanced power settings".',
+            detail: 'Expand "USB settings" -> Expand "USB selective suspend setting" -> Change both "On battery" and "Plugged in" to "Disabled" -> Click Apply and OK.',
+            cmd: 'powercfg.cpl',
+            cmdExplain: 'Opens Windows Power Options to stop Windows from turning off USB ports to save power.'
+          }
+        ],
+        escalate: 'If front-panel PC case USB ports remain dead while rear motherboard USB ports work, the internal USB header cable inside the PC case may be unplugged or damaged.'
       },
       {
         id: 'hw-laptop-battery',
-        title: 'Laptop Plugged In, Not Charging / Rapid Battery Drain',
+        title: '6. Laptop Battery Plugged In, Not Charging / Rapid Battery Drain',
         category: 'Hardware',
         severity: 'Low',
         estTime: '15–20 mins',
-        tools: 'PowerShell, OEM Power Manager (Lenovo Vantage / Dell Power Manager)',
-        tags: ['Laptop', 'Battery', 'ACPI', 'Charger'],
-        symptoms: 'Windows taskbar displays "Plugged in, not charging", battery percentage stays frozen at 0%–80%, or laptop shuts off immediately when unplugged.',
-        causes: 'Corrupted Microsoft ACPI battery driver, OEM battery conservation threshold enabled, faulty USB-C/barrel adapter, or degraded lithium cells.',
+        tools: 'Command Prompt (Admin), Device Manager',
+        tags: ['Laptop', 'Battery', 'Not Charging', 'Charger', 'Power'],
+        quickCheck: 'Check that the power brick cord is pushed tightly into the AC adapter block AND firmly into the laptop charging port. If using USB-C charging, ensure it is plugged into the USB-C port with a lightning/plug icon.',
+        symptoms: 'Hovering over the battery icon says "Plugged in, not charging", battery stays stuck at 0% or 80%, or laptop dies instantly when unplugged.',
+        causes: 'Manufacturer battery health mode capping charge at 80%, glitched Windows ACPI battery driver, or worn-out lithium battery cells.',
         steps: [
-          'Generate a battery health report by running `powercfg /batteryreport /output "C:\\battery-report.html"` and compare Design Capacity vs. Full Charge Capacity.',
-          'Check OEM utilities (Dell Power Manager, Lenovo Vantage, MyASUS) to ensure "Battery Charge Threshold / Conservation Mode" is not capping charge at 80%.',
-          'Open Device Manager -> Batteries -> Uninstall "Microsoft ACPI-Compliant Control Method Battery", then click Scan for hardware changes.',
-          'Perform an Embedded Controller (EC) reset: shut down laptop, unplug charger, and hold power button for 30 seconds.'
-        ]
+          {
+            title: 'Check Manufacturer Battery Conservation Mode (Very Common!)',
+            beginnerPath: 'Open your laptop brand\'s pre-installed app: Lenovo Vantage, Dell Power Manager, MyASUS, or HP Power Manager.',
+            detail: 'Look for "Battery Charge Threshold" or "Conservation Mode". If enabled, it intentionally stops charging at 80% to extend battery lifespan — toggle it off if you need 100% charge.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Generate a Windows Battery Health Report',
+            beginnerPath: 'Press Windows Key -> Type "cmd" -> Click "Run as administrator" -> Paste the command below and press Enter.',
+            detail: 'Open C:\\battery-report.html in your browser and compare "DESIGN CAPACITY" vs. "FULL CHARGE CAPACITY". If Full Charge Capacity is below 40% of Design Capacity, the battery is worn out.',
+            cmd: 'powercfg /batteryreport /output "C:\\battery-report.html" && start C:\\battery-report.html',
+            cmdExplain: 'Generates an official Windows battery health report and opens it automatically in your web browser.'
+          },
+          {
+            title: 'Reset the Windows ACPI Battery Driver',
+            beginnerPath: 'Press Win + X -> Click "Device Manager" -> Double-click "Batteries".',
+            detail: 'Right-click "Microsoft ACPI-Compliant Control Method Battery" -> Click "Uninstall device" (do NOT check delete driver if asked) -> At the top menu click Action -> "Scan for hardware changes".',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Perform a Laptop Embedded Controller (EC) Reset',
+            beginnerPath: 'Shut down the laptop completely -> Unplug the charger -> Press and hold the physical Power Button down for 30 full seconds -> Plug charger back in and turn on.',
+            detail: 'This resets the laptop motherboard’s internal charging circuit.',
+            cmd: '',
+            cmdExplain: ''
+          }
+        ],
+        escalate: 'If the battery report shows <40% capacity or the battery casing is swollen/bulging, stop using it immediately and order a replacement OEM battery.'
+      },
+      {
+        id: 'hw-strange-noises',
+        title: '7. Computer Making Clicking, Grinding, or Beeping Noises on Startup',
+        category: 'Hardware',
+        severity: 'High',
+        estTime: '15–30 mins',
+        tools: 'Backup Drive, Flashlight',
+        tags: ['Clicking Noise', 'Grinding', 'Hard Drive', 'Fan', 'Beep Code'],
+        quickCheck: 'Identify whether the sound is a rhythmic electronic beep (motherboard POST error), a fast mechanical whir/grind (fan blade hitting a wire), or a metallic tick-click (failing mechanical hard drive).',
+        symptoms: 'Loud grinding, rattling, rhythmic clicking from inside the PC case, or repeating short/long beeps when pressing power.',
+        causes: 'Loose internal cable touching a fan blade, worn-out fan bearing, failing mechanical HDD read/write head, or motherboard hardware beep code.',
+        steps: [
+          {
+            title: 'BACK UP IMPORTANT DATA IMMEDIATELY (If Clicking Sound)',
+            beginnerPath: 'If you hear a rhythmic metallic "click... click... click" from an older mechanical hard drive (HDD), immediately copy your Documents, Desktop, and Photos to a USB drive or OneDrive/Google Drive.',
+            detail: 'Clicking on an HDD means the mechanical read/write arm is failing ("click of death") and the drive could stop working permanently at any moment.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Inspect Internal Cables Touching Fan Blades',
+            beginnerPath: 'Shut down PC, unplug power, remove the side panel, and shine a flashlight around the CPU fan, case fans, and graphics card fans.',
+            detail: 'Gently tuck away any zip-tie tails or loose power wires rubbing against fan blades.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Isolate Which Fan Is Making Noise',
+            beginnerPath: 'Power on PC with side panel open and briefly press the center hub (NOT the blades) of each case fan for 1 second to stop it and hear if the noise stops.',
+            detail: 'Once you identify the noisy fan, replace it with a matching size (usually 120mm or 140mm).',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Decode Motherboard Startup Beep Patterns',
+            beginnerPath: 'Count the exact pattern of long and short beeps (e.g., 1 long, 2 short) and search your motherboard/laptop brand + beep code.',
+            detail: 'Most commonly, continuous short beeps indicate unseated RAM sticks or a stuck keyboard key.',
+            cmd: '',
+            cmdExplain: ''
+          }
+        ],
+        escalate: 'If the noise comes from inside the Power Supply (PSU) fan or a clicking Hard Drive, do NOT open the PSU (dangerous high voltage) — replace the PSU or HDD immediately.'
       },
 
-      // ===================== SOFTWARE =====================
+      // ===================== SOFTWARE (7 SOPs) =====================
       {
         id: 'sw-boot-loop',
-        title: 'Windows OS Corruption & Automatic Repair Boot Loop',
+        title: '8. Windows Stuck in Automatic Repair / Boot Loop',
         category: 'Software',
         severity: 'High',
-        estTime: '30–50 mins',
-        tools: 'Windows Recovery Environment (WinRE), Bootable Windows USB',
-        tags: ['BSOD', 'Boot Loop', 'DISM', 'SFC', 'BCD'],
-        symptoms: 'PC boots repeatedly into "Preparing Automatic Repair" or fails with INACCESSIBLE_BOOT_DEVICE / 0xc0000001.',
-        causes: 'Corrupted Boot Configuration Data (BCD), botched Windows cumulative update, or damaged system files after improper shutdown.',
+        estTime: '25–45 mins',
+        tools: 'Windows Recovery Environment (WinRE)',
+        tags: ['Boot Loop', 'Automatic Repair', 'Startup', 'BCD', 'Windows Recovery'],
+        quickCheck: 'Unplug all USB flash drives, external hard drives, and SD cards, then restart — sometimes the PC tries to boot from a blank USB stick.',
+        symptoms: 'PC turns on, shows "Preparing Automatic Repair" or "Diagnosing your PC", fails with "Automatic Repair couldn\'t repair your PC", and loops endlessly.',
+        causes: 'Corrupted Boot Configuration Data (BCD), a failed Windows Update, or damaged system files after a sudden power outage.',
         steps: [
-          'Force Windows Recovery Environment (WinRE) by interrupting boot 3 times, then navigate to Troubleshoot -> Advanced Options -> Command Prompt.',
-          'Check drive letters using `diskpart` -> `list vol` (note that Windows partition may temporarily be assigned D: in WinRE).',
-          'Repair boot sectors and BCD store by executing `bootrec /fixmbr`, `bootrec /fixboot`, and `bootrec /rebuildbcd`.',
-          'Run offline System File Checker: `sfc /scannow /offbootdir=C:\\ /offwindir=C:\\Windows`.',
-          'If caused by a recent update, return to Advanced Options -> Uninstall Updates -> Uninstall latest quality update.'
-        ]
+          {
+            title: 'Enter Windows Recovery Advanced Options',
+            beginnerPath: 'On the blue "Automatic Repair" screen, click "Advanced options" -> Click "Troubleshoot" -> Click "Advanced options".',
+            detail: 'If you are not on that screen, hold the power button to force shut down, turn on, and as soon as the spinning dots appear, hold power down again. Repeat 3 times to trigger Recovery Mode.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Try Booting into Safe Mode First',
+            beginnerPath: 'Inside Advanced options -> Click "Startup Settings" -> Click "Restart" -> After restart, press key 4 or F4 for "Enable Safe Mode".',
+            detail: 'If Windows boots into Safe Mode, open Settings -> Windows Update -> Update history -> Uninstall updates to remove the most recent broken update.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Rebuild Windows Boot Files via Recovery Command Prompt',
+            beginnerPath: 'Go back to Troubleshoot -> Advanced options -> Click "Command Prompt" -> Type each command below one by one and press Enter.',
+            detail: 'These commands repair the master boot record and rebuild the Windows boot menu.',
+            cmd: 'bootrec /fixmbr && bootrec /fixboot && bootrec /rebuildbcd',
+            cmdExplain: 'Repairs damaged Windows startup boot sectors and scans for your Windows installation.'
+          },
+          {
+            title: 'Run Offline System File Check in Recovery CMD',
+            beginnerPath: 'In the same Recovery Command Prompt window, paste the command below and press Enter, then close the window and click "Continue to Windows".',
+            detail: 'Repairs corrupted core Windows DLL files offline.',
+            cmd: 'sfc /scannow /offbootdir=C:\\ /offwindir=C:\\Windows',
+            cmdExplain: 'Scans and repairs broken Windows OS files while Windows is offline.'
+          }
+        ],
+        escalate: 'If Startup Repair and Bootrec fail, check BIOS to verify the SSD is still detected. If the SSD is healthy, perform "Reset this PC -> Keep my files" from Troubleshoot.'
+      },
+      {
+        id: 'sw-sfc-dism',
+        title: '9. Corrupted Windows System Files & Glitchy OS (SFC & DISM Beginner Repair)',
+        category: 'Software',
+        severity: 'Medium',
+        estTime: '15–25 mins',
+        tools: 'Command Prompt (Administrator)',
+        tags: ['SFC', 'DISM', 'Corrupted Files', 'Start Menu Broken', 'Windows Repair'],
+        quickCheck: 'Save all open Word/Excel documents and close open programs before running Windows system repairs.',
+        symptoms: 'Start menu or taskbar won\'t open, Settings app crashes immediately, built-in Windows apps fail, or random DLL errors pop up.',
+        causes: 'Interrupted Windows updates, sudden power loss, or corrupted Windows Component Store files.',
+        steps: [
+          {
+            title: 'Step 1: Open Command Prompt as Administrator',
+            beginnerPath: 'Press the Windows Key on your keyboard -> Type "cmd" (do not press Enter yet) -> Click "Run as administrator" on the right -> Click "Yes" on the popup.',
+            detail: 'Make sure the window title bar says "Administrator: Command Prompt".',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Step 2: Run DISM Image Health Repair (Fixes Windows Update Store)',
+            beginnerPath: 'Click Copy below, right-click inside the black Command Prompt window to paste it, and press Enter. Wait until it reaches 100% (takes 5–10 minutes).',
+            detail: 'DISM connects to Windows Update to download clean replacements for corrupted system components.',
+            cmd: 'DISM /Online /Cleanup-Image /RestoreHealth',
+            cmdExplain: 'Repairs the underlying Windows system image so SFC can cleanly fix broken OS files.'
+          },
+          {
+            title: 'Step 3: Run System File Checker (SFC)',
+            beginnerPath: 'After DISM finishes at 100%, copy and paste the command below into the same black window and press Enter.',
+            detail: 'Wait until verification reaches 100%. It will say "Windows Resource Protection found corrupt files and successfully repaired them."',
+            cmd: 'sfc /scannow',
+            cmdExplain: 'Scans every protected Windows system file and automatically replaces damaged files.'
+          },
+          {
+            title: 'Step 4: Restart Your Computer',
+            beginnerPath: 'Close the Command Prompt window, click Start -> Power -> Restart to apply all repaired system files.',
+            detail: 'Always reboot after SFC/DISM so locked system DLLs are reloaded cleanly.',
+            cmd: '',
+            cmdExplain: ''
+          }
+        ],
+        escalate: 'If DISM fails with "Source files could not be found" or Windows remains broken after reboot, perform an In-Place Upgrade Repair using the official Windows Installation Assistant.'
       },
       {
         id: 'sw-app-crash',
-        title: 'Application Crashing, Freezing & Memory Leak Troubleshooting',
+        title: '10. Application Freezing, Crashing, or "Not Responding"',
         category: 'Software',
-        severity: 'Medium',
-        estTime: '15–30 mins',
-        tools: 'Event Viewer, Task Manager, msconfig, Visual C++ Redistributables',
-        tags: ['Crash', 'AppHang', 'Memory Leak', 'Event Viewer'],
-        symptoms: 'Enterprise or desktop application closes unexpectedly without error, freezes ("Not Responding"), or consumes 90%+ RAM.',
-        causes: 'Corrupted local AppData cache, missing Visual C++/.NET runtime libraries, GPU hardware acceleration conflict, or third-party background hook.',
+        severity: 'Low',
+        estTime: '10–20 mins',
+        tools: 'Task Manager, AppData Cache, Graphics Settings',
+        tags: ['Crash', 'Not Responding', 'Freeze', 'Teams', 'Chrome', 'App'],
+        quickCheck: 'Wait 30 seconds first — if the app is saving a large file, clicking repeatedly makes Windows gray it out faster. If still frozen, force-close it cleanly.',
+        symptoms: 'A specific program (Chrome, Teams, Excel, Zoom, or accounting software) freezes with "(Not Responding)" in the title bar or closes suddenly.',
+        causes: 'Corrupted temporary cache folder in AppData, graphics hardware acceleration glitch, or an outdated app version.',
         steps: [
-          'Open Event Viewer (`eventvwr.msc`) -> Windows Logs -> Application and inspect Error Event ID 1000 (Application Error) or 1002 (Application Hang) for the faulting module DLL.',
-          'Clear the application’s local cache folder inside `%localappdata%` and `%appdata%` (rename folder to `.old` before relaunching).',
-          'Repair or reinstall Microsoft Visual C++ Redistributables (x64 & x86) and run `DISM /Online /Cleanup-Image /RestoreHealth` followed by `sfc /scannow`.',
-          'Disable Hardware Graphics Acceleration inside the application settings and update GPU drivers.',
-          'Perform a Clean Boot via `msconfig` (hide all Microsoft services, disable third-party services) to isolate software conflicts.'
-        ]
+          {
+            title: 'Force-Close the Frozen App Cleanly via Task Manager',
+            beginnerPath: 'Press Ctrl + Shift + Esc together -> Find the frozen app in the list -> Click it once -> Click "End task" at the bottom-right (or top-right).',
+            detail: 'Wait 5 seconds before reopening the program so background processes finish closing.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Clear the Program’s Local Cache Folder',
+            beginnerPath: 'Press Win + R -> Type "%localappdata%" -> Press Enter -> Find the folder named after the crashing app (e.g., Microsoft\\Teams or Google\\Chrome) -> Rename or delete its "Cache" folder.',
+            detail: 'Corrupted cache files are the #1 cause of apps crashing right after opening.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Disable Hardware Graphics Acceleration Inside the App',
+            beginnerPath: 'Open the app -> Go to its Settings / Preferences -> Search for "Hardware Acceleration" -> Turn it OFF -> Restart the app.',
+            detail: 'Prevents graphics driver conflicts from freezing browser-based apps like Chrome, Edge, Teams, and Discord.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Repair the App via Windows Installed Apps',
+            beginnerPath: 'Press Windows Key -> Type "Installed apps" -> Press Enter -> Find the app -> Click the three dots (...) -> Click "Modify" or "Advanced options" -> Click "Repair".',
+            detail: 'Repairs missing program files without deleting your personal settings.',
+            cmd: '',
+            cmdExplain: ''
+          }
+        ],
+        escalate: 'If the app still crashes after Repair and Cache cleanup, check Event Viewer (`eventvwr.msc` -> Windows Logs -> Application) for the red Error code and escalate to Tier 2.'
       },
       {
         id: 'sw-outlook-sync',
-        title: 'Microsoft Outlook Profile Corruption & Mailbox Sync Failure',
+        title: '11. Microsoft Outlook Not Syncing, Stuck on "Disconnected", or Won\'t Open',
         category: 'Software',
         severity: 'Medium',
         estTime: '15–25 mins',
         tools: 'Outlook Safe Mode, Control Panel Mail, Credential Manager',
-        tags: ['Outlook', 'Office 365', 'OST', 'Sync', 'Email'],
-        symptoms: 'Outlook stuck on "Loading Profile", "Disconnected", password prompt loops continuously, or search indexing returns no results.',
-        causes: 'Corrupted `.ost` cache file, broken third-party COM add-in, stale Modern Authentication token in Credential Manager, or damaged Outlook profile.',
+        tags: ['Outlook', 'Email', 'Disconnected', 'Sync', 'Microsoft 365'],
+        quickCheck: 'Open your web browser and go to outlook.office.com — if webmail works, your internet and account are fine and the issue is only the local Outlook desktop app.',
+        symptoms: 'Outlook bottom bar says "Disconnected" or "Trying to connect...", new emails do not arrive, password popup keeps returning, or Outlook freezes on "Loading Profile".',
+        causes: 'Broken third-party Outlook add-in, expired login token in Windows Credential Manager, or corrupted local `.ost` mailbox cache file.',
         steps: [
-          'Launch Outlook in Safe Mode by running `outlook.exe /safe` to bypass faulty COM add-ins; if it opens, disable add-ins under File -> Options -> Add-ins.',
-          'Open Windows Credential Manager -> Windows Credentials and remove stale `MicrosoftOffice16_Data:ADAL` or Exchange tokens.',
-          'Close Outlook, navigate to `%localappdata%\\Microsoft\\Outlook`, and rename the user’s `.ost` file to `.ost.bak` so Outlook rebuilds a clean cache from Exchange.',
-          'If profile corruption persists, open Control Panel -> Mail (Microsoft Outlook) -> Show Profiles -> Add a new clean profile and set it as default.'
-        ]
+          {
+            title: 'Test Opening Outlook in Safe Mode (Bypasses Bad Add-ins)',
+            beginnerPath: 'Close Outlook completely -> Press Win + R -> Type "outlook.exe /safe" -> Press Enter -> Click OK on the profile prompt.',
+            detail: 'If Outlook opens and syncs in Safe Mode, go to File -> Options -> Add-ins -> Click "Go..." next to COM Add-ins -> Uncheck unnecessary add-ins and restart Outlook normally.',
+            cmd: 'outlook.exe /safe',
+            cmdExplain: 'Starts Microsoft Outlook without any add-ins or custom toolbar extensions.'
+          },
+          {
+            title: 'Clear Old Saved Office Passwords in Credential Manager',
+            beginnerPath: 'Press Windows Key -> Type "Credential Manager" -> Press Enter -> Click "Windows Credentials".',
+            detail: 'Expand and Remove any entries starting with "MicrosoftOffice16" or "msteams", then reopen Outlook and sign in fresh.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Rebuild the Corrupted Outlook Offline Cache (.ost file)',
+            beginnerPath: 'Close Outlook -> Press Win + R -> Type "%localappdata%\\Microsoft\\Outlook" -> Press Enter -> Right-click the large ".ost" file -> Click Rename -> Add ".old" to the end.',
+            detail: 'Reopen Outlook. It will automatically download a clean copy of your mailbox from the cloud without losing any emails.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Create a Fresh Outlook Mail Profile',
+            beginnerPath: 'Press Win + R -> Type "control mlcfg32.cpl" (or open Control Panel -> Mail) -> Click "Show Profiles..." -> Click "Add..." -> Name it "Work2" and sign in.',
+            detail: 'Select "Always use this profile" -> Choose "Work2" -> Click Apply and OK.',
+            cmd: '',
+            cmdExplain: ''
+          }
+        ],
+        escalate: 'If Outlook Web Access (outlook.office.com) also fails to log in, escalate to IT Admin to check Exchange license status or account lockouts.'
       },
       {
         id: 'sw-windows-update',
-        title: 'Windows Update Stuck / Error 0x80070002 or 0x8024a105',
+        title: '12. Windows Update Stuck at 0% / 100% or Failing with Error Codes',
         category: 'Software',
-        severity: 'Low',
-        estTime: '15–20 mins',
-        tools: 'Elevated Command Prompt / PowerShell',
-        tags: ['Windows Update', '0x80070002', 'WSUS', 'Services'],
-        symptoms: 'Windows updates remain stuck at 0% or 100%, fail during installation, or throw error codes 0x80070002 / 0x800f081f.',
-        causes: 'Corrupted SoftwareDistribution download cache, jammed Background Intelligent Transfer Service (BITS), or component store corruption.',
+        severity: 'Medium',
+        estTime: '15–25 mins',
+        tools: 'Command Prompt (Administrator)',
+        tags: ['Windows Update', 'Error 0x80070002', 'Stuck Update', 'SoftwareDistribution'],
+        quickCheck: 'Ensure you have at least 15 GB of free space on your C: drive (Windows Updates fail silently when C: is nearly full).',
+        symptoms: 'Windows Update stays stuck downloading/installing at 0% or 100% for hours, or shows red error codes like 0x80070002, 0x800f081f, or 0x8024a105.',
+        causes: 'Corrupted temporary update files inside the C:\\Windows\\SoftwareDistribution folder or a frozen Windows Update background service.',
         steps: [
-          'Open Command Prompt as Administrator and stop update services: `net stop wuauserv && net stop cryptSvc && net stop bits && net stop msiserver`.',
-          'Rename corrupted update cache folders: `ren C:\\Windows\\SoftwareDistribution SoftwareDistribution.old` and `ren C:\\Windows\\System32\\catroot2 catroot2.old`.',
-          'Restart the update services: `net start wuauserv && net start cryptSvc && net start bits && net start msiserver`.',
-          'Run `DISM /Online /Cleanup-Image /RestoreHealth` and trigger a fresh update check via `usoclient StartInteractiveScan`.'
-        ]
+          {
+            title: 'Step 1: Open Command Prompt as Administrator',
+            beginnerPath: 'Press Windows Key -> Type "cmd" -> Click "Run as administrator" -> Click "Yes".',
+            detail: 'You need Admin rights to stop and reset the Windows Update background services.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Step 2: Stop Windows Update Background Services',
+            beginnerPath: 'Copy the command below, paste it into the black Admin CMD window, and press Enter.',
+            detail: 'This safely pauses Windows Update so we can clear the corrupted download folder.',
+            cmd: 'net stop wuauserv && net stop cryptSvc && net stop bits && net stop msiserver',
+            cmdExplain: 'Stops the 4 Windows background services responsible for downloading and installing updates.'
+          },
+          {
+            title: 'Step 3: Rename (Reset) the Corrupted Update Cache Folders',
+            beginnerPath: 'Copy and paste the command below into the same black window and press Enter.',
+            detail: 'Renaming SoftwareDistribution forces Windows to build a brand-new, clean update download folder.',
+            cmd: 'ren C:\\Windows\\SoftwareDistribution SoftwareDistribution.old && ren C:\\Windows\\System32\\catroot2 catroot2.old',
+            cmdExplain: 'Archives the broken Windows Update cache folders so Windows generates fresh ones.'
+          },
+          {
+            title: 'Step 4: Restart Update Services & Check for Updates',
+            beginnerPath: 'Copy and paste the command below, press Enter, then open Settings -> Windows Update -> Click "Check for updates".',
+            detail: 'Windows will now download a fresh copy of the update cleanly.',
+            cmd: 'net start wuauserv && net start cryptSvc && net start bits && net start msiserver',
+            cmdExplain: 'Restarts all 4 Windows Update services so updating can resume.'
+          }
+        ],
+        escalate: 'If a specific feature update still fails after resetting SoftwareDistribution, download the Windows Update Assistant directly from Microsoft.'
       },
       {
         id: 'sw-slow-windows',
-        title: 'Sluggish Windows Performance & 100% Disk / CPU Usage',
+        title: '13. 100% Disk Usage in Task Manager Making PC Extremely Slow',
+        category: 'Software',
+        severity: 'Medium',
+        estTime: '15–20 mins',
+        tools: 'Task Manager, Disk Cleanup, Startup Apps',
+        tags: ['Slow PC', '100% Disk', 'Lag', 'Startup', 'Performance'],
+        quickCheck: 'Check if Windows Update is actively installing updates in the background — wait 10 minutes if "Windows Modules Installer Worker" is running.',
+        symptoms: 'Mouse cursor stutters, clicking Start takes 10+ seconds, programs take forever to open, and Task Manager shows Disk at 99%–100%.',
+        causes: 'Too many programs launching automatically at startup, full C: drive, background search indexing loop, or an older mechanical HDD instead of an SSD.',
+        steps: [
+          {
+            title: 'Disable Unnecessary Startup Programs',
+            beginnerPath: 'Press Ctrl + Shift + Esc to open Task Manager -> Click the "Startup apps" tab on the left -> Right-click heavy apps (Spotify, Steam, Teams, OneDrive if unused) -> Click "Disable".',
+            detail: 'Disabling startup apps does NOT uninstall them — it just stops them from slowing down Windows when you turn on your PC.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Run Windows Disk Cleanup (System Files)',
+            beginnerPath: 'Press Windows Key -> Type "Disk Cleanup" -> Press Enter -> Click OK -> Click "Clean up system files" -> Check Temporary Files & Windows Update Cleanup -> Click OK.',
+            detail: 'Frees up gigabytes of junk cache files that slow down disk read speeds.',
+            cmd: 'cleanmgr',
+            cmdExplain: 'Launches the official Windows Disk Cleanup utility.'
+          },
+          {
+            title: 'Check Drive Health & Fragmentation / TRIM',
+            beginnerPath: 'Press Windows Key -> Type "Defragment and Optimize Drives" -> Press Enter -> Select your C: drive -> Click "Optimize".',
+            detail: 'Runs TRIM on SSDs or defragments older HDDs to restore normal read/write speed.',
+            cmd: 'dfrgui',
+            cmdExplain: 'Opens the Windows Drive Optimization tool to run TRIM on SSDs or defragment HDDs.'
+          }
+        ],
+        escalate: 'If Task Manager -> Performance -> Disk shows "HDD" (not SSD) and Disk stays at 100% permanently, recommend upgrading the PC to an NVMe/SATA SSD (makes the PC 5x faster).'
+      },
+      {
+        id: 'sw-no-audio',
+        title: '14. Missing Audio / No Sound Output on Speakers or Headset',
         category: 'Software',
         severity: 'Low',
-        estTime: '15–20 mins',
-        tools: 'Task Manager, Resource Monitor, Disk Cleanup',
-        tags: ['Slow PC', '100% Disk', 'Startup', 'Optimization'],
-        symptoms: 'Boot time exceeds 2 minutes, cursor stutters, and Task Manager shows sustained 100% Disk or high background CPU utilization.',
-        causes: 'Bloated startup programs, Windows Search indexing loop, fragmented/failing HDD, or accumulated temp/prefetch bloat.',
+        estTime: '10–15 mins',
+        tools: 'Sound Settings, Windows Audio Service, Device Manager',
+        tags: ['Audio', 'No Sound', 'Speakers', 'Headset', 'Microphone'],
+        quickCheck: 'Check that the speaker icon on the bottom-right taskbar is NOT muted (no X next to it) and volume is above 30%.',
+        symptoms: 'YouTube, Zoom, or system sounds play with no audio coming out of laptop speakers, USB headset, or 3.5mm headphones.',
+        causes: 'Windows switched default audio output to your monitor HDMI instead of your speakers/headset, or the Windows Audio service crashed.',
         steps: [
-          'Open Task Manager (`Ctrl+Shift+Esc`) -> Startup apps tab and disable high-impact non-essential applications.',
-          'Check Task Manager -> Processes to identify whether `SysMain`, `TiWorker.exe` (Windows Modules Installer), or antivirus scan is saturating I/O.',
-          'Verify SSD TRIM status is enabled by running `fsutil behavior query DisableDeleteNotify` (result `0` confirms TRIM is active).',
-          'Run Disk Cleanup (`cleanmgr`) as Administrator to purge Windows Update Cleanup, Delivery Optimization files, and temporary system files.'
-        ]
+          {
+            title: 'Switch the Active Sound Output Device (Fixes 70% of Audio Issues)',
+            beginnerPath: 'Click the Speaker/Volume icon in the bottom-right corner of the taskbar -> Click the little arrow/icon next to the volume slider -> Select your actual Speakers or Headset (not NVIDIA/Intel Display Audio).',
+            detail: 'Monitors with no built-in speakers often steal the default audio output when plugged in via HDMI.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Restart the Windows Audio Background Service',
+            beginnerPath: 'Press Win + R -> Type "services.msc" -> Press Enter -> Scroll down and find "Windows Audio" -> Right-click it -> Click "Restart".',
+            detail: 'Also right-click "Windows Audio Endpoint Builder" and click "Restart".',
+            cmd: 'services.msc',
+            cmdExplain: 'Opens Windows Services so you can restart the Windows Audio engine.'
+          },
+          {
+            title: 'Disable Audio Enhancements & Reinstall Audio Driver',
+            beginnerPath: 'Press Win + X -> Click "Device Manager" -> Expand "Sound, video and game controllers" -> Right-click "Realtek Audio" -> Click "Update driver" (or Uninstall & Restart).',
+            detail: 'Windows automatically reinstalls a fresh audio driver upon reboot.',
+            cmd: '',
+            cmdExplain: ''
+          }
+        ],
+        escalate: 'If a 3.5mm headset works in a phone but not the PC audio jack even after driver reinstall, test a USB headset — the motherboard audio jack may be physically damaged.'
       },
 
-      // ===================== NETWORK (VPN, LAN, WI-FI, VLAN) =====================
+      // ===================== NETWORK: VPN, LAN, WI-FI, VLAN (7 SOPs) =====================
       {
-        id: 'net-vpn-drop',
-        title: 'VPN Connection Failure, Drops & TLS / IKEv2 Handshake Errors',
+        id: 'net-vpn-no-access',
+        title: '15. VPN Connects But No Internet Access or Internal Company Sites Won\'t Load',
         category: 'Network',
-        severity: 'High',
-        estTime: '20–35 mins',
-        tools: 'VPN Client Logs, PowerShell, Wireshark / Firewall',
-        tags: ['VPN', 'IKEv2', 'OpenVPN', 'WireGuard', 'MTU', 'Firewall'],
-        symptoms: 'Client or Site-to-Site VPN fails at authentication/negotiation, connects with zero internal traffic, or disconnects every few minutes.',
-        causes: 'ISP/hotel firewall blocking UDP 500/4500 or TCP 443, packet fragmentation from oversized MTU, system clock skew breaking TLS certs, or split-tunnel routing conflict.',
+        severity: 'Medium',
+        estTime: '15–25 mins',
+        tools: 'Command Prompt (Admin), Network Connections (ncpa.cpl)',
+        tags: ['VPN', 'Split Tunnel', 'DNS', 'MTU', 'Company Network'],
+        quickCheck: 'Check if your home Wi-Fi IP address (`192.168.1.x`) is the exact same IP range as your office network — subnet overlap blocks traffic from routing through the VPN.',
+        symptoms: 'VPN client shows green "Connected", but internal intranet portals, shared drives, or regular websites fail to load.',
+        causes: 'VPN virtual adapter DNS not registering, packet fragmentation due to oversized MTU, or IPv6 conflicting with an IPv4-only VPN tunnel.',
         steps: [
-          'Verify base internet access and confirm system date/time are synced via NTP (`w32tm /resync`) since TLS certificates fail on clock skew.',
-          'Test VPN gateway reachability and port openness: `Test-NetConnection -ComputerName vpn.company.com -Port 443` (or check UDP 500/4500 for IPsec).',
-          'Check for local subnet overlap (e.g., home Wi-Fi using `192.168.1.0/24` colliding with corporate LAN `192.168.1.0/24`).',
-          'Lower virtual VPN adapter MTU to prevent fragmentation: `netsh interface ipv4 set subinterface "Ethernet 2" mtu=1350 store=persistent`.',
-          'Reset virtual TAP/TUN network adapter in Device Manager and flush DNS (`ipconfig /flushdns`) after tunnel establishment.'
-        ]
+          {
+            title: 'Flush DNS & Check VPN IP Address in Admin CMD',
+            beginnerPath: 'Press Windows Key -> Type "cmd" -> Click "Run as administrator" -> Paste the command below and press Enter.',
+            detail: 'Verify that your VPN adapter (Cisco AnyConnect, GlobalProtect, OpenVPN, WireGuard) received a valid company IP address.',
+            cmd: 'ipconfig /flushdns && ipconfig /all',
+            cmdExplain: 'Clears stale DNS records and displays your VPN adapter IP and DNS servers.'
+          },
+          {
+            title: 'Test Reaching Internal Server by IP vs. Name',
+            beginnerPath: 'In the same black CMD window, run a ping to an internal company server IP (ask IT or check your gateway) to see if DNS is the only problem.',
+            detail: 'If pinging the IP works (`Reply from 10.x.x.x`) but typing the website name fails, the VPN DNS suffix is not applying properly.',
+            cmd: 'nslookup internal.company.local',
+            cmdExplain: 'Checks which DNS server your PC is asking to translate internal company names.'
+          },
+          {
+            title: 'Temporarily Uncheck IPv6 on Your Wi-Fi / VPN Adapter',
+            beginnerPath: 'Press Win + R -> Type "ncpa.cpl" -> Press Enter -> Right-click your VPN adapter (and Wi-Fi adapter) -> Click "Properties" -> Uncheck "Internet Protocol Version 6 (TCP/IPv6)" -> Click OK.',
+            detail: 'Many corporate VPNs only route IPv4 traffic; disabling IPv6 prevents Windows from leaking queries outside the tunnel.',
+            cmd: 'ncpa.cpl',
+            cmdExplain: 'Opens Network Connections where you can adjust Wi-Fi and VPN adapter properties.'
+          },
+          {
+            title: 'Lower VPN Adapter MTU to Prevent Packet Drops (Fixes Slow/Hanging VPN)',
+            beginnerPath: 'Find your VPN adapter\'s exact name in `ncpa.cpl` (e.g., "Ethernet 2" or "Local Area Connection"), then run the command below in Admin CMD.',
+            detail: 'Lowering MTU from 1500 to 1350 stops home routers/mobile hotspots from dropping encrypted VPN packets.',
+            cmd: 'netsh interface ipv4 set subinterface "Ethernet 2" mtu=1350 store=persistent',
+            cmdExplain: 'Adjusts packet size (MTU) so encrypted VPN traffic passes cleanly through home routers.'
+          }
+        ],
+        escalate: 'If your home router uses the exact same subnet (e.g., 192.168.1.0/24) as the office LAN, change your home router LAN IP to 192.168.50.1 or escalate to NetOps for split-tunnel routing.'
       },
       {
-        id: 'net-vlan-trunk',
-        title: 'VLAN Inter-Routing Failure & Switch Trunk Port Misconfiguration',
+        id: 'net-vpn-disconnect',
+        title: '16. VPN Keeps Disconnecting or Fails with Authentication / IKEv2 / SSL Error',
         category: 'Network',
-        severity: 'High',
-        estTime: '25–45 mins',
-        tools: 'SSH / Console Cable, Switch CLI (Cisco/Aruba/UniFi)',
-        tags: ['VLAN', '802.1Q', 'Trunk', 'Switch', 'Routing'],
-        symptoms: 'Devices assigned to a specific VLAN cannot obtain DHCP addresses, cannot ping their SVI gateway, or lose connectivity across uplink switches.',
-        causes: 'Access port assigned to wrong VLAN, 802.1Q trunk missing allowed VLAN ID, native VLAN mismatch between switches, or missing IP helper-address.',
+        severity: 'Medium',
+        estTime: '15–30 mins',
+        tools: 'Admin CMD, Windows Time Settings, PowerShell',
+        tags: ['VPN', 'Disconnect', 'IKEv2', 'TLS', 'Firewall', 'Hotspot'],
+        quickCheck: 'Check that your PC clock and time zone are accurate! VPN security certificates automatically reject connections if your PC clock is off by more than 5 minutes.',
+        symptoms: 'VPN refuses to connect ("Authentication failed", "VPN server did not respond") or drops every 2–5 minutes on hotel/home Wi-Fi.',
+        causes: 'Out-of-sync Windows system clock breaking TLS certificates, ISP/hotel firewall blocking IPsec UDP ports 500/4500, or Wi-Fi adapter going to sleep.',
         steps: [
-          'Inspect switch port assignment and operational mode via CLI: `show vlan brief` and `show interfaces status`.',
-          'Verify uplink trunk ports allow the target VLAN and share the exact same Native VLAN: `show interfaces trunk`.',
-          'Confirm Layer 3 Switch Virtual Interface (SVI) or Router-on-a-Stick subinterface is `up/up`: `show ip interface brief`.',
-          'If DHCP server resides on a different VLAN/subnet, verify `ip helper-address <DHCP_SERVER_IP>` is configured on the client VLAN SVI.',
-          'Test ping from the host to its local VLAN SVI default gateway first, then across inter-VLAN subnets to isolate L2 vs L3 failure.'
-        ]
+          {
+            title: 'Sync Your Windows Clock Immediately',
+            beginnerPath: 'Right-click the Clock in the bottom-right corner of your taskbar -> Click "Adjust date and time" -> Click "Sync now" under Additional settings.',
+            detail: 'Or run the command below in Admin CMD to force an instant time sync.',
+            cmd: 'w32tm /resync /force',
+            cmdExplain: 'Synchronizes your computer clock with internet time servers so VPN security certificates validate.'
+          },
+          {
+            title: 'Test If Your Wi-Fi / Firewall Is Blocking the VPN Port',
+            beginnerPath: 'Right-click Start -> Click "Terminal (Admin)" or "PowerShell (Admin)" -> Replace `vpn.yourcompany.com` with your VPN address and press Enter.',
+            detail: 'If `TcpTestSucceeded` says `False`, the hotel/public Wi-Fi firewall is blocking VPN connections — test using your phone\'s mobile hotspot to confirm.',
+            cmd: 'Test-NetConnection -ComputerName vpn.yourcompany.com -Port 443',
+            cmdExplain: 'Tests whether port 443 (SSL VPN) is open and reachable from your current internet connection.'
+          },
+          {
+            title: 'Prevent Your Wi-Fi Card from Sleeping During VPN Sessions',
+            beginnerPath: 'Press Win + X -> Click "Device Manager" -> Expand "Network adapters" -> Right-click your Wi-Fi adapter -> Click "Properties" -> Click "Power Management" tab -> Uncheck "Allow the computer to turn off this device to save power" -> Click OK.',
+            detail: 'Stops brief micro-drops in Wi-Fi that immediately kill active VPN tunnels.',
+            cmd: '',
+            cmdExplain: ''
+          }
+        ],
+        escalate: 'If VPN fails across both home Wi-Fi and mobile hotspot with valid credentials, escalate to Network/Security Admin to check RADIUS/MFA logs or VPN gateway status.'
       },
       {
         id: 'net-lan-apipa',
-        title: 'LAN Wired No Internet / APIPA (169.254.x.x) IP Address',
+        title: '17. LAN Ethernet Shows "Unidentified Network" or "No Internet" (169.254.x.x IP)',
         category: 'Network',
         severity: 'Medium',
         estTime: '15–25 mins',
-        tools: 'Cable Tester, CMD, Switch Port Check',
-        tags: ['LAN', 'Ethernet', 'DHCP', 'APIPA', '169.254'],
-        symptoms: 'Ethernet shows "Unidentified network / No Internet" and `ipconfig` displays an autoconfiguration IPv4 address starting with `169.254.x.x`.',
-        causes: 'Client DHCP Discover packets cannot reach the DHCP server due to bad patch cable, disabled switch port, wrong VLAN, or exhausted DHCP address pool.',
+        tools: 'Command Prompt (Admin), Spare Ethernet Patch Cable',
+        tags: ['LAN', 'Ethernet', 'Cable', 'No Internet', 'DHCP', 'APIPA', '169.254'],
+        quickCheck: 'Look at the Ethernet port on the back of your PC where the network cable plugs in: a solid green/amber light means physical link is good; NO lights at all means a dead cable or unplugged wall jack.',
+        symptoms: 'Wired Ethernet icon shows a globe with a no-entry symbol ("Unidentified network / No Internet"), and `ipconfig` shows an IP starting with `169.254.x.x`.',
+        causes: 'Your computer asked the router/DHCP server for an IP address and got no reply — caused by a bad Cat5e/Cat6 cable, unplugged switch port, wrong VLAN, or glitched Windows network stack.',
         steps: [
-          'Check physical RJ45 NIC link/activity LEDs and test wall jack/patch cable continuity with a cable tester or known-good Cat6 cable.',
-          'Force a fresh DHCP lease cycle: `ipconfig /release && ipconfig /renew` and check `ipconfig /all` for DHCP Server IP.',
-          'Check DHCP server scope utilization to verify available IP leases are not 100% exhausted.',
-          'Verify switch port is not in `err-disabled` state (e.g., due to Port Security MAC violation or BPDU Guard).',
-          'Reset Windows TCP/IP stack if DHCP client service fails locally: `netsh int ip reset && netsh winsock reset` followed by reboot.'
-        ]
+          {
+            title: 'Swap the Ethernet Patch Cable & Check Wall Port',
+            beginnerPath: 'Unplug the Ethernet cable from both the PC and the wall jack, inspect the clear plastic clips to ensure they click tightly, and test with a known-working Ethernet cable.',
+            detail: 'A single broken wire inside a Cat6 cable can prevent DHCP packets from reaching the switch.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Request a Fresh IP Address via Admin CMD',
+            beginnerPath: 'Press Windows Key -> Type "cmd" -> Click "Run as administrator" -> Paste the command below and press Enter.',
+            detail: 'Check the output: if IPv4 Address now starts with `192.168.x.x` or `10.x.x.x`, your LAN connection is fixed!',
+            cmd: 'ipconfig /release && ipconfig /renew',
+            cmdExplain: 'Releases the invalid 169.254.x.x address and asks your router/DHCP server for a valid network IP.'
+          },
+          {
+            title: 'Reset Windows TCP/IP & Winsock Network Stack',
+            beginnerPath: 'If `ipconfig /renew` fails with an error, paste the command below into Admin CMD, press Enter, and RESTART your computer.',
+            detail: 'Repairs corrupted Windows networking protocols.',
+            cmd: 'netsh int ip reset && netsh winsock reset',
+            cmdExplain: 'Resets Windows TCP/IP and Winsock networking components back to clean defaults.'
+          }
+        ],
+        escalate: 'If a known-good laptop plugged into the same wall jack also gets a `169.254.x.x` IP, the wall port is unpatched or disabled on the network switch — escalate to Network Admin with the wall jack label number.'
       },
       {
         id: 'net-wifi-drops',
-        title: 'Wi-Fi Connected, No Internet / Frequent Roaming Drops',
+        title: '18. Wi-Fi Connected, No Internet / Frequent Wi-Fi Drops & Weak Signal',
         category: 'Network',
-        severity: 'Medium',
-        estTime: '15–25 mins',
-        tools: 'netsh wlan, Wi-Fi Analyzer, Device Manager',
-        tags: ['Wi-Fi', 'Wireless', '802.11', 'Roaming', 'NIC'],
-        symptoms: 'Laptop connects to SSID with full bars but displays "No Internet, secured", or drops connection every 10–15 minutes.',
-        causes: 'Co-channel interference on 2.4GHz, aggressive NIC power-saving mode, corrupted WLAN profile, or sticky AP roaming threshold.',
+        severity: 'Low',
+        estTime: '10–20 mins',
+        tools: 'Windows Wi-Fi Settings, Admin CMD',
+        tags: ['Wi-Fi', 'Wireless', 'No Internet', 'Disconnects', 'Slow Wi-Fi'],
+        quickCheck: 'Check if your phone connected to the same Wi-Fi network has internet. If your phone also says "No Internet", restart your Wi-Fi router/modem for 30 seconds.',
+        symptoms: 'Laptop connects to Wi-Fi but says "No Internet, secured", webpages time out, or Wi-Fi disconnects every few minutes.',
+        causes: 'Corrupted saved Wi-Fi password/profile, laptop clinging to a distant 2.4GHz router band instead of fast 5GHz, or outdated wireless driver.',
         steps: [
-          'Run `netsh wlan show interfaces` to inspect signal percentage, radio type (802.11ax/ac), channel, and transmit/receive rates.',
-          'Forget and recreate the wireless profile: `netsh wlan delete profile name="Corp-WiFi"` and reconnect with fresh credentials.',
-          'Open Device Manager -> Network adapters -> Wi-Fi Adapter Properties -> Power Management and uncheck "Allow the computer to turn off this device to save power".',
-          'Under Advanced adapter properties, set Preferred Band to `5GHz` and adjust Roaming Aggressiveness to Medium-High in multi-AP offices.',
-          'Generate a detailed Windows wireless diagnostic log via `netsh wlan show wlanreport` to inspect exact disconnect reason codes.'
-        ]
+          {
+            title: 'Forget and Reconnect to the Wi-Fi Network',
+            beginnerPath: 'Click the Wi-Fi icon in the bottom-right taskbar -> Click "Manage Wi-Fi connections" (>) -> Right-click your Wi-Fi name -> Click "Forget" -> Click it again and re-enter the password.',
+            detail: 'Clears outdated WPA2/WPA3 security keys and cached gateway settings.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Check Signal Strength & Connection Speed in CMD',
+            beginnerPath: 'Press Windows Key -> Type "cmd" -> Press Enter -> Paste the command below to inspect your live Wi-Fi signal percentage and band.',
+            detail: 'If Signal is below 50%, move closer to the Wi-Fi access point or switch from 2.4GHz to 5GHz.',
+            cmd: 'netsh wlan show interfaces',
+            cmdExplain: 'Displays your exact Wi-Fi signal strength %, radio type (Wi-Fi 5/6), channel, and link speed.'
+          },
+          {
+            title: 'Prefer 5GHz Band for Faster, Cleaner Wi-Fi',
+            beginnerPath: 'Press Win + X -> Click "Device Manager" -> Expand "Network adapters" -> Right-click your Wi-Fi card -> Click "Properties" -> Click "Advanced" tab -> Select "Preferred Band" -> Choose "Prefer 5GHz band" -> Click OK.',
+            detail: 'Avoids crowded 2.4GHz interference from Bluetooth devices and microwaves.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Run Windows Network Adapter Reset (Last Resort)',
+            beginnerPath: 'Press Windows Key -> Type "Network reset" -> Press Enter -> Click "Reset now" -> Click "Yes" (PC will restart in 5 minutes).',
+            detail: 'Reinstalls all Wi-Fi and Ethernet adapters cleanly.',
+            cmd: '',
+            cmdExplain: ''
+          }
+        ],
+        escalate: 'If Wi-Fi adapter disappears completely from Device Manager (`ncpa.cpl` shows no Wi-Fi icon), the internal M.2 Wi-Fi card may need reseating or replacement.'
+      },
+      {
+        id: 'net-vlan-trunk',
+        title: '19. VLAN Misconfiguration: Device Gets Wrong IP or Can\'t Reach Internal Servers',
+        category: 'Network',
+        severity: 'High',
+        estTime: '20–45 mins',
+        tools: 'Switch CLI (SSH/Console), Admin CMD (`ipconfig`)',
+        tags: ['VLAN', '802.1Q', 'Trunk', 'Access Port', 'Switch', 'Subnet', 'DHCP'],
+        quickCheck: 'Run `ipconfig` on the user PC to check its IP subnet (e.g., `10.10.20.x` vs `10.10.50.x`). The 3rd octet immediately tells you which VLAN subnet the switch port placed the device into!',
+        symptoms: 'A newly connected PC, IP phone, or printer receives an IP address from the wrong department/guest VLAN, cannot reach internal servers, or gets no DHCP IP on a specific switch port.',
+        causes: 'Switch port assigned to the wrong access VLAN, uplink trunk port missing `switchport trunk allowed vlan <ID>`, Native VLAN mismatch between switches, or missing `ip helper-address` for DHCP relay.',
+        steps: [
+          {
+            title: 'Verify Which IP Subnet the Client PC Received',
+            beginnerPath: 'On the affected PC, press Windows Key -> Type "cmd" -> Press Enter -> Run `ipconfig` and note the IPv4 Address and Default Gateway.',
+            detail: 'Compare the Default Gateway against your company VLAN IP scheme (e.g., VLAN 10 Staff = 10.10.10.1, VLAN 20 Voice = 10.10.20.1, VLAN 99 Guest = 10.10.99.1).',
+            cmd: 'ipconfig | findstr /i "IPv4 Gateway"',
+            cmdExplain: 'Quickly prints only the IPv4 address and Default Gateway to identify which VLAN subnet the PC is in.'
+          },
+          {
+            title: 'Check Switch Access Port VLAN Assignment (Cisco / Enterprise Switch CLI)',
+            beginnerPath: 'Connect to the access switch via SSH/PuTTY and inspect the port where the device is plugged in.',
+            detail: 'Ensure the port is set to `switchport mode access` and `switchport access vlan <CORRECT_ID>` (plus `switchport voice vlan <VOICE_ID>` if an IP phone is daisy-chained).',
+            cmd: 'show vlan brief',
+            cmdExplain: 'Switch CLI: Lists all configured VLAN IDs, names, and which physical ports belong to each VLAN.'
+          },
+          {
+            title: 'Verify Uplink Trunk Ports Allow the VLAN & Match Native VLAN',
+            beginnerPath: 'On both the access switch and core/distribution switch, verify that the uplink port carries the target VLAN.',
+            detail: 'If a VLAN works on Switch A but fails on Switch B, the uplink trunk between them is almost always missing that VLAN ID in its allowed list.',
+            cmd: 'show interfaces trunk',
+            cmdExplain: 'Switch CLI: Shows 802.1Q trunk ports, native VLAN, and allowed VLANs forwarding across uplinks.'
+          },
+          {
+            title: 'Check Layer 3 Gateway (SVI) & DHCP Relay Helper',
+            beginnerPath: 'On the Layer 3 core switch or router, check that `interface Vlan<ID>` is `up/up` and has an `ip helper-address` pointing to your DHCP server.',
+            detail: 'Without `ip helper-address`, DHCP broadcast packets cannot cross from a user VLAN to a centralized DHCP server.',
+            cmd: 'show ip interface brief',
+            cmdExplain: 'Switch/Router CLI: Confirms whether the VLAN gateway interface (SVI) is up and has its IP assigned.'
+          }
+        ],
+        escalate: 'If Layer 2 VLAN tagging and Layer 3 SVI gateway are healthy but traffic between two VLANs is blocked, escalate to Firewall/NetOps to check Inter-VLAN ACLs or firewall security policies.'
       },
       {
         id: 'net-dns-failure',
-        title: 'DNS Resolution Failure (IP Pings Work, Websites Fail)',
+        title: '20. Website Won\'t Load ("DNS_PROBE_FINISHED_NXDOMAIN" or Connection Timed Out)',
         category: 'Network',
         severity: 'Low',
         estTime: '10–15 mins',
-        tools: 'nslookup, CMD, Hosts File',
-        tags: ['DNS', 'nslookup', 'Browser', 'Name Resolution'],
-        symptoms: 'Browsers show DNS_PROBE_FINISHED_NXDOMAIN or "Server IP address could not be found", while `ping 8.8.8.8` succeeds.',
-        causes: 'Stale local DNS resolver cache, unreachable internal Active Directory DNS server, rogue static DNS entry, or corrupted `hosts` file.',
+        tools: 'Command Prompt (Admin), Network Adapter IPv4 Settings',
+        tags: ['DNS', 'Browser', 'Website Not Loading', 'NXDOMAIN', 'Internet'],
+        quickCheck: 'Test opening two different websites (e.g., google.com and microsoft.com) or try an Incognito/Private browser window to rule out a single website outage.',
+        symptoms: 'Browser shows "This site can\'t be reached", "DNS_PROBE_FINISHED_NXDOMAIN", or "Server IP address could not be found", even though Wi-Fi/Ethernet says Connected.',
+        causes: 'Outdated or poisoned local DNS cache on your PC, slow/unresponsive ISP DNS server, or leftover proxy/VPN DNS settings.',
         steps: [
-          'Confirm raw IP connectivity with `ping 1.1.1.1`, then test domain resolution with `nslookup google.com` to see which DNS server responds.',
-          'Test against an external resolver (`nslookup google.com 8.8.8.8`) to determine if the issue is local PC config vs. internal DNS server outage.',
-          'Flush local DNS client cache and re-register AD DNS records: `ipconfig /flushdns && ipconfig /registerdns`.',
-          'Inspect `C:\\Windows\\System32\\drivers\\etc\\hosts` in Notepad (Admin) for unauthorized or outdated static IP overrides.'
-        ]
+          {
+            title: 'Flush Your Computer’s Local DNS Cache',
+            beginnerPath: 'Press Windows Key -> Type "cmd" -> Click "Run as administrator" -> Paste the command below and press Enter.',
+            detail: 'Think of DNS as the internet’s phonebook — flushing deletes outdated website addresses stored on your PC.',
+            cmd: 'ipconfig /flushdns && ipconfig /registerdns',
+            cmdExplain: 'Clears cached website address lookups and refreshes your PC’s network registration.'
+          },
+          {
+            title: 'Test Raw Internet vs. DNS Lookup',
+            beginnerPath: 'In the same black CMD window, run the command below. If `ping 8.8.8.8` gets replies (`time=15ms`), your internet cable/Wi-Fi works and only DNS is broken!',
+            detail: 'This isolates a DNS problem from a complete internet outage in 3 seconds.',
+            cmd: 'ping 8.8.8.8 -n 4 && nslookup google.com',
+            cmdExplain: 'Tests raw internet connectivity to Google’s IP and checks if your DNS server can translate domain names.'
+          },
+          {
+            title: 'Switch to Reliable Cloudflare (1.1.1.1) or Google (8.8.8.8) DNS',
+            beginnerPath: 'Press Win + R -> Type "ncpa.cpl" -> Press Enter -> Right-click your active Wi-Fi or Ethernet -> Click "Properties" -> Double-click "Internet Protocol Version 4 (TCP/IPv4)".',
+            detail: 'Select "Use the following DNS server addresses" -> Preferred DNS: `1.1.1.1` -> Alternate DNS: `8.8.8.8` -> Click OK. (Note: On corporate Active Directory PCs, keep corporate internal DNS first!)',
+            cmd: '',
+            cmdExplain: ''
+          }
+        ],
+        escalate: 'If changing DNS still fails on every website while `ping 8.8.8.8` works, check browser Proxy settings (`inetcpl.cpl` -> Connections -> LAN settings -> uncheck Proxy server).'
       },
       {
         id: 'net-smb-share',
-        title: 'Network Shared Drive / SMB Folder Access Denied',
+        title: '21. Shared Network Drive / SMB Folder (`\\\\server\\share`) Access Denied',
         category: 'Network',
-        severity: 'Low',
+        severity: 'Medium',
         estTime: '15–20 mins',
-        tools: 'File Explorer, Credential Manager, CMD (`net use`)',
-        tags: ['SMB', 'File Share', 'NAS', 'Mapped Drive', 'Permissions'],
-        symptoms: 'Mapping `\\\\server\\share` fails with "Access is denied", "Multiple connections to a server... not allowed", or network path not found.',
-        causes: 'Cached conflicting SMB session credentials, NTFS vs. Share permission mismatch, or SMBv1/guest authentication blocked by policy.',
+        tools: 'File Explorer, Admin CMD (`net use`), Credential Manager',
+        tags: ['Shared Drive', 'SMB', 'Network Folder', 'Access Denied', 'Mapped Drive'],
+        quickCheck: 'Make sure you are connected to the office LAN/Wi-Fi or Corporate VPN — company shared folders cannot be reached from home without VPN.',
+        symptoms: 'Clicking a mapped drive (Z: or S:) shows a red X, "Windows cannot access \\\\server\\share", "Access is denied", or "Multiple connections to a server... not allowed".',
+        causes: 'Windows holding onto an old cached login session to the file server, VPN disconnected, or missing folder permissions.',
         steps: [
-          'Verify port 445 reachability to the file server: `Test-NetConnection -ComputerName fileserver01 -Port 445`.',
-          'Purge stuck SMB connections in Command Prompt: `net use * /delete /y` and clear saved server entries in Windows Credential Manager.',
-          'Re-map the drive explicitly using domain credentials: `net use Z: \\\\fileserver01\\Department /user:DOMAIN\\username /persistent:yes`.',
-          'On the file server, confirm the user’s security group has both Share Permissions (Change/Full) and NTFS Security folder permissions.'
-        ]
+          {
+            title: 'Clear Stuck Network Share Sessions via CMD',
+            beginnerPath: 'Press Windows Key -> Type "cmd" -> Press Enter -> Paste the command below and press Enter to close hung folder sessions.',
+            detail: 'Fixes the common "Multiple connections to a server or shared resource by the same user" error.',
+            cmd: 'net use * /delete /y',
+            cmdExplain: 'Safely disconnects stuck Windows network folder sessions so you can reconnect cleanly.'
+          },
+          {
+            title: 'Remove Old Server Passwords from Credential Manager',
+            beginnerPath: 'Press Windows Key -> Type "Credential Manager" -> Press Enter -> Click "Windows Credentials" -> Find the file server name -> Click "Remove".',
+            detail: 'Ensures Windows prompts you for your current active password instead of sending an expired one.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Test Reachability & Re-Map the Network Drive',
+            beginnerPath: 'Open File Explorer (Win + E) -> Click "This PC" on the left -> Click the three dots (...) or "Computer" tab at the top -> Click "Map network drive".',
+            detail: 'Pick a Drive letter (e.g., Z:), type `\\\\server\\share`, check "Connect using different credentials" if needed, and click Finish.',
+            cmd: '',
+            cmdExplain: ''
+          }
+        ],
+        escalate: 'If you can open the main `\\\\server` folder but get "Access Denied" on one specific department subfolder, escalate to IT Admin to add your user account to that folder’s Active Directory security group.'
       },
 
-      // ===================== OTHER (SECURITY, AD, PRINTERS, MFA) =====================
+      // ===================== PRINTERS & PERIPHERALS (5 SOPs) =====================
+      {
+        id: 'prt-offline-spooler',
+        title: '22. Printer Shows "Offline" or Print Jobs Stuck Forever in Queue (Spooler Reset)',
+        category: 'Printers & Peripherals',
+        severity: 'Low',
+        estTime: '5–15 mins',
+        tools: 'Command Prompt (Admin), Services (`services.msc`)',
+        tags: ['Printer', 'Offline', 'Print Queue', 'Stuck', 'Spooler'],
+        quickCheck: 'Check the printer’s front LCD screen: make sure it is awake, has paper in the tray, has no blinking red error light, and is connected to the same Wi-Fi/LAN as your PC.',
+        symptoms: 'You click Print, nothing comes out, the document stays stuck at "Printing" or "Deleting" forever, or Windows says the printer is "Offline".',
+        causes: 'A corrupted print file jammed the Windows Print Spooler background service, or Windows falsely marked the printer "Use Printer Offline".',
+        steps: [
+          {
+            title: 'Uncheck "Use Printer Offline" in Devices and Printers',
+            beginnerPath: 'Press Win + R -> Type "control printers" -> Press Enter -> Right-click your printer -> Click "See what\'s printing" -> Click "Printer" in the top-left menu -> Make sure "Use Printer Offline" and "Pause Printing" are UNCHECKED.',
+            detail: 'Sometimes a brief Wi-Fi hiccup flips "Use Printer Offline" on and Windows never turns it back off automatically.',
+            cmd: 'control printers',
+            cmdExplain: 'Opens the classic Windows Devices and Printers window.'
+          },
+          {
+            title: 'Clear Jammed Print Queue & Restart Print Spooler (One-Click Admin Fix)',
+            beginnerPath: 'Press Windows Key -> Type "cmd" -> Click "Run as administrator" -> Click "Yes" -> Copy the entire command below, paste it into the black window, and press Enter.',
+            detail: 'This stops the Print Spooler service, deletes all stuck/corrupted print jobs, and restarts the printing engine cleanly.',
+            cmd: 'net stop spooler && del /Q /F /S "%systemroot%\\System32\\spool\\PRINTERS\\*.*" && net start spooler',
+            cmdExplain: 'Stops the Windows Print Spooler, wipes stuck print jobs, and restarts the print service.'
+          },
+          {
+            title: 'Power-Cycle the Printer & Print a Test Page',
+            beginnerPath: 'Turn off the printer power switch, wait 15 seconds, turn it back on, then right-click the printer in `control printers` -> "Printer properties" -> Click "Print Test Page".',
+            detail: 'If the Windows Test Page prints, your printer queue is completely fixed!',
+            cmd: '',
+            cmdExplain: ''
+          }
+        ],
+        escalate: 'If the printer goes back "Offline" every time the router reboots, follow SOP #23 below to lock the printer to a permanent Standard TCP/IP Port.'
+      },
+      {
+        id: 'prt-network-tcpip',
+        title: '23. Network / Wi-Fi Printer Not Found or Won\'t Print After Router/IP Change',
+        category: 'Printers & Peripherals',
+        severity: 'Medium',
+        estTime: '15–20 mins',
+        tools: 'Printer Configuration Page, Control Panel (`control printers`)',
+        tags: ['Printer', 'Wi-Fi Printer', 'IP Address', 'TCP/IP Port', 'WSD'],
+        quickCheck: 'Print a "Network Configuration Page" directly from the printer’s physical buttons/screen (usually under Settings -> Reports -> Network Config) to see its current IP address (e.g., `192.168.1.120`).',
+        symptoms: 'Windows cannot find the Wi-Fi/network printer, or printing fails because the router gave the printer a new IP address.',
+        causes: 'Windows defaults to unreliable "WSD" auto-discovery ports which break whenever a router restarts and assigns the printer a new DHCP IP address.',
+        steps: [
+          {
+            title: 'Find the Printer’s Current IP Address from Its Screen',
+            beginnerPath: 'On the printer’s physical touchscreen or buttons, go to Network / Wi-Fi Settings (or print a Network Status report) and write down its IPv4 Address (e.g., `192.168.1.145`).',
+            detail: 'Verify your PC can reach that IP by opening CMD and running `ping 192.168.1.145` (replace with your printer’s IP).',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Add the Printer Manually Using a Permanent TCP/IP Port',
+            beginnerPath: 'Press Win + R -> Type "control printers" -> Press Enter -> Click "Add a printer" at the top -> Click "The printer that I want isn\'t listed" at the bottom.',
+            detail: 'Select "Add a printer using an IP address or hostname" -> Click Next -> Set Device type to "TCP/IP Device" -> Type the printer’s IP address -> Click Next and finish the wizard.',
+            cmd: 'control printers',
+            cmdExplain: 'Opens Devices and Printers to add a rock-solid Standard TCP/IP printer port.'
+          },
+          {
+            title: 'Set a DHCP Reservation on the Router (Prevents Future IP Changes)',
+            beginnerPath: 'Log into your router/DHCP server (or ask Network Admin) and reserve that IP address for the printer’s MAC address so it never changes again.',
+            detail: 'This permanently eliminates "Printer Offline" issues caused by IP address changes.',
+            cmd: '',
+            cmdExplain: ''
+          }
+        ],
+        escalate: 'If the printer IP is `0.0.0.0` or `169.254.x.x` on its network report, reconnect the printer to your Wi-Fi SSID or check its Ethernet wall jack.'
+      },
+      {
+        id: 'prt-blank-streaks',
+        title: '24. Printer Printing Blank Pages, Streaky Lines, or Garbled Symbols',
+        category: 'Printers & Peripherals',
+        severity: 'Low',
+        estTime: '15–20 mins',
+        tools: 'Printer Maintenance Menu, Official OEM Printer Driver',
+        tags: ['Printer', 'Blank Pages', 'Streaks', 'Toner', 'Ink', 'Driver'],
+        quickCheck: 'Check toner or ink levels on the printer display, and ensure any orange protective shipping tape was removed from newly installed cartridges.',
+        symptoms: 'Pages come out completely blank, faded with missing colors/horizontal white lines, or covered in random nonsense symbols (`@#$%&`) across dozens of pages.',
+        causes: 'Clogged inkjet printhead nozzles, empty/unshaken laser toner cartridge, or using a generic Microsoft Class Driver instead of the official HP/Brother/Canon/Epson PCL6 driver.',
+        steps: [
+          {
+            title: 'Fix Garbled / Nonsense Symbol Printing (Wrong Driver Language)',
+            beginnerPath: 'Cancel all print jobs immediately -> Download the official "Full Feature / PCL6" driver from the printer manufacturer\'s website (HP, Brother, Canon, Epson, Kyocera) instead of the generic Windows driver.',
+            detail: 'Garbled symbols happen when a PostScript file is sent to a PCL-only printer driver.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Run Built-In Printhead Cleaning (Inkjet Printers)',
+            beginnerPath: 'On the printer screen (or in Printer Properties -> Maintenance / Preferences), run "Printhead Cleaning" followed by "Nozzle Check".',
+            detail: 'If lines are still broken, run a second cleaning cycle and wait 5 minutes for ink to settle.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Gently Rock the Toner Cartridge (Laser Printers)',
+            beginnerPath: 'Open the printer front cover, pull out the toner cartridge, hold it horizontally and gently rock it side-to-side 5 times to redistribute toner powder, then reinsert it.',
+            detail: 'Also check that the green/blue corona wire slider tab on the drum unit is slid back and forth and returned to its home arrow.',
+            cmd: '',
+            cmdExplain: ''
+          }
+        ],
+        escalate: 'If pages are still completely blank after fresh toner/ink and official OEM driver installation, the laser scanner unit or printhead hardware has failed.'
+      },
+      {
+        id: 'prt-paper-jam',
+        title: '25. Paper Jam Error When No Paper Is Stuck / Roller Feed Failure',
+        category: 'Printers & Peripherals',
+        severity: 'Low',
+        estTime: '10–15 mins',
+        tools: 'Flashlight, Lint-Free Cloth Dampened with Water',
+        tags: ['Printer', 'Paper Jam', 'Tray', 'Roller', 'Scanner'],
+        quickCheck: 'Fan the stack of paper before placing it in the tray so sheets are not stuck together by static humidity, and slide the blue/gray paper guides snugly against the paper edges without bending them.',
+        symptoms: 'Printer refuses to print and flashes "Paper Jam in Tray 1 / Rear Cover", even after you pulled the jammed sheet out.',
+        causes: 'A tiny torn corner of paper hiding near an optical paper sensor, dusty rubber pickup rollers slipping on paper, or paper size mismatch.',
+        steps: [
+          {
+            title: 'Inspect All Three Access Doors with a Flashlight',
+            beginnerPath: 'Turn off the printer -> Open (1) Front Toner Door, (2) Rear Duplex Door, and (3) Pull out the bottom Paper Tray completely.',
+            detail: 'Shine a flashlight inside to spot tiny torn scraps of paper or stuck labels blocking the small black plastic paper sensor flags.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Clean Dust Off Rubber Paper Pickup Rollers',
+            beginnerPath: 'Locate the gray rubber rollers inside the paper tray area and wipe them firmly with a lint-free cloth slightly dampened with clean water (no harsh chemicals).',
+            detail: 'Paper dust coats rubber rollers and makes them too smooth to grip and feed paper.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Verify Paper Size Settings Match (Letter vs. A4)',
+            beginnerPath: 'Check that both the printer screen AND Windows Print Preferences are set to the exact same paper size (e.g., A4 or Letter 8.5x11).',
+            detail: 'Mismatched tray size settings often trigger false jam/load errors.',
+            cmd: '',
+            cmdExplain: ''
+          }
+        ],
+        escalate: 'If the printer immediately reports a paper jam on power-up with zero paper inside, a mechanical sensor lever is broken — escalate for printer technician service.'
+      },
+      {
+        id: 'prt-dual-monitors',
+        title: '26. Dual Monitors Not Detecting Second Screen or Wrong Resolution / Hz',
+        category: 'Printers & Peripherals',
+        severity: 'Low',
+        estTime: '10–15 mins',
+        tools: 'Windows Display Settings (`Win + P`), GPU Drivers',
+        tags: ['Monitor', 'Dual Screen', 'Second Monitor', 'Display', 'Resolution', 'HDMI'],
+        quickCheck: 'Press `Win + P` on your keyboard and make sure "Extend" is selected (if "PC screen only" is selected, the second monitor stays intentionally blank!).',
+        symptoms: 'Second monitor says "No Signal" or stays black, displays the same screen instead of extending, or looks blurry/stretched.',
+        causes: 'Windows projection mode set to "PC screen only", unpowered USB-C docking station, passive adapter incompatibility, or outdated graphics driver.',
+        steps: [
+          {
+            title: 'Switch Projection Mode to "Extend"',
+            beginnerPath: 'Hold the Windows Key and tap P (`Win + P`) -> Click "Extend" in the right-hand sidebar.',
+            detail: 'This turns your second monitor into extra workspace.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Force Windows to Detect & Set Native Resolution',
+            beginnerPath: 'Right-click an empty area on your Desktop -> Click "Display settings" -> Scroll down and click "Detect" next to Multiple displays.',
+            detail: 'Click each monitor box (1 and 2) and set "Display resolution" to the option marked "(Recommended)".',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Reset Graphics Driver Shortcut (Fixes Frozen/Blank External Display)',
+            beginnerPath: 'Press these 4 keys together at the exact same time: Win + Ctrl + Shift + B.',
+            detail: 'Your screen will blink once and play a short beep — this safely restarts the Windows graphics driver without closing your open work.',
+            cmd: '',
+            cmdExplain: ''
+          }
+        ],
+        escalate: 'If connecting through a USB-C dock, verify your laptop’s USB-C port supports DisplayPort Alt-Mode / Thunderbolt (some basic USB-C ports only carry data, not video).'
+      },
+
+      // ===================== OTHER: SECURITY, AD, ACCOUNTS (3 SOPs) =====================
       {
         id: 'sec-malware-incident',
-        title: 'Suspected Malware, Ransomware, or Phishing Compromise',
+        title: '27. Suspected Malware, Ransomware, or Phishing Link Clicked (Emergency Containment)',
         category: 'Other',
         severity: 'High',
-        estTime: '30–60 mins',
-        tools: 'EDR / Microsoft Defender Offline, Autoruns, Entra ID / AD',
-        tags: ['Security', 'Malware', 'Ransomware', 'Phishing', 'Incident Response'],
-        symptoms: 'Unexpected PowerShell popups, suspicious browser redirects, encrypted files, unknown outbound connections, or user clicked a phishing link.',
-        causes: 'Malicious email attachment/macro, compromised browser session token, or drive-by trojan execution.',
+        estTime: '20–45 mins',
+        tools: 'Airplane Mode / Ethernet Disconnect, Microsoft Defender Offline',
+        tags: ['Security', 'Malware', 'Ransomware', 'Phishing', 'Virus', 'Hack'],
+        quickCheck: 'DO NOT PANIC and DO NOT ENTER ANY PASSWORDS. Immediately disconnect the computer from Wi-Fi and Ethernet so any infection cannot spread to company servers or other computers.',
+        symptoms: 'Fake "Windows Defender Virus Alert" full-screen browser popup with a phone number, files suddenly renamed with strange extensions, unknown programs opening by themselves, or user typed credentials into a fake login link.',
+        causes: 'Clicking a malicious phishing email link, downloading pirated/fake software installers, or browser scareware notifications.',
         steps: [
-          'CONTAIN IMMEDIATELY: Isolate the host from the network by unplugging Ethernet and turning on Airplane Mode / disabling Wi-Fi (do NOT power off if RAM forensics are needed).',
-          'Revoke active user sessions and force immediate password + MFA reset in Active Directory / Microsoft Entra ID.',
-          'Inspect active network connections (`netstat -ano`) and startup persistence entries using Sysinternals Autoruns.',
-          'Run a full offline malware scan via `Start-MpWDOScan` in elevated PowerShell (reboots into Microsoft Defender Offline environment).',
-          'If ransomware encryption or lateral movement is confirmed, escalate immediately to Security/SOC and re-image the workstation from clean golden media.'
-        ]
+          {
+            title: 'STEP 1 (IMMEDIATE): Disconnect Internet to Isolate the PC',
+            beginnerPath: 'Unplug the Ethernet cable from the PC AND click the Wi-Fi icon in the bottom-right taskbar -> Turn on "Airplane mode" (or turn off Wi-Fi).',
+            detail: 'Keep the computer powered ON (do not pull the plug if ransomware is suspected) so IT Security can inspect active memory if needed.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'STEP 2: Change Passwords from a DIFFERENT Clean Device',
+            beginnerPath: 'Using your phone (on cellular data, NOT the affected PC), immediately change your Email/Microsoft 365 password and any bank/work passwords that were saved in that browser.',
+            detail: 'Also ask IT Admin to click "Revoke all active sessions" in Microsoft Entra ID / Active Directory.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'STEP 3: If It Is Just a Fake Browser Virus Popup (Scareware)',
+            beginnerPath: 'Press Ctrl + Shift + Esc to open Task Manager -> Right-click Google Chrome / Microsoft Edge -> Click "End task".',
+            detail: 'Reopen the browser and click "Cancel" (do NOT click Restore pages). Go to Browser Settings -> Privacy and security -> Site settings -> Notifications -> Remove any unfamiliar websites.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'STEP 4: Run Microsoft Defender Offline Deep Scan',
+            beginnerPath: 'Press Windows Key -> Type "Windows Security" -> Press Enter -> Click "Virus & threat protection" -> Click "Scan options" -> Select "Microsoft Defender Offline scan" -> Click "Scan now".',
+            detail: 'The PC will reboot into a clean environment outside Windows to delete stubborn rootkits and trojans.',
+            cmd: '',
+            cmdExplain: ''
+          }
+        ],
+        escalate: 'If files are encrypted with a ransom note or unauthorized software was installed on a company PC, escalate IMMEDIATELY to Security/SOC and wipe/re-image the PC from clean media.'
       },
       {
         id: 'oth-ad-lockout',
-        title: 'Active Directory Account Lockout & Kerberos Time Skew',
+        title: '28. Windows Domain / Active Directory Account Locked Out Repeatedly',
         category: 'Other',
         severity: 'Medium',
         estTime: '15–25 mins',
-        tools: 'ADUC, Event Viewer (DC Security Log), w32tm',
-        tags: ['Active Directory', 'Account Lockout', 'Kerberos', 'NTP'],
-        symptoms: 'User account repeatedly locks out minutes after unlocking, or domain login fails with "The trust relationship between this workstation and the primary domain failed".',
-        causes: 'Old password cached on mobile phone email app, scheduled task, or mapped drive; or workstation clock drifted >5 minutes from Domain Controller.',
+        tools: 'Credential Manager, Domain Controller Event Viewer (Event ID 4740), w32tm',
+        tags: ['Active Directory', 'Account Locked', 'Password', 'Domain', 'Kerberos'],
+        quickCheck: 'Did you recently change your company password? If yes, your smartphone email app or a mapped network drive on your PC is likely still trying to sign in with your OLD password every minute!',
+        symptoms: 'Login screen says "The referenced account is currently locked out and may not be logged on to", and locks again 5 minutes after IT unlocks it.',
+        causes: 'Old password cached on a mobile phone (Outlook/Mail app), saved Windows Credential Manager entry, disconnected RDP session, or PC clock drifted >5 minutes from the Domain Controller.',
         steps: [
-          'Query the Domain Controller Security log for Event ID `4740` (A user account was locked out) to identify the exact Caller Computer Name.',
-          'On the source machine, open Credential Manager and clear outdated domain passwords, saved RDP sessions, and Outlook/Teams cached logins.',
-          'Check workstation-to-DC time synchronization (`w32tm /query /status`); Kerberos authentication fails if clock skew exceeds 5 minutes.',
-          'Force time resync with domain hierarchy: `w32tm /resync /force`, then unlock account in Active Directory Users and Computers (`dsa.msc`).'
-        ]
-      },
-      {
-        id: 'oth-printer-offline',
-        title: 'Network Printer Offline / Print Spooler Queue Jammed',
-        category: 'Other',
-        severity: 'Low',
-        estTime: '10–15 mins',
-        tools: 'Services (`services.msc`), Print Management, Web UI',
-        tags: ['Printer', 'Spooler', 'WSD', 'TCP/IP'],
-        symptoms: 'Documents remain stuck in "Printing" or "Error" state, or Windows shows the network printer as "Offline" despite being powered on.',
-        causes: 'Corrupted `.spl` spool file crashing the Print Spooler service, or Windows WSD port losing track of a DHCP-assigned printer IP.',
-        steps: [
-          'Ping the printer’s IP address (`ping 192.168.x.x`) and open its embedded web server in a browser to confirm the hardware is online and free of paper jams.',
-          'Open Command Prompt (Admin) and stop the spooler: `net stop spooler`.',
-          'Delete stuck spooler files: `del /Q /F /S "%systemroot%\\System32\\spool\\PRINTERS\\*.*"` and restart service: `net start spooler`.',
-          'In Printer Properties -> Ports, replace unreliable WSD ports with a Standard TCP/IP Port pointing to the printer’s static IP address.'
-        ]
+          {
+            title: 'Update Your Password on Your Phone & Tablets First',
+            beginnerPath: 'Open the Outlook / Mail / Teams app on your mobile phone and enter your new company password (or remove and re-add the work email account).',
+            detail: 'Mobile phones retry old cached passwords automatically in the background and trigger Active Directory lockout thresholds.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Clear Old Cached Domain Passwords on Your PC',
+            beginnerPath: 'Press Windows Key -> Type "Credential Manager" -> Press Enter -> Click "Windows Credentials" -> Remove any saved entries containing your username or company server names.',
+            detail: 'Also sign out of any locked Remote Desktop (RDP) sessions you left open on servers.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Sync Workstation Clock with Domain Controller (Fixes Kerberos Errors)',
+            beginnerPath: 'Open Command Prompt as Administrator (Start -> type `cmd` -> Run as administrator) and paste the command below.',
+            detail: 'Active Directory rejects logins if your PC clock differs from the server by more than 5 minutes.',
+            cmd: 'w32tm /resync /force',
+            cmdExplain: 'Forces your workstation clock to synchronize with your company Domain Controller.'
+          },
+          {
+            title: 'IT Admin Check: Find Exact Lockout Source Computer',
+            beginnerPath: 'IT Admin: On the PDC Emulator Domain Controller, open Event Viewer (`eventvwr.msc`) -> Windows Logs -> Security -> Filter for Event ID `4740`.',
+            detail: 'Read the "Caller Computer Name" field inside Event ID 4740 to pinpoint the exact machine locking the user out.',
+            cmd: '',
+            cmdExplain: ''
+          }
+        ],
+        escalate: 'If Event ID 4740 shows an external IP or unknown computer name repeatedly attempting logins, escalate to Security immediately as a brute-force password spray attack.'
       },
       {
         id: 'oth-mfa-loop',
-        title: 'SSO / Multi-Factor Authentication (MFA) Endless Login Loop',
+        title: '29. Microsoft 365 / Authenticator MFA Loop or Login Error',
         category: 'Other',
         severity: 'Low',
         estTime: '10–15 mins',
-        tools: 'Browser DevTools / Incognito, Authenticator App, Entra/Okta Admin',
-        tags: ['MFA', 'SSO', '2FA', 'Browser', 'Login Loop'],
-        symptoms: 'User enters valid password and approves MFA prompt, but browser redirects back to the login page repeatedly or shows "AADSTS" token error.',
-        causes: 'Corrupted session cookies, third-party cookie blocking, unsynced phone clock breaking TOTP 6-digit codes, or stale Conditional Access device state.',
+        tools: 'Incognito Browser Window, Smartphone Authenticator App, Entra/Okta Admin',
+        tags: ['MFA', '2FA', 'Authenticator', 'Login Loop', 'Microsoft 365', 'SSO'],
+        quickCheck: 'Open a Private / Incognito browser window (`Ctrl + Shift + N` in Chrome/Edge) and try logging in there — if it works in Incognito, your regular browser simply has corrupted login cookies.',
+        symptoms: 'You type your email and password, approve the 2FA/MFA prompt, and the page refreshes right back to the sign-in screen endlessly or displays an AADSTS error.',
+        causes: 'Corrupted browser session cookies, smartphone clock out of sync (breaking 6-digit TOTP codes), or user got a new phone without transferring Microsoft/Google Authenticator.',
         steps: [
-          'Test login in a Private/Incognito browser window to confirm whether stale browser cookies or extensions are causing the redirect loop.',
-          'Clear site cookies and cached data for `login.microsoftonline.com` (or your IdP domain) and ensure third-party cookies are permitted for SSO.',
-          'If using 6-digit TOTP codes, ensure the mobile device’s Date & Time is set to "Automatic" (TOTP codes expire every 30 seconds).',
-          'If device-bound MFA fails after a phone upgrade, verify user identity via helpdesk verification protocol and click "Require re-register MFA" in the admin portal.'
-        ]
+          {
+            title: 'Clear Site Cookies for Microsoft / SSO Login Page',
+            beginnerPath: 'In Chrome or Edge, press Ctrl + Shift + Delete -> Set Time range to "All time" -> Check "Cookies and other site data" and "Cached images and files" -> Click "Clear data".',
+            detail: 'Close all browser windows completely and reopen to sign in fresh.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Fix 6-Digit Authenticator Codes Being Rejected (Phone Clock Sync)',
+            beginnerPath: 'On your smartphone, open Phone Settings -> General / System -> Date & Time -> Turn ON "Set Automatically" (Automatic date and time).',
+            detail: '6-digit MFA codes are generated from the exact current second; if your phone clock is off by 30+ seconds, every code will fail.',
+            cmd: '',
+            cmdExplain: ''
+          },
+          {
+            title: 'Got a New Phone? Request MFA Re-Registration',
+            beginnerPath: 'If you replaced or wiped your phone and no longer have your old Authenticator app, contact IT Helpdesk to verify your identity.',
+            detail: 'IT Admin: Open Entra ID / Microsoft 365 Admin -> Users -> Authentication methods -> Click "Require re-register multifactor authentication" so the user can scan a new QR code.',
+            cmd: '',
+            cmdExplain: ''
+          }
+        ],
+        escalate: 'If login fails with "Your organization has blocked access from this device" (Conditional Access policy), escalate to IT Admin to check device compliance in Intune/Entra ID.'
       }
     ];
 
@@ -1001,11 +2017,11 @@
         { cmd: 'ipconfig /all', desc: 'Display full IPv4/IPv6 addresses, MAC address, DHCP server, lease times, and DNS servers.' },
         { cmd: 'ipconfig /flushdns && ipconfig /registerdns', desc: 'Purge stale local DNS resolver cache and re-register host A/PTR records.' },
         { cmd: 'netsh int ip reset && netsh winsock reset', desc: 'Reset corrupted Windows TCP/IP stack and Winsock catalog (requires reboot).' },
-        { cmd: 'tracert -d 8.8.8.8', desc: 'Trace Layer 3 router hops to target IP without slow reverse-DNS lookups.' },
-        { cmd: 'pathping 8.8.8.8', desc: 'Combine tracert and ping over time to pinpoint exact hop packet loss or latency.' },
-        { cmd: 'netstat -ano | findstr :443', desc: 'List active TCP/UDP connections, listening ports, and owning Process IDs (PID).' },
+        { cmd: 'net stop spooler && del /Q /F /S "%systemroot%\\System32\\spool\\PRINTERS\\*.*" && net start spooler', desc: 'One-line Printer Fix: Stop Print Spooler, delete jammed print jobs, and restart service.' },
         { cmd: 'sfc /scannow', desc: 'Scan and repair protected Windows OS system files.' },
         { cmd: 'DISM /Online /Cleanup-Image /RestoreHealth', desc: 'Repair Windows Component Store image corruption using Windows Update.' },
+        { cmd: 'tracert -d 8.8.8.8', desc: 'Trace Layer 3 router hops to target IP without slow reverse-DNS lookups.' },
+        { cmd: 'netstat -ano | findstr :443', desc: 'List active TCP/UDP connections, listening ports, and owning Process IDs (PID).' },
         { cmd: 'gpupdate /force', desc: 'Force immediate refresh of Computer and User Group Policy Objects (GPOs).' },
         { cmd: 'w32tm /resync /force', desc: 'Force immediate NTP time synchronization with Domain Controller (fixes Kerberos skew).' }
       ],
@@ -1016,7 +2032,7 @@
         { cmd: 'show mac address-table interface Gi1/0/12', desc: 'Identify MAC addresses learned on a specific switch access port.' },
         { cmd: 'show cdp neighbors detail', desc: 'Discover connected switches, APs, IP phones, management IPs, and remote port IDs.' },
         { cmd: 'Test-NetConnection -ComputerName 10.10.1.1 -Port 443', desc: 'PowerShell TCP port reachability and latency diagnostic (modern telnet replacement).' },
-        { cmd: 'netsh wlan show wlanreport', desc: 'Generate an HTML diagnostic report of Windows Wi-Fi connects, roams, and drop causes.' },
+        { cmd: 'netsh wlan show interfaces', desc: 'Inspect live Windows Wi-Fi signal strength %, channel, radio type, and link speed.' },
         { cmd: 'arp -a', desc: 'Inspect local Layer 2 IP-to-MAC address resolution table to detect IP conflicts.' }
       ],
       ports: [
@@ -1043,7 +2059,7 @@
     };
 
     const QUICK_TAGS = [
-      'BSOD', 'No POST', 'VPN', 'VLAN', 'DNS', 'Wi-Fi', 'DHCP', 'Outlook', 'Active Directory', 'Printer', 'Security'
+      'Printer', 'Offline', 'BSOD', 'No POST', 'VPN', 'VLAN', 'Wi-Fi', 'DNS', 'Outlook', 'Audio', 'Security'
     ];
 
     // Application State
@@ -1053,16 +2069,19 @@
     let searchQuery = '';
     let activeSop = null;
     let checkedStepsState = {};
+    let beginnerModeEnabled = true;
 
     // Initialize App on Load
     document.addEventListener('DOMContentLoaded', () => {
       loadDatabase();
+      renderBeginnerGuideCards();
       renderAll();
       setupKeyboardShortcuts();
 
       document.getElementById('search-input').addEventListener('input', (e) => {
         searchQuery = e.target.value.trim();
         document.getElementById('clear-search-btn').classList.toggle('hidden', searchQuery.length === 0);
+        renderQuickTags();
         renderCards();
       });
     });
@@ -1092,6 +2111,35 @@
       }
     }
 
+    function toggleBeginnerMode(enabled) {
+      beginnerModeEnabled = enabled;
+      const label = document.getElementById('beginner-mode-label');
+      label.textContent = enabled ? 'ON' : 'OFF';
+      label.className = enabled ? 'text-crimson-400' : 'text-zinc-400';
+      if (activeSop) {
+        renderModalSteps();
+      }
+      showToast(enabled ? 'Beginner Click-by-Click Paths: ON' : 'Compact Tech Mode: Click-by-Click Paths Hidden', 'info');
+    }
+
+    function renderBeginnerGuideCards() {
+      const container = document.getElementById('beginner-guide-content');
+      container.innerHTML = BEGINNER_HOWTO_CARDS.map(card => `
+        <div class="bg-void/95 border border-zinc-800 hover:border-crimson-600/50 rounded-xl p-4 space-y-2.5 transition">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-crimson-950/90 text-crimson-400 border border-crimson-800/60">
+              ${escapeHtml(card.badge)}
+            </span>
+            <span class="text-[11px] font-mono text-zinc-400">${escapeHtml(card.shortcut)}</span>
+          </div>
+          <h3 class="text-sm font-bold text-white">${escapeHtml(card.title)}</h3>
+          <ol class="list-decimal list-inside space-y-1.5 text-xs text-zinc-300 leading-relaxed">
+            ${card.steps.map(s => `<li>${s}</li>`).join('')}
+          </ol>
+        </div>
+      `).join('');
+    }
+
     function renderAll() {
       updateStats();
       renderCategoryTabs();
@@ -1113,7 +2161,8 @@
         { id: 'Hardware', label: 'Hardware' },
         { id: 'Software', label: 'Software' },
         { id: 'Network', label: 'Network (VPN/LAN/Wi-Fi/VLAN)' },
-        { id: 'Other', label: 'Other (Security/AD/Printers)' }
+        { id: 'Printers & Peripherals', label: 'Printers & Peripherals' },
+        { id: 'Other', label: 'Other (Security/AD/MFA)' }
       ];
 
       const container = document.getElementById('category-tabs');
@@ -1128,8 +2177,8 @@
             onclick="setCategoryFilter('${cat.id}')"
             class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all border ${
               isActive
-                ? 'bg-crimson-600 text-white border-crimson-500 shadow-lg shadow-crimson-950/60'
-                : 'bg-surface/90 text-zinc-300 border-zinc-800 hover:border-zinc-700 hover:text-white'
+                ? 'bg-crimson-600 text-white border-crimson-500 shadow-lg shadow-crimson-950/70'
+                : 'bg-surface/95 text-zinc-300 border-zinc-800 hover:border-zinc-700 hover:text-white'
             }"
           >
             <span>${cat.label}</span>
@@ -1144,9 +2193,9 @@
     function renderSeverityPills() {
       const severities = [
         { id: 'All', label: 'All Ratings', dot: 'bg-zinc-400' },
-        { id: 'High', label: 'High', dot: 'bg-crimson-500' },
+        { id: 'Low', label: 'Low (Beginner Safe)', dot: 'bg-emerald-400' },
         { id: 'Medium', label: 'Medium', dot: 'bg-amber-400' },
-        { id: 'Low', label: 'Low', dot: 'bg-emerald-400' }
+        { id: 'High', label: 'High', dot: 'bg-crimson-500' }
       ];
 
       const container = document.getElementById('severity-pills');
@@ -1158,7 +2207,7 @@
             class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all border ${
               isActive
                 ? 'bg-zinc-100 text-void border-white shadow-md'
-                : 'bg-surface/90 text-zinc-300 border-zinc-800 hover:border-zinc-700 hover:text-white'
+                : 'bg-surface/95 text-zinc-300 border-zinc-800 hover:border-zinc-700 hover:text-white'
             }"
           >
             <span class="w-2 h-2 rounded-full ${sev.dot}"></span>
@@ -1195,14 +2244,19 @@
 
         if (!searchQuery) return true;
         const q = searchQuery.toLowerCase();
+        const stepStrings = (sop.steps || []).map(st =>
+          typeof st === 'string' ? st : `${st.title} ${st.beginnerPath || ''} ${st.detail || ''} ${st.cmd || ''}`
+        );
+
         const searchableBlob = [
           sop.title,
           sop.category,
           sop.severity,
           sop.symptoms,
           sop.causes,
+          sop.quickCheck || '',
           ...(sop.tags || []),
-          ...(sop.steps || [])
+          ...stepStrings
         ].join(' ').toLowerCase();
 
         return searchableBlob.includes(q);
@@ -1212,7 +2266,7 @@
     function getSeverityBadgeHtml(severity) {
       if (severity === 'High') {
         return `
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-crimson-950/90 text-crimson-400 border border-crimson-700/70">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-crimson-950/95 text-crimson-400 border border-crimson-700/70">
             <span class="w-1.5 h-1.5 rounded-full bg-crimson-500 animate-pulse"></span>
             High
           </span>
@@ -1220,14 +2274,14 @@
       }
       if (severity === 'Medium') {
         return `
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-amber-950/70 text-amber-400 border border-amber-700/60">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-amber-950/75 text-amber-400 border border-amber-700/60">
             <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
             Medium
           </span>
         `;
       }
       return `
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-emerald-950/70 text-emerald-400 border border-emerald-700/60">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-emerald-950/75 text-emerald-400 border border-emerald-700/60">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
           Low
         </span>
@@ -1236,12 +2290,13 @@
 
     function getCategoryBadgeHtml(category) {
       const styles = {
-        Hardware: 'bg-zinc-900 text-zinc-200 border-zinc-700',
-        Software: 'bg-zinc-900 text-sky-300 border-sky-900/70',
-        Network: 'bg-zinc-900 text-crimson-300 border-crimson-900/70',
-        Other: 'bg-zinc-900 text-purple-300 border-purple-900/70'
+        'Hardware': 'bg-zinc-900 text-zinc-200 border-zinc-700',
+        'Software': 'bg-zinc-900 text-sky-300 border-sky-900/70',
+        'Network': 'bg-zinc-900 text-crimson-300 border-crimson-900/70',
+        'Printers & Peripherals': 'bg-zinc-900 text-amber-300 border-amber-900/70',
+        'Other': 'bg-zinc-900 text-purple-300 border-purple-900/70'
       };
-      const cls = styles[category] || styles.Other;
+      const cls = styles[category] || styles['Other'];
       return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-mono font-semibold border ${cls}">${escapeHtml(category)}</span>`;
     }
 
@@ -1255,7 +2310,7 @@
       const hasFilters = activeCategory !== 'All' || activeSeverity !== 'All' || searchQuery.length > 0;
       resetBtn.classList.toggle('hidden', !hasFilters);
 
-      summary.innerHTML = `Showing <strong class="text-white">${filtered.length}</strong> of <strong class="text-white">${sopDatabase.length}</strong> troubleshooting guides`;
+      summary.innerHTML = `Showing <strong class="text-white">${filtered.length}</strong> of <strong class="text-white">${sopDatabase.length}</strong> self-guided troubleshooting runbooks`;
 
       if (filtered.length === 0) {
         grid.innerHTML = '';
@@ -1274,8 +2329,8 @@
         return `
           <article
             onclick="openSopModal('${sop.id}')"
-            style="animation-delay: ${Math.min(idx * 25, 250)}ms"
-            class="animate-fade-in group cursor-pointer bg-carbon/95 hover:bg-surface/90 border border-zinc-800/95 ${borderAccent} rounded-2xl p-5 flex flex-col justify-between transition-all duration-200 shadow-lg shadow-black/40 hover:-translate-y-0.5"
+            style="animation-delay: ${Math.min(idx * 20, 240)}ms"
+            class="animate-fade-in group cursor-pointer bg-carbon/95 hover:bg-surface/95 border border-zinc-800/95 ${borderAccent} rounded-2xl p-5 flex flex-col justify-between transition-all duration-200 shadow-lg shadow-black/50 hover:-translate-y-0.5"
           >
             <div class="space-y-3">
               <div class="flex items-center justify-between gap-2">
@@ -1302,9 +2357,9 @@
               </div>
 
               <div class="flex items-center justify-between text-[11px] font-mono text-zinc-400">
-                <span>${sop.steps.length} Fix Steps • ${escapeHtml(sop.estTime)}</span>
+                <span>${sop.steps.length} Guided Steps • ${escapeHtml(sop.estTime)}</span>
                 <span class="text-crimson-400 font-semibold group-hover:translate-x-0.5 transition-transform">
-                  Open SOP &rarr;
+                  Start Fix &rarr;
                 </span>
               </div>
             </div>
@@ -1358,25 +2413,23 @@
     }
 
     // =====================================================================
-    // SOP DETAIL MODAL & INTERACTIVE CHECKLIST + TICKET GENERATOR
+    // SOP DETAIL MODAL & BEGINNER STEP RENDERING
     // =====================================================================
-    function formatStepWithInlineCode(stepText) {
+    function formatLegacyStringStep(stepText) {
       const escaped = escapeHtml(stepText);
-      // Convert `command` into styled copyable code blocks
       return escaped.replace(/`([^`]+)`/g, (match, code) => {
-        const safeCode = code.replace(/'/g, "\\'");
+        const safeCode = code.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
         return `
-          <span class="inline-flex items-center gap-1.5 my-0.5 px-2 py-0.5 rounded-md bg-void border border-zinc-700/90 font-mono text-xs text-crimson-300">
-            <code>${code}</code>
+          <div class="mt-2 flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg bg-void border border-crimson-800/50 font-mono text-xs text-crimson-300">
+            <code class="break-all">${code}</code>
             <button
               type="button"
-              onclick="event.stopPropagation(); copyText('${safeCode}', 'Command copied to clipboard!')"
-              class="ml-1 px-1.5 py-0.5 rounded bg-zinc-800 hover:bg-crimson-600 text-[10px] text-zinc-200 hover:text-white transition"
-              title="Copy command"
+              onclick="event.stopPropagation(); copyText('${safeCode}', 'Command copied! Paste it into your Admin window.')"
+              class="shrink-0 px-2.5 py-1 rounded-md bg-crimson-600 hover:bg-crimson-500 text-[11px] font-bold text-white transition"
             >
-              Copy
+              Copy Command
             </button>
-          </span>
+          </div>
         `;
       });
     }
@@ -1393,13 +2446,14 @@
         ${sop.isCustom ? '<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-zinc-800 text-zinc-300 border border-zinc-700">Custom SOP</span>' : ''}
       `;
       document.getElementById('modal-title').textContent = sop.title;
-      document.getElementById('modal-time').textContent = sop.estTime || '15–30 mins';
-      document.getElementById('modal-tools').textContent = sop.tools || 'Standard Admin Toolkit';
+      document.getElementById('modal-time').textContent = sop.estTime || '15–25 mins';
+      document.getElementById('modal-tools').textContent = sop.tools || 'Windows Built-In Tools';
+      document.getElementById('modal-quickcheck').textContent = sop.quickCheck || 'Verify power cables, network connection, and restart the affected application before making system changes.';
       document.getElementById('modal-symptoms').textContent = sop.symptoms;
       document.getElementById('modal-causes').textContent = sop.causes;
+      document.getElementById('modal-escalate').textContent = sop.escalate || 'If the problem persists after completing all steps above, escalate to Tier 2 IT Support with your generated ticket worklog below.';
       document.getElementById('ticket-tech-note').value = '';
 
-      // Show Delete button only for user-created custom SOPs
       document.getElementById('modal-delete-btn').classList.toggle('hidden', !sop.isCustom);
 
       renderModalSteps();
@@ -1415,19 +2469,78 @@
       const list = document.getElementById('modal-steps-list');
       list.innerHTML = activeSop.steps.map((step, index) => {
         const isChecked = !!checkedStepsState[index];
+
+        // Support both structured beginner step objects and custom string steps
+        if (typeof step === 'string') {
+          return `
+            <label class="flex items-start gap-3 p-4 rounded-xl bg-void/95 hover:bg-surface/90 border border-zinc-800 cursor-pointer transition">
+              <input
+                type="checkbox"
+                ${isChecked ? 'checked' : ''}
+                onchange="toggleStepCheck(${index})"
+                class="step-checkbox mt-1 w-4 h-4 rounded accent-crimson-600 cursor-pointer shrink-0"
+              />
+              <div class="step-body text-sm text-zinc-200 leading-relaxed flex-1">
+                <span class="step-title-text">
+                  <span class="font-mono text-xs font-bold text-crimson-500 mr-1.5">STEP 0${index + 1}:</span>
+                  ${formatLegacyStringStep(step)}
+                </span>
+              </div>
+            </label>
+          `;
+        }
+
+        const safeCmd = step.cmd ? step.cmd.replace(/\\/g, '\\\\').replace(/'/g, "\\'") : '';
+
         return `
-          <label class="flex items-start gap-3 p-3.5 rounded-xl bg-void/90 hover:bg-surface/80 border border-zinc-800/90 cursor-pointer transition">
-            <input
-              type="checkbox"
-              ${isChecked ? 'checked' : ''}
-              onchange="toggleStepCheck(${index})"
-              class="step-checkbox mt-1 w-4 h-4 rounded accent-crimson-600 cursor-pointer shrink-0"
-            />
-            <div class="step-label text-sm text-zinc-200 leading-relaxed flex-1">
-              <span class="font-mono text-xs font-bold text-crimson-500 mr-1.5">0${index + 1}.</span>
-              ${formatStepWithInlineCode(step)}
-            </div>
-          </label>
+          <div class="p-4 rounded-xl bg-void/95 border border-zinc-800/95 hover:border-zinc-700 transition space-y-2.5">
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input
+                type="checkbox"
+                ${isChecked ? 'checked' : ''}
+                onchange="toggleStepCheck(${index})"
+                class="step-checkbox mt-1 w-4 h-4 rounded accent-crimson-600 cursor-pointer shrink-0"
+              />
+              <div class="step-body flex-1 space-y-1.5">
+                <div class="step-title-text font-bold text-sm text-white">
+                  <span class="font-mono text-xs text-crimson-500 mr-1.5">STEP 0${index + 1} —</span>
+                  ${escapeHtml(step.title)}
+                </div>
+
+                ${beginnerModeEnabled && step.beginnerPath ? `
+                  <div class="p-2.5 rounded-lg bg-surface/95 border-l-2 border-crimson-500 text-xs text-zinc-200 leading-relaxed">
+                    <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-crimson-400 block mb-0.5">How to Do This (Click-by-Click):</span>
+                    ${escapeHtml(step.beginnerPath)}
+                  </div>
+                ` : ''}
+
+                <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                  ${escapeHtml(step.detail)}
+                </p>
+              </div>
+            </label>
+
+            ${step.cmd ? `
+              <div class="ml-7 p-3 rounded-xl bg-carbon border border-crimson-800/50 space-y-2">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <code class="font-mono text-xs text-crimson-300 break-all select-all">${escapeHtml(step.cmd)}</code>
+                  <button
+                    type="button"
+                    onclick="copyText('${safeCmd}', 'Command copied! Right-click inside your Admin window to paste.')"
+                    class="self-start sm:self-center shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-crimson-600 hover:bg-crimson-500 text-xs font-bold text-white shadow transition"
+                  >
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    Copy Command
+                  </button>
+                </div>
+                ${step.cmdExplain ? `
+                  <p class="text-[11px] text-zinc-400 border-t border-zinc-800/80 pt-1.5">
+                    <strong class="text-zinc-300">What this safely does:</strong> ${escapeHtml(step.cmdExplain)}
+                  </p>
+                ` : ''}
+              </div>
+            ` : ''}
+          </div>
         `;
       }).join('');
     }
@@ -1462,12 +2575,16 @@
       const timestamp = new Date().toLocaleString();
 
       const completedSteps = activeSop.steps
-        .map((step, idx) => checkedStepsState[idx] ? `  [x] ${step.replace(/`/g, '')}` : null)
+        .map((step, idx) => {
+          if (!checkedStepsState[idx]) return null;
+          const label = typeof step === 'string' ? step.replace(/`/g, '') : `${step.title}${step.cmd ? ` (${step.cmd})` : ''}`;
+          return `  [x] ${label}`;
+        })
         .filter(Boolean);
 
       const stepsSection = completedSteps.length > 0
         ? completedSteps.join('\n')
-        : '  [ ] Initial triage & diagnostics performed';
+        : '  [ ] Initial triage & safety quick-checks performed';
 
       const note = [
         `=== J-SUPPORT INCIDENT WORKLOG ===`,
@@ -1476,9 +2593,9 @@
         `Ticket Status: ${status}`,
         `Timestamp: ${timestamp}`,
         ``,
-        `Troubleshooting Actions Completed:`,
+        `Troubleshooting Steps Completed:`,
         stepsSection,
-        techNote ? `\nTechnician Notes:\n  ${techNote}` : ''
+        techNote ? `\nTechnician Remarks:\n  ${techNote}` : ''
       ].filter(line => line !== '').join('\n');
 
       document.getElementById('ticket-note-preview').textContent = note;
@@ -1506,8 +2623,20 @@
     }
 
     // =====================================================================
-    // CHEAT SHEET MODAL
+    // BEGINNER BASICS & CHEAT SHEET MODALS
     // =====================================================================
+    function openBeginnerGuideModal() {
+      const modal = document.getElementById('beginner-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBeginnerGuideModal() {
+      const modal = document.getElementById('beginner-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
     function openCheatSheetModal() {
       switchCheatTab('windows');
       const modal = document.getElementById('cheatsheet-modal');
@@ -1533,14 +2662,14 @@
       const items = CHEAT_SHEET_DATA[tabKey] || [];
       const container = document.getElementById('cheatsheet-content');
       container.innerHTML = items.map(item => {
-        const safeCmd = item.cmd.replace(/'/g, "\\'");
+        const safeCmd = item.cmd.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
         return `
           <div
             onclick="copyText('${safeCmd}', 'Copied: ${safeCmd}')"
             class="group cursor-pointer p-3.5 rounded-xl bg-void hover:bg-surface border border-zinc-800 hover:border-crimson-500/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition"
           >
             <div class="space-y-1">
-              <code class="text-xs sm:text-sm font-mono font-bold text-crimson-400 group-hover:text-crimson-300">
+              <code class="text-xs sm:text-sm font-mono font-bold text-crimson-400 group-hover:text-crimson-300 break-all">
                 ${escapeHtml(item.cmd)}
               </code>
               <p class="text-xs text-zinc-400">${escapeHtml(item.desc)}</p>
@@ -1589,11 +2718,13 @@
         category: formData.get('category').toString(),
         severity: formData.get('severity').toString(),
         estTime: formData.get('estTime').toString().trim() || '15–25 mins',
-        tools: formData.get('tools').toString().trim() || 'Standard IT Toolkit',
+        tools: formData.get('tools').toString().trim() || 'Windows Built-in Tools',
+        quickCheck: formData.get('quickCheck').toString().trim() || 'Check physical cables, power, and restart the affected app first.',
         tags: rawTags.length > 0 ? rawTags : [formData.get('category').toString()],
         symptoms: formData.get('symptoms').toString().trim(),
         causes: formData.get('causes').toString().trim(),
         steps: rawSteps,
+        escalate: formData.get('escalate').toString().trim() || 'Escalate to Tier 2 IT Support if the issue persists after completing these steps.',
         isCustom: true
       };
 
@@ -1656,7 +2787,7 @@
       saveDatabase();
       renderAll();
       closeBackupModal();
-      showToast('Restored default 21 IT troubleshooting SOPs.', 'info');
+      showToast('Restored default 29 IT troubleshooting SOPs.', 'info');
     }
 
     // =====================================================================
@@ -1696,7 +2827,7 @@
         toast.style.opacity = '0';
         toast.style.transition = 'opacity 0.25s ease';
         setTimeout(() => toast.remove(), 250);
-      }, 2600);
+      }, 2800);
     }
 
     function setupKeyboardShortcuts() {
@@ -1704,15 +2835,14 @@
         const activeTag = document.activeElement.tagName.toLowerCase();
         const isTyping = activeTag === 'input' || activeTag === 'textarea' || activeTag === 'select';
 
-        // '/' focuses search bar when not typing in an input
         if (e.key === '/' && !isTyping) {
           e.preventDefault();
           document.getElementById('search-input').focus();
         }
 
-        // 'Esc' closes any open modal
         if (e.key === 'Escape') {
           closeSopModal();
+          closeBeginnerGuideModal();
           closeCheatSheetModal();
           closeAddSopModal();
           closeBackupModal();
