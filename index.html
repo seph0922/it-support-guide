@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>J-Support | Enterprise IT Troubleshooting & Field SOP Knowledge Base</title>
+  <meta name="description" content="J-Support — High-speed IT Support Troubleshooting Knowledge Base for Hardware, Software, Network (VPN, LAN, Wi-Fi, VLAN), and Security operations." />
+  <meta name="theme-color" content="#09090b" />
+
+  <!-- OpenGraph / Social Deployment Meta for Vercel -->
+  <meta property="og:title" content="J-Support | IT Troubleshooting & Field SOP Knowledge Base" />
+  <meta property="og:description" content="Interactive step-by-step IT troubleshooting runbooks with severity ratings, CLI commands, subnet/port cheat sheets, and ticket note generation." />
+  <meta property="og:type" content="website" />
+
+  <!-- Inline SVG Shield & Terminal Favicon (Zero External Asset Dependencies) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b'/%3E%3Cpath d='M32 8L12 16v15c0 13.8 8.5 26.6 20 31 11.5-4.4 20-17.2 20-31V16L32 8z' fill='%23dc2626'/%3E%3Cpath d='M22 26l6 6-6 6M31 38h11' stroke='%23ffffff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            void: '#09090b',
+            carbon: '#111113',
+            surface: '#18181b',
+            crimson: {
+              400: '#f87171',
+              500: '#ef4444',
+              600: '#dc2626',
+              700: '#b91c1c',
+              800: '#991b1b',
+              900: '#7f1d1d',
+              950: '#450a0a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Dark Crimson Scrollbars */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #dc2626;
+    }
+
+    /* Subtle Technical Grid Background */
+    .bg-tech-grid {
+      background-image:
+        linear-gradient(to right, rgba(220, 38, 38, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(220, 38, 38, 0.045) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    /* Step Checkbox Strikethrough Transition */
+    .step-checkbox:checked + .step-label {
+      text-decoration: line-through;
+      color: #71717a;
+    }
+
+    /* Card Entrance Animation */
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-in {
+      animation: fadeSlideIn 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-void text-zinc-100 font-sans antialiased min-h-screen flex flex-col selection:bg-crimson-600 selection:text-white bg-tech-grid">
+
+  <!-- Toast Notification Stack -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- TOP NAVIGATION HEADER -->
+  <header class="sticky top-0 z-30 bg-void/90 backdrop-blur-xl border-b border-zinc-800/90 shadow-2xl shadow-black/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
+
+        <!-- Brand Logo & Status -->
+        <div class="flex items-center justify-between">
+          <a href="#" onclick="resetAllFilters(); return false;" class="flex items-center gap-3 group focus:outline-none">
+            <div class="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-crimson-600 to-crimson-900 border border-crimson-500/40 shadow-lg shadow-crimson-950/60 group-hover:scale-105 transition-transform">
+              <!-- Custom Shield + Terminal SVG Icon -->
+              <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <polyline points="8.5 10.5 11 13 8.5 15.5" />
+                <line x1="12.5" y1="15.5" x2="15.5" y2="15.5" />
+              </svg>
+              <span class="absolute -top-1 -right-1 flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-crimson-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-crimson-500"></span>
+              </span>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+                  J-<span class="text-crimson-500">Support</span>
+                </span>
+                <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold uppercase tracking-wider bg-crimson-950/80 text-crimson-400 border border-crimson-800/60">
+                  NOC / Tier 1–3
+                </span>
+              </div>
+              <p class="text-xs text-zinc-400">Hardware • Software • VPN / LAN / Wi-Fi / VLAN</p>
+            </div>
+          </a>
+
+          <!-- Mobile Quick Action Trigger -->
+          <div class="flex lg:hidden items-center gap-1.5">
+            <button onclick="openCheatSheetModal()" title="CLI & Network Cheat Sheet" class="p-2.5 rounded-xl bg-surface hover:bg-zinc-800 border border-zinc-800 text-zinc-200 transition">
+              <svg class="w-4 h-4 text-crimson-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            </button>
+            <button onclick="openAddSopModal()" title="Add Custom SOP" class="p-2.5 rounded-xl bg-crimson-600 hover:bg-crimson-500 text-white font-semibold transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Global Real-Time Search Bar -->
+        <div class="flex-1 max-w-xl w-full">
+          <div class="relative group">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+              <svg class="w-4 h-4 text-zinc-500 group-focus-within:text-crimson-500 transition-colors" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </div>
+            <input
+              id="search-input"
+              type="text"
+              autocomplete="off"
+              placeholder="Search BSOD, VLAN, VPN, No POST, DNS, 0x80070002, Outlook..."
+              class="w-full pl-10 pr-20 py-2.5 bg-carbon border border-zinc-800 focus:border-crimson-500 focus:ring-2 focus:ring-crimson-500/20 rounded-xl text-sm text-zinc-100 placeholder-zinc-500 outline-none transition-all"
+            />
+            <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center gap-1.5">
+              <button id="clear-search-btn" onclick="clearSearch()" class="hidden text-xs text-zinc-400 hover:text-white px-1.5 py-0.5 rounded bg-zinc-800">
+                Clear
+              </button>
+              <kbd class="hidden sm:inline-block px-2 py-0.5 text-[11px] font-mono text-zinc-400 bg-surface border border-zinc-700/80 rounded-md">
+                /
+              </kbd>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desktop Utility Action Buttons -->
+        <div class="hidden lg:flex items-center gap-2">
+          <button
+            onclick="openCheatSheetModal()"
+            class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-surface hover:bg-zinc-800/90 border border-zinc-800 hover:border-crimson-500/50 text-xs font-semibold text-zinc-200 transition-all"
+          >
+            <svg class="w-4 h-4 text-crimson-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <polyline points="4 17 10 11 4 5"></polyline>
+              <line x1="12" y1="19" x2="20" y2="19"></line>
+            </svg>
+            CLI &amp; Subnet Sheet
+          </button>
+
+          <button
+            onclick="openBackupModal()"
+            class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-surface hover:bg-zinc-800/90 border border-zinc-800 hover:border-zinc-700 text-xs font-semibold text-zinc-300 transition-all"
+          >
+            <svg class="w-4 h-4 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Backup / Restore
+          </button>
+
+          <button
+            onclick="openAddSopModal()"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-crimson-600 hover:bg-crimson-500 text-xs font-bold text-white shadow-lg shadow-crimson-950/60 border border-crimson-500/40 transition-all"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            Add SOP Guide
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- TELEMETRY / STATS BAR -->
+    <section class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="bg-carbon/90 border border-zinc-800/90 rounded-2xl p-3.5 flex items-center justify-between">
+        <div>
+          <p class="text-[11px] font-mono uppercase tracking-wider text-zinc-400">Total Runbooks</p>
+          <p id="stat-total" class="text-2xl font-extrabold text-white mt-0.5">0</p>
+        </div>
+        <div class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-crimson-500">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </div>
+      </div>
+
+      <div onclick="setSeverityFilter('High')" class="cursor-pointer bg-carbon/90 hover:border-crimson-600/60 border border-zinc-800/90 rounded-2xl p-3.5 flex items-center justify-between transition">
+        <div>
+          <p class="text-[11px] font-mono uppercase tracking-wider text-crimson-400">High Severity</p>
+          <p id="stat-high" class="text-2xl font-extrabold text-crimson-500 mt-0.5">0</p>
+        </div>
+        <div class="w-9 h-9 rounded-xl bg-crimson-950/60 border border-crimson-800/50 flex items-center justify-center text-crimson-500">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+      </div>
+
+      <div onclick="setSeverityFilter('Medium')" class="cursor-pointer bg-carbon/90 hover:border-amber-500/50 border border-zinc-800/90 rounded-2xl p-3.5 flex items-center justify-between transition">
+        <div>
+          <p class="text-[11px] font-mono uppercase tracking-wider text-amber-400">Medium Severity</p>
+          <p id="stat-medium" class="text-2xl font-extrabold text-amber-400 mt-0.5">0</p>
+        </div>
+        <div class="w-9 h-9 rounded-xl bg-amber-950/40 border border-amber-800/40 flex items-center justify-center text-amber-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+      </div>
+
+      <div onclick="setSeverityFilter('Low')" class="cursor-pointer bg-carbon/90 hover:border-emerald-500/50 border border-zinc-800/90 rounded-2xl p-3.5 flex items-center justify-between transition">
+        <div>
+          <p class="text-[11px] font-mono uppercase tracking-wider text-emerald-400">Low Severity</p>
+          <p id="stat-low" class="text-2xl font-extrabold text-emerald-400 mt-0.5">0</p>
+        </div>
+        <div class="w-9 h-9 rounded-xl bg-emerald-950/40 border border-emerald-800/40 flex items-center justify-center text-emerald-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTER CONTROL PANEL (CATEGORIES, SEVERITY & QUICK TAGS) -->
+    <section class="bg-carbon/95 border border-zinc-800/90 rounded-2xl p-4 sm:p-5 space-y-4 shadow-xl shadow-black/40">
+
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Category Selector Tabs -->
+        <div class="space-y-1.5">
+          <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 block">Domain / Category</span>
+          <div id="category-tabs" class="flex flex-wrap gap-2">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+
+        <!-- Severity Rating Filter Pills -->
+        <div class="space-y-1.5">
+          <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 block">Incident Severity Rating</span>
+          <div id="severity-pills" class="flex flex-wrap gap-2">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick-Filter Tag Chips -->
+      <div class="pt-3 border-t border-zinc-800/80 flex flex-wrap items-center gap-2">
+        <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 mr-1">Quick Tags:</span>
+        <div id="quick-tags" class="flex flex-wrap gap-1.5">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS STATUS BAR -->
+    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400">
+      <p id="results-summary">Showing all troubleshooting guides</p>
+      <div class="flex items-center gap-3">
+        <button onclick="openBackupModal()" class="lg:hidden text-zinc-400 hover:text-crimson-400 underline">Backup / Restore JSON</button>
+        <button id="reset-filters-btn" onclick="resetAllFilters()" class="hidden text-crimson-400 hover:text-crimson-300 font-semibold transition">
+          Reset all filters &times;
+        </button>
+      </div>
+    </div>
+
+    <!-- TROUBLESHOOTING CARDS GRID -->
+    <section id="cards-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+      <!-- Populated dynamically by JS -->
+    </section>
+
+    <!-- EMPTY STATE (When Search/Filters Return 0 Results) -->
+    <section id="empty-state" class="hidden bg-carbon border border-zinc-800 rounded-2xl p-10 text-center space-y-4">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-crimson-950/60 border border-crimson-800/50 flex items-center justify-center text-crimson-500">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </div>
+      <div class="space-y-1">
+        <h3 class="text-lg font-bold text-white">No matching troubleshooting SOPs found</h3>
+        <p class="text-sm text-zinc-400 max-w-md mx-auto">Try searching with broader keywords (e.g., DNS, VLAN, BSOD, VPN, Printer) or create a custom SOP for this issue.</p>
+      </div>
+      <div class="flex items-center justify-center gap-3 pt-2">
+        <button onclick="resetAllFilters()" class="px-4 py-2 rounded-xl bg-surface hover:bg-zinc-800 border border-zinc-700 text-xs font-semibold text-zinc-200 transition">
+          Reset Filters
+        </button>
+        <button onclick="openAddSopModal()" class="px-4 py-2 rounded-xl bg-crimson-600 hover:bg-crimson-500 text-xs font-bold text-white transition">
+          + Create Custom SOP
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-zinc-800/90 bg-void/90 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-crimson-500"></span>
+        <span><strong class="text-zinc-300">J-Support</strong> IT Operations &amp; Troubleshooting Runbook</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4 font-mono text-[11px]">
+        <span>Shortcuts: <kbd class="px-1.5 py-0.5 bg-surface border border-zinc-800 rounded text-zinc-300">/</kbd> Search</span>
+        <span><kbd class="px-1.5 py-0.5 bg-surface border border-zinc-800 rounded text-zinc-300">Esc</kbd> Close Modal</span>
+        <span class="text-emerald-400/90">● Static Zero-Config Ready for Vercel</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: INTERACTIVE SOP TROUBLESHOOTING & TICKET NOTE WORKSPACE      -->
+  <!-- ===================================================================== -->
+  <div id="sop-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto">
+    <div class="relative w-full max-w-4xl bg-carbon border border-zinc-800 rounded-2xl shadow-2xl shadow-black overflow-hidden my-auto max-h-[92vh] flex flex-col">
+
+      <!-- Modal Header -->
+      <div class="px-5 sm:px-6 py-4 bg-void border-b border-zinc-800 flex items-start justify-between gap-4">
+        <div class="space-y-1.5">
+          <div id="modal-badges" class="flex flex-wrap items-center gap-2"></div>
+          <h2 id="modal-title" class="text-lg sm:text-xl font-extrabold text-white leading-snug"></h2>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="modal-delete-btn" onclick="deleteCurrentCustomSop()" class="hidden px-3 py-1.5 rounded-lg bg-crimson-950/70 hover:bg-crimson-900 border border-crimson-800 text-xs font-semibold text-crimson-300 transition">
+            Delete SOP
+          </button>
+          <button onclick="closeSopModal()" class="p-2 rounded-xl bg-surface hover:bg-zinc-800 border border-zinc-700/80 text-zinc-400 hover:text-white transition" title="Close (Esc)">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Body (Scrollable) -->
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-6">
+
+        <!-- Metadata Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-void/80 border border-zinc-800/90 rounded-xl p-3.5 text-xs">
+          <div>
+            <span class="text-zinc-500 font-mono uppercase block text-[10px]">Est. Resolution Time</span>
+            <span id="modal-time" class="text-zinc-200 font-semibold mt-0.5 block"></span>
+          </div>
+          <div>
+            <span class="text-zinc-500 font-mono uppercase block text-[10px]">Required Tools / Access</span>
+            <span id="modal-tools" class="text-zinc-200 font-semibold mt-0.5 block"></span>
+          </div>
+          <div>
+            <span class="text-zinc-500 font-mono uppercase block text-[10px]">Checklist Progress</span>
+            <div class="flex items-center gap-2 mt-1">
+              <div class="flex-1 h-2 bg-zinc-800 rounded-full overflow-hidden">
+                <div id="modal-progress-bar" class="h-full bg-crimson-600 transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <span id="modal-progress-text" class="font-mono font-bold text-crimson-400">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Symptoms & Root Cause -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-surface/70 border border-zinc-800 rounded-xl p-4 space-y-1.5">
+            <h3 class="text-xs font-mono uppercase tracking-wider text-crimson-400 font-bold">Observed Symptoms</h3>
+            <p id="modal-symptoms" class="text-sm text-zinc-300 leading-relaxed"></p>
+          </div>
+          <div class="bg-surface/70 border border-zinc-800 rounded-xl p-4 space-y-1.5">
+            <h3 class="text-xs font-mono uppercase tracking-wider text-amber-400 font-bold">Common Root Causes</h3>
+            <p id="modal-causes" class="text-sm text-zinc-300 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Interactive Step-by-Step Troubleshooting Checklist -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-white flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-crimson-500"></span>
+              Step-by-Step Resolution Procedure
+            </h3>
+            <button onclick="resetChecklist()" class="text-xs text-zinc-400 hover:text-crimson-400 font-mono transition">
+              Reset Checkboxes
+            </button>
+          </div>
+          <div id="modal-steps-list" class="space-y-2.5">
+            <!-- Steps populated by JS -->
+          </div>
+        </div>
+
+        <!-- Live IT Ticket Resolution Note Generator -->
+        <div class="bg-void border border-zinc-800 rounded-xl p-4 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xs font-mono uppercase tracking-wider text-crimson-400 font-bold">IT Ticket Worklog / Resolution Note Generator</h3>
+              <p class="text-xs text-zinc-400">Auto-compiles checked steps for Jira, ServiceNow, Zendesk, or Freshdesk.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="ticket-status-select" onchange="updateTicketNotePreview()" class="bg-surface border border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 outline-none focus:border-crimson-500">
+                <option value="RESOLVED">Status: RESOLVED</option>
+                <option value="ESCALATED TO TIER 2">Status: ESCALATED (Tier 2)</option>
+                <option value="ESCALATED TO NETWORK/INFRA">Status: ESCALATED (NetOps)</option>
+                <option value="PENDING USER VERIFICATION">Status: PENDING USER</option>
+              </select>
+              <button onclick="copyTicketNote()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-crimson-600 hover:bg-crimson-500 text-xs font-bold text-white transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copy Ticket Note
+              </button>
+            </div>
+          </div>
+
+          <input
+            id="ticket-tech-note"
+            type="text"
+            oninput="updateTicketNotePreview()"
+            placeholder="Optional: Add technician remarks (e.g., Replaced faulty Cat6 patch cable on port Gi1/0/14)..."
+            class="w-full px-3 py-2 bg-surface border border-zinc-800 focus:border-crimson-500 rounded-lg text-xs text-zinc-200 placeholder-zinc-500 outline-none"
+          />
+
+          <pre id="ticket-note-preview" class="p-3 rounded-lg bg-carbon border border-zinc-800/90 text-xs font-mono text-zinc-300 whitespace-pre-wrap overflow-x-auto leading-relaxed"></pre>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: CLI, CISCO VLAN, PORTS & SUBNET CHEAT SHEET                  -->
+  <!-- ===================================================================== -->
+  <div id="cheatsheet-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto">
+    <div class="relative w-full max-w-4xl bg-carbon border border-zinc-800 rounded-2xl shadow-2xl overflow-hidden my-auto max-h-[90vh] flex flex-col">
+
+      <div class="px-5 sm:px-6 py-4 bg-void border-b border-zinc-800 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-crimson-600/20 border border-crimson-500/40 flex items-center justify-center text-crimson-500">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          </div>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-white">IT Technician CLI, Port &amp; Subnet Reference</h2>
+            <p class="text-xs text-zinc-400">Click any command to copy immediately to clipboard</p>
+          </div>
+        </div>
+        <button onclick="closeCheatSheetModal()" class="p-2 rounded-xl bg-surface hover:bg-zinc-800 border border-zinc-700 text-zinc-400 hover:text-white transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- Cheat Sheet Tabs -->
+      <div class="px-5 pt-3 bg-void/60 border-b border-zinc-800 flex flex-wrap gap-2">
+        <button onclick="switchCheatTab('windows')" id="cheat-tab-windows" class="cheat-tab px-3.5 py-2 text-xs font-bold rounded-t-lg border-b-2 border-crimson-500 text-white bg-surface">
+          Windows CMD / PowerShell
+        </button>
+        <button onclick="switchCheatTab('network')" id="cheat-tab-network" class="cheat-tab px-3.5 py-2 text-xs font-bold rounded-t-lg border-b-2 border-transparent text-zinc-400 hover:text-white">
+          Cisco / Switch VLAN &amp; VPN
+        </button>
+        <button onclick="switchCheatTab('ports')" id="cheat-tab-ports" class="cheat-tab px-3.5 py-2 text-xs font-bold rounded-t-lg border-b-2 border-transparent text-zinc-400 hover:text-white">
+          Critical Network Ports
+        </button>
+        <button onclick="switchCheatTab('subnets')" id="cheat-tab-subnets" class="cheat-tab px-3.5 py-2 text-xs font-bold rounded-t-lg border-b-2 border-transparent text-zinc-400 hover:text-white">
+          IPv4 Subnet / CIDR Table
+        </button>
+      </div>
+
+      <div id="cheatsheet-content" class="p-5 sm:p-6 overflow-y-auto space-y-3">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: ADD NEW CUSTOM SOP GUIDE                                     -->
+  <!-- ===================================================================== -->
+  <div id="add-sop-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto">
+    <div class="relative w-full max-w-2xl bg-carbon border border-zinc-800 rounded-2xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+
+      <div class="px-5 py-4 bg-void border-b border-zinc-800 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-extrabold text-white">Create Custom IT Troubleshooting SOP</h2>
+          <p class="text-xs text-zinc-400">Saved locally in your browser &amp; exportable via JSON</p>
+        </div>
+        <button onclick="closeAddSopModal()" class="p-2 rounded-xl bg-surface hover:bg-zinc-800 border border-zinc-700 text-zinc-400 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <form id="add-sop-form" onsubmit="handleCreateSop(event)" class="p-5 overflow-y-auto space-y-4 text-sm">
+        <div>
+          <label class="block text-xs font-mono uppercase text-zinc-400 mb-1">Problem Title *</label>
+          <input required name="title" type="text" placeholder="e.g., Cisco AnyConnect VPN Stuck at 'Establishing VPN Session'" class="w-full px-3.5 py-2.5 bg-void border border-zinc-800 focus:border-crimson-500 rounded-xl text-zinc-100 outline-none" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-mono uppercase text-zinc-400 mb-1">Category *</label>
+            <select name="category" class="w-full px-3 py-2.5 bg-void border border-zinc-800 focus:border-crimson-500 rounded-xl text-zinc-100 outline-none">
+              <option value="Hardware">Hardware</option>
+              <option value="Software">Software</option>
+              <option value="Network">Network (VPN/LAN/Wi-Fi/VLAN)</option>
+              <option value="Other">Other (Security/Printers/AD)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-mono uppercase text-zinc-400 mb-1">Severity Rating *</label>
+            <select name="severity" class="w-full px-3 py-2.5 bg-void border border-zinc-800 focus:border-crimson-500 rounded-xl text-zinc-100 outline-none">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-mono uppercase text-zinc-400 mb-1">Est. Time *</label>
+            <input required name="estTime" type="text" value="15–25 mins" class="w-full px-3 py-2.5 bg-void border border-zinc-800 focus:border-crimson-500 rounded-xl text-zinc-100 outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-mono uppercase text-zinc-400 mb-1">Tags (comma-separated)</label>
+            <input name="tags" type="text" placeholder="VPN, TLS, Firewall, MTU" class="w-full px-3.5 py-2 bg-void border border-zinc-800 focus:border-crimson-500 rounded-xl text-zinc-100 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-mono uppercase text-zinc-400 mb-1">Tools / Permissions Required</label>
+            <input name="tools" type="text" placeholder="Local Admin, PowerShell, Firewall Access" class="w-full px-3.5 py-2 bg-void border border-zinc-800 focus:border-crimson-500 rounded-xl text-zinc-100 outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-mono uppercase text-zinc-400 mb-1">Symptoms *</label>
+          <textarea required name="symptoms" rows="2" placeholder="Describe error codes, user impact, and behavior..." class="w-full px-3.5 py-2 bg-void border border-zinc-800 focus:border-crimson-500 rounded-xl text-zinc-100 outline-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-mono uppercase text-zinc-400 mb-1">Common Root Causes *</label>
+          <textarea required name="causes" rows="2" placeholder="Underlying hardware, OS, or network causes..." class="w-full px-3.5 py-2 bg-void border border-zinc-800 focus:border-crimson-500 rounded-xl text-zinc-100 outline-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-mono uppercase text-zinc-400 mb-1">Troubleshooting Steps (One step per line; wrap CLI commands in backticks `like this`) *</label>
+          <textarea required name="steps" rows="5" placeholder="Verify internet connectivity using `ping 8.8.8.8`&#10;Flush local DNS cache with `ipconfig /flushdns`&#10;Restart the VPN service or reset the virtual TAP adapter" class="w-full px-3.5 py-2 bg-void border border-zinc-800 focus:border-crimson-500 rounded-xl font-mono text-xs text-zinc-100 outline-none"></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-3 border-t border-zinc-800">
+          <button type="button" onclick="closeAddSopModal()" class="px-4 py-2 rounded-xl bg-surface hover:bg-zinc-800 text-xs font-semibold text-zinc-300">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-crimson-600 hover:bg-crimson-500 text-xs font-bold text-white shadow-lg shadow-crimson-950/60">Save SOP to Knowledge Base</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: JSON BACKUP / RESTORE / FACTORY RESET                        -->
+  <!-- ===================================================================== -->
+  <div id="backup-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="relative w-full max-w-lg bg-carbon border border-zinc-800 rounded-2xl shadow-2xl p-6 space-y-5">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+        <h2 class="text-lg font-extrabold text-white">Knowledge Base Backup &amp; Portability</h2>
+        <button onclick="closeBackupModal()" class="p-1.5 rounded-lg bg-surface text-zinc-400 hover:text-white">&times;</button>
+      </div>
+      <p class="text-xs text-zinc-400 leading-relaxed">
+        Export your entire J-Support runbook (including custom SOPs) as a portable JSON file, or restore a saved backup on any workstation.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button onclick="exportKnowledgeBaseJson()" class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-crimson-600 hover:bg-crimson-500 text-xs font-bold text-white transition">
+          Download JSON Backup
+        </button>
+        <label class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-surface hover:bg-zinc-800 border border-zinc-700 text-xs font-bold text-zinc-200 cursor-pointer transition">
+          Import JSON File
+          <input type="file" accept=".json" onchange="importKnowledgeBaseJson(event)" class="hidden" />
+        </label>
+      </div>
+      <div class="pt-3 border-t border-zinc-800 flex items-center justify-between">
+        <span class="text-[11px] text-zinc-500">Restore original 21 built-in SOPs:</span>
+        <button onclick="resetToDefaultKnowledgeBase()" class="text-xs font-semibold text-crimson-400 hover:text-crimson-300 underline">
+          Factory Reset SOPs
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC & FIELD-TESTED IT KNOWLEDGE BASE         -->
+  <!-- ===================================================================== -->
+  <script>
+    const STORAGE_KEY = 'jsupport_kb_v1';
+
+    // Comprehensive 21-item IT Support Knowledge Base covering Hardware, Software, Network (VPN/LAN/Wi-Fi/VLAN), and Security/Other
+    const DEFAULT_SOPS = [
+      // ===================== HARDWARE =====================
+      {
+        id: 'hw-no-post',
+        title: 'PC No POST / Black Screen on Power-On',
+        category: 'Hardware',
+        severity: 'High',
+        estTime: '20–40 mins',
+        tools: 'Screwdriver, PSU Tester, Spare Display Cable',
+        tags: ['No POST', 'RAM', 'PSU', 'Motherboard', 'CMOS'],
+        symptoms: 'Fans spin and RGB lights turn on, but monitor shows "No Signal", no BIOS splash screen appears, or motherboard emits diagnostic beep/LED codes.',
+        causes: 'Unseated RAM modules, loose 24-pin ATX / 8-pin EPS power cables, corrupted CMOS settings, faulty GPU output, or failing PSU.',
+        steps: [
+          'Verify monitor power, input source (HDMI/DP), and test with a known-good display cable plugged into the discrete GPU (or motherboard if using iGPU).',
+          'Perform a hard flea-power drain: unplug AC power cable and hold the chassis power button for 20 seconds.',
+          'Check motherboard EZ-Debug LEDs (CPU, DRAM, VGA, BOOT) or listen for POST beep patterns to isolate the failing subsystem.',
+          'Reseat RAM sticks firmly until latches click; test booting with a single RAM stick in slot A2.',
+          'Clear CMOS by removing the CR2032 coin battery for 2 minutes or shorting the JBAT1 / CLR_CMOS jumper pins.',
+          'Disconnect non-essential peripherals, USB hubs, and secondary drives (minimal boot test) to rule out short circuits.'
+        ]
+      },
+      {
+        id: 'hw-overheating',
+        title: 'CPU / GPU Thermal Throttling & Sudden Thermal Shutdown',
+        category: 'Hardware',
+        severity: 'High',
+        estTime: '30–45 mins',
+        tools: 'HWiNFO64, Compressed Air, Isopropyl Alcohol 99%, Thermal Paste',
+        tags: ['Overheating', 'Thermal', 'CPU', 'GPU', 'Fan'],
+        symptoms: 'Severe FPS drops, sluggish OS responsiveness, loud fan ramping, CPU temperatures hitting 95°C–100°C, or abrupt power-off under load.',
+        causes: 'Clogged dust filters/heatsinks, dried-out thermal compound, failed AIO liquid pump, or obstructed case airflow.',
+        steps: [
+          'Inspect real-time package temperatures, clock speeds, and fan RPMs using HWiNFO64 or BIOS Hardware Monitor.',
+          'Check physical intake/exhaust fans and radiator fins for dust buildup; clean thoroughly with compressed air while holding fan blades stationary.',
+          'For liquid-cooled systems, feel both AIO tubes (one warm, one cool) and verify pump RPM in BIOS to rule out pump failure.',
+          'Remove the CPU heatsink/block, clean old thermal paste with 99% isopropyl alcohol, apply fresh thermal compound, and remount with even pressure.',
+          'Verify intake-to-exhaust airflow orientation and reset aggressive overclocking/voltage profiles in BIOS.'
+        ]
+      },
+      {
+        id: 'hw-whea-bsod',
+        title: 'BSOD: WHEA_UNCORRECTABLE_ERROR / Hardware Fault',
+        category: 'Hardware',
+        severity: 'High',
+        estTime: '30–60 mins',
+        tools: 'Event Viewer, MemTest86, CrystalDiskInfo, WinDbg',
+        tags: ['BSOD', 'WHEA', 'RAM', 'NVMe', 'Overclock'],
+        symptoms: 'Blue Screen of Death displaying WHEA_UNCORRECTABLE_ERROR (Stop Code 0x00000124) or MACHINE_CHECK_EXCEPTION under load or idle.',
+        causes: 'Unstable CPU voltage/XMP/EXPO RAM profile, failing NVMe SSD controller, overheating VRM, or PCIe slot hardware fault.',
+        steps: [
+          'Open Event Viewer (`eventvwr.msc`) -> System Log and filter for Critical Event ID 41 and WHEA-Logger Event ID 18/19 to identify the reporting hardware component.',
+          'Enter UEFI/BIOS and load Optimized Defaults (temporarily disable XMP/DOCP/EXPO memory overclocking and PBO).',
+          'Check NVMe SSD SMART health and temperature; ensure the M.2 drive is properly seated and secured with its standoff screw.',
+          'Run Windows Memory Diagnostic (`mdsched.exe`) or bootable MemTest86 for at least 2 full passes to detect faulty RAM cells.',
+          'Update motherboard chipset drivers and UEFI BIOS firmware to the latest stable vendor release.'
+        ]
+      },
+      {
+        id: 'hw-storage-missing',
+        title: 'Secondary HDD / NVMe SSD Not Detected in Windows',
+        category: 'Hardware',
+        severity: 'Medium',
+        estTime: '15–30 mins',
+        tools: 'Disk Management, Diskpart, CrystalDiskInfo',
+        tags: ['SSD', 'NVMe', 'Storage', 'Disk Management', 'BIOS'],
+        symptoms: 'Newly installed or existing drive does not appear in File Explorer, or shows as "Unknown / Not Initialized" or RAW.',
+        causes: 'Uninitialized partition table, missing drive letter, M.2/SATA port lane sharing conflict on motherboard, or corrupted file system.',
+        steps: [
+          'Reboot into UEFI/BIOS and confirm whether the physical drive is detected under Storage / NVMe Configuration.',
+          'Check motherboard manual for M.2/SATA bandwidth sharing (some M.2 slots disable SATA ports 5/6 when populated).',
+          'Open Disk Management (`diskmgmt.msc`); if the drive appears as Unallocated, right-click to Initialize (GPT) and create a New Simple Volume.',
+          'If the volume exists without a drive letter, right-click -> Change Drive Letter and Paths -> Assign an available letter.',
+          'Run `chkdsk D: /f /r` in an elevated Command Prompt if the partition reports file system corruption.'
+        ]
+      },
+      {
+        id: 'hw-usb-malfunction',
+        title: 'USB Device Not Recognized / Power Surge on USB Port',
+        category: 'Hardware',
+        severity: 'Low',
+        estTime: '10–15 mins',
+        tools: 'Device Manager, Power Options',
+        tags: ['USB', 'Peripherals', 'Drivers', 'Docking Station'],
+        symptoms: 'Windows notification "USB device not recognized" or docking station/peripherals randomly disconnect and reconnect.',
+        causes: 'Corrupted USB root hub controller state, Windows USB selective suspend power saving, or damaged cable/port.',
+        steps: [
+          'Disconnect the device, test on a rear motherboard I/O port (bypassing front-panel hubs), and swap the USB cable.',
+          'Open Device Manager (`devmgmt.msc`), expand Universal Serial Bus controllers, right-click USB Root Hub entries, and select Uninstall device, then reboot.',
+          'Open Power Options (`powercfg.cpl`) -> Change plan settings -> Change advanced power settings -> Disable "USB selective suspend setting".',
+          'For USB-C / Thunderbolt docking stations, power-cycle the dock for 30 seconds and update dock firmware.'
+        ]
+      },
+      {
+        id: 'hw-laptop-battery',
+        title: 'Laptop Plugged In, Not Charging / Rapid Battery Drain',
+        category: 'Hardware',
+        severity: 'Low',
+        estTime: '15–20 mins',
+        tools: 'PowerShell, OEM Power Manager (Lenovo Vantage / Dell Power Manager)',
+        tags: ['Laptop', 'Battery', 'ACPI', 'Charger'],
+        symptoms: 'Windows taskbar displays "Plugged in, not charging", battery percentage stays frozen at 0%–80%, or laptop shuts off immediately when unplugged.',
+        causes: 'Corrupted Microsoft ACPI battery driver, OEM battery conservation threshold enabled, faulty USB-C/barrel adapter, or degraded lithium cells.',
+        steps: [
+          'Generate a battery health report by running `powercfg /batteryreport /output "C:\\battery-report.html"` and compare Design Capacity vs. Full Charge Capacity.',
+          'Check OEM utilities (Dell Power Manager, Lenovo Vantage, MyASUS) to ensure "Battery Charge Threshold / Conservation Mode" is not capping charge at 80%.',
+          'Open Device Manager -> Batteries -> Uninstall "Microsoft ACPI-Compliant Control Method Battery", then click Scan for hardware changes.',
+          'Perform an Embedded Controller (EC) reset: shut down laptop, unplug charger, and hold power button for 30 seconds.'
+        ]
+      },
+
+      // ===================== SOFTWARE =====================
+      {
+        id: 'sw-boot-loop',
+        title: 'Windows OS Corruption & Automatic Repair Boot Loop',
+        category: 'Software',
+        severity: 'High',
+        estTime: '30–50 mins',
+        tools: 'Windows Recovery Environment (WinRE), Bootable Windows USB',
+        tags: ['BSOD', 'Boot Loop', 'DISM', 'SFC', 'BCD'],
+        symptoms: 'PC boots repeatedly into "Preparing Automatic Repair" or fails with INACCESSIBLE_BOOT_DEVICE / 0xc0000001.',
+        causes: 'Corrupted Boot Configuration Data (BCD), botched Windows cumulative update, or damaged system files after improper shutdown.',
+        steps: [
+          'Force Windows Recovery Environment (WinRE) by interrupting boot 3 times, then navigate to Troubleshoot -> Advanced Options -> Command Prompt.',
+          'Check drive letters using `diskpart` -> `list vol` (note that Windows partition may temporarily be assigned D: in WinRE).',
+          'Repair boot sectors and BCD store by executing `bootrec /fixmbr`, `bootrec /fixboot`, and `bootrec /rebuildbcd`.',
+          'Run offline System File Checker: `sfc /scannow /offbootdir=C:\\ /offwindir=C:\\Windows`.',
+          'If caused by a recent update, return to Advanced Options -> Uninstall Updates -> Uninstall latest quality update.'
+        ]
+      },
+      {
+        id: 'sw-app-crash',
+        title: 'Application Crashing, Freezing & Memory Leak Troubleshooting',
+        category: 'Software',
+        severity: 'Medium',
+        estTime: '15–30 mins',
+        tools: 'Event Viewer, Task Manager, msconfig, Visual C++ Redistributables',
+        tags: ['Crash', 'AppHang', 'Memory Leak', 'Event Viewer'],
+        symptoms: 'Enterprise or desktop application closes unexpectedly without error, freezes ("Not Responding"), or consumes 90%+ RAM.',
+        causes: 'Corrupted local AppData cache, missing Visual C++/.NET runtime libraries, GPU hardware acceleration conflict, or third-party background hook.',
+        steps: [
+          'Open Event Viewer (`eventvwr.msc`) -> Windows Logs -> Application and inspect Error Event ID 1000 (Application Error) or 1002 (Application Hang) for the faulting module DLL.',
+          'Clear the application’s local cache folder inside `%localappdata%` and `%appdata%` (rename folder to `.old` before relaunching).',
+          'Repair or reinstall Microsoft Visual C++ Redistributables (x64 & x86) and run `DISM /Online /Cleanup-Image /RestoreHealth` followed by `sfc /scannow`.',
+          'Disable Hardware Graphics Acceleration inside the application settings and update GPU drivers.',
+          'Perform a Clean Boot via `msconfig` (hide all Microsoft services, disable third-party services) to isolate software conflicts.'
+        ]
+      },
+      {
+        id: 'sw-outlook-sync',
+        title: 'Microsoft Outlook Profile Corruption & Mailbox Sync Failure',
+        category: 'Software',
+        severity: 'Medium',
+        estTime: '15–25 mins',
+        tools: 'Outlook Safe Mode, Control Panel Mail, Credential Manager',
+        tags: ['Outlook', 'Office 365', 'OST', 'Sync', 'Email'],
+        symptoms: 'Outlook stuck on "Loading Profile", "Disconnected", password prompt loops continuously, or search indexing returns no results.',
+        causes: 'Corrupted `.ost` cache file, broken third-party COM add-in, stale Modern Authentication token in Credential Manager, or damaged Outlook profile.',
+        steps: [
+          'Launch Outlook in Safe Mode by running `outlook.exe /safe` to bypass faulty COM add-ins; if it opens, disable add-ins under File -> Options -> Add-ins.',
+          'Open Windows Credential Manager -> Windows Credentials and remove stale `MicrosoftOffice16_Data:ADAL` or Exchange tokens.',
+          'Close Outlook, navigate to `%localappdata%\\Microsoft\\Outlook`, and rename the user’s `.ost` file to `.ost.bak` so Outlook rebuilds a clean cache from Exchange.',
+          'If profile corruption persists, open Control Panel -> Mail (Microsoft Outlook) -> Show Profiles -> Add a new clean profile and set it as default.'
+        ]
+      },
+      {
+        id: 'sw-windows-update',
+        title: 'Windows Update Stuck / Error 0x80070002 or 0x8024a105',
+        category: 'Software',
+        severity: 'Low',
+        estTime: '15–20 mins',
+        tools: 'Elevated Command Prompt / PowerShell',
+        tags: ['Windows Update', '0x80070002', 'WSUS', 'Services'],
+        symptoms: 'Windows updates remain stuck at 0% or 100%, fail during installation, or throw error codes 0x80070002 / 0x800f081f.',
+        causes: 'Corrupted SoftwareDistribution download cache, jammed Background Intelligent Transfer Service (BITS), or component store corruption.',
+        steps: [
+          'Open Command Prompt as Administrator and stop update services: `net stop wuauserv && net stop cryptSvc && net stop bits && net stop msiserver`.',
+          'Rename corrupted update cache folders: `ren C:\\Windows\\SoftwareDistribution SoftwareDistribution.old` and `ren C:\\Windows\\System32\\catroot2 catroot2.old`.',
+          'Restart the update services: `net start wuauserv && net start cryptSvc && net start bits && net start msiserver`.',
+          'Run `DISM /Online /Cleanup-Image /RestoreHealth` and trigger a fresh update check via `usoclient StartInteractiveScan`.'
+        ]
+      },
+      {
+        id: 'sw-slow-windows',
+        title: 'Sluggish Windows Performance & 100% Disk / CPU Usage',
+        category: 'Software',
+        severity: 'Low',
+        estTime: '15–20 mins',
+        tools: 'Task Manager, Resource Monitor, Disk Cleanup',
+        tags: ['Slow PC', '100% Disk', 'Startup', 'Optimization'],
+        symptoms: 'Boot time exceeds 2 minutes, cursor stutters, and Task Manager shows sustained 100% Disk or high background CPU utilization.',
+        causes: 'Bloated startup programs, Windows Search indexing loop, fragmented/failing HDD, or accumulated temp/prefetch bloat.',
+        steps: [
+          'Open Task Manager (`Ctrl+Shift+Esc`) -> Startup apps tab and disable high-impact non-essential applications.',
+          'Check Task Manager -> Processes to identify whether `SysMain`, `TiWorker.exe` (Windows Modules Installer), or antivirus scan is saturating I/O.',
+          'Verify SSD TRIM status is enabled by running `fsutil behavior query DisableDeleteNotify` (result `0` confirms TRIM is active).',
+          'Run Disk Cleanup (`cleanmgr`) as Administrator to purge Windows Update Cleanup, Delivery Optimization files, and temporary system files.'
+        ]
+      },
+
+      // ===================== NETWORK (VPN, LAN, WI-FI, VLAN) =====================
+      {
+        id: 'net-vpn-drop',
+        title: 'VPN Connection Failure, Drops & TLS / IKEv2 Handshake Errors',
+        category: 'Network',
+        severity: 'High',
+        estTime: '20–35 mins',
+        tools: 'VPN Client Logs, PowerShell, Wireshark / Firewall',
+        tags: ['VPN', 'IKEv2', 'OpenVPN', 'WireGuard', 'MTU', 'Firewall'],
+        symptoms: 'Client or Site-to-Site VPN fails at authentication/negotiation, connects with zero internal traffic, or disconnects every few minutes.',
+        causes: 'ISP/hotel firewall blocking UDP 500/4500 or TCP 443, packet fragmentation from oversized MTU, system clock skew breaking TLS certs, or split-tunnel routing conflict.',
+        steps: [
+          'Verify base internet access and confirm system date/time are synced via NTP (`w32tm /resync`) since TLS certificates fail on clock skew.',
+          'Test VPN gateway reachability and port openness: `Test-NetConnection -ComputerName vpn.company.com -Port 443` (or check UDP 500/4500 for IPsec).',
+          'Check for local subnet overlap (e.g., home Wi-Fi using `192.168.1.0/24` colliding with corporate LAN `192.168.1.0/24`).',
+          'Lower virtual VPN adapter MTU to prevent fragmentation: `netsh interface ipv4 set subinterface "Ethernet 2" mtu=1350 store=persistent`.',
+          'Reset virtual TAP/TUN network adapter in Device Manager and flush DNS (`ipconfig /flushdns`) after tunnel establishment.'
+        ]
+      },
+      {
+        id: 'net-vlan-trunk',
+        title: 'VLAN Inter-Routing Failure & Switch Trunk Port Misconfiguration',
+        category: 'Network',
+        severity: 'High',
+        estTime: '25–45 mins',
+        tools: 'SSH / Console Cable, Switch CLI (Cisco/Aruba/UniFi)',
+        tags: ['VLAN', '802.1Q', 'Trunk', 'Switch', 'Routing'],
+        symptoms: 'Devices assigned to a specific VLAN cannot obtain DHCP addresses, cannot ping their SVI gateway, or lose connectivity across uplink switches.',
+        causes: 'Access port assigned to wrong VLAN, 802.1Q trunk missing allowed VLAN ID, native VLAN mismatch between switches, or missing IP helper-address.',
+        steps: [
+          'Inspect switch port assignment and operational mode via CLI: `show vlan brief` and `show interfaces status`.',
+          'Verify uplink trunk ports allow the target VLAN and share the exact same Native VLAN: `show interfaces trunk`.',
+          'Confirm Layer 3 Switch Virtual Interface (SVI) or Router-on-a-Stick subinterface is `up/up`: `show ip interface brief`.',
+          'If DHCP server resides on a different VLAN/subnet, verify `ip helper-address <DHCP_SERVER_IP>` is configured on the client VLAN SVI.',
+          'Test ping from the host to its local VLAN SVI default gateway first, then across inter-VLAN subnets to isolate L2 vs L3 failure.'
+        ]
+      },
+      {
+        id: 'net-lan-apipa',
+        title: 'LAN Wired No Internet / APIPA (169.254.x.x) IP Address',
+        category: 'Network',
+        severity: 'Medium',
+        estTime: '15–25 mins',
+        tools: 'Cable Tester, CMD, Switch Port Check',
+        tags: ['LAN', 'Ethernet', 'DHCP', 'APIPA', '169.254'],
+        symptoms: 'Ethernet shows "Unidentified network / No Internet" and `ipconfig` displays an autoconfiguration IPv4 address starting with `169.254.x.x`.',
+        causes: 'Client DHCP Discover packets cannot reach the DHCP server due to bad patch cable, disabled switch port, wrong VLAN, or exhausted DHCP address pool.',
+        steps: [
+          'Check physical RJ45 NIC link/activity LEDs and test wall jack/patch cable continuity with a cable tester or known-good Cat6 cable.',
+          'Force a fresh DHCP lease cycle: `ipconfig /release && ipconfig /renew` and check `ipconfig /all` for DHCP Server IP.',
+          'Check DHCP server scope utilization to verify available IP leases are not 100% exhausted.',
+          'Verify switch port is not in `err-disabled` state (e.g., due to Port Security MAC violation or BPDU Guard).',
+          'Reset Windows TCP/IP stack if DHCP client service fails locally: `netsh int ip reset && netsh winsock reset` followed by reboot.'
+        ]
+      },
+      {
+        id: 'net-wifi-drops',
+        title: 'Wi-Fi Connected, No Internet / Frequent Roaming Drops',
+        category: 'Network',
+        severity: 'Medium',
+        estTime: '15–25 mins',
+        tools: 'netsh wlan, Wi-Fi Analyzer, Device Manager',
+        tags: ['Wi-Fi', 'Wireless', '802.11', 'Roaming', 'NIC'],
+        symptoms: 'Laptop connects to SSID with full bars but displays "No Internet, secured", or drops connection every 10–15 minutes.',
+        causes: 'Co-channel interference on 2.4GHz, aggressive NIC power-saving mode, corrupted WLAN profile, or sticky AP roaming threshold.',
+        steps: [
+          'Run `netsh wlan show interfaces` to inspect signal percentage, radio type (802.11ax/ac), channel, and transmit/receive rates.',
+          'Forget and recreate the wireless profile: `netsh wlan delete profile name="Corp-WiFi"` and reconnect with fresh credentials.',
+          'Open Device Manager -> Network adapters -> Wi-Fi Adapter Properties -> Power Management and uncheck "Allow the computer to turn off this device to save power".',
+          'Under Advanced adapter properties, set Preferred Band to `5GHz` and adjust Roaming Aggressiveness to Medium-High in multi-AP offices.',
+          'Generate a detailed Windows wireless diagnostic log via `netsh wlan show wlanreport` to inspect exact disconnect reason codes.'
+        ]
+      },
+      {
+        id: 'net-dns-failure',
+        title: 'DNS Resolution Failure (IP Pings Work, Websites Fail)',
+        category: 'Network',
+        severity: 'Low',
+        estTime: '10–15 mins',
+        tools: 'nslookup, CMD, Hosts File',
+        tags: ['DNS', 'nslookup', 'Browser', 'Name Resolution'],
+        symptoms: 'Browsers show DNS_PROBE_FINISHED_NXDOMAIN or "Server IP address could not be found", while `ping 8.8.8.8` succeeds.',
+        causes: 'Stale local DNS resolver cache, unreachable internal Active Directory DNS server, rogue static DNS entry, or corrupted `hosts` file.',
+        steps: [
+          'Confirm raw IP connectivity with `ping 1.1.1.1`, then test domain resolution with `nslookup google.com` to see which DNS server responds.',
+          'Test against an external resolver (`nslookup google.com 8.8.8.8`) to determine if the issue is local PC config vs. internal DNS server outage.',
+          'Flush local DNS client cache and re-register AD DNS records: `ipconfig /flushdns && ipconfig /registerdns`.',
+          'Inspect `C:\\Windows\\System32\\drivers\\etc\\hosts` in Notepad (Admin) for unauthorized or outdated static IP overrides.'
+        ]
+      },
+      {
+        id: 'net-smb-share',
+        title: 'Network Shared Drive / SMB Folder Access Denied',
+        category: 'Network',
+        severity: 'Low',
+        estTime: '15–20 mins',
+        tools: 'File Explorer, Credential Manager, CMD (`net use`)',
+        tags: ['SMB', 'File Share', 'NAS', 'Mapped Drive', 'Permissions'],
+        symptoms: 'Mapping `\\\\server\\share` fails with "Access is denied", "Multiple connections to a server... not allowed", or network path not found.',
+        causes: 'Cached conflicting SMB session credentials, NTFS vs. Share permission mismatch, or SMBv1/guest authentication blocked by policy.',
+        steps: [
+          'Verify port 445 reachability to the file server: `Test-NetConnection -ComputerName fileserver01 -Port 445`.',
+          'Purge stuck SMB connections in Command Prompt: `net use * /delete /y` and clear saved server entries in Windows Credential Manager.',
+          'Re-map the drive explicitly using domain credentials: `net use Z: \\\\fileserver01\\Department /user:DOMAIN\\username /persistent:yes`.',
+          'On the file server, confirm the user’s security group has both Share Permissions (Change/Full) and NTFS Security folder permissions.'
+        ]
+      },
+
+      // ===================== OTHER (SECURITY, AD, PRINTERS, MFA) =====================
+      {
+        id: 'sec-malware-incident',
+        title: 'Suspected Malware, Ransomware, or Phishing Compromise',
+        category: 'Other',
+        severity: 'High',
+        estTime: '30–60 mins',
+        tools: 'EDR / Microsoft Defender Offline, Autoruns, Entra ID / AD',
+        tags: ['Security', 'Malware', 'Ransomware', 'Phishing', 'Incident Response'],
+        symptoms: 'Unexpected PowerShell popups, suspicious browser redirects, encrypted files, unknown outbound connections, or user clicked a phishing link.',
+        causes: 'Malicious email attachment/macro, compromised browser session token, or drive-by trojan execution.',
+        steps: [
+          'CONTAIN IMMEDIATELY: Isolate the host from the network by unplugging Ethernet and turning on Airplane Mode / disabling Wi-Fi (do NOT power off if RAM forensics are needed).',
+          'Revoke active user sessions and force immediate password + MFA reset in Active Directory / Microsoft Entra ID.',
+          'Inspect active network connections (`netstat -ano`) and startup persistence entries using Sysinternals Autoruns.',
+          'Run a full offline malware scan via `Start-MpWDOScan` in elevated PowerShell (reboots into Microsoft Defender Offline environment).',
+          'If ransomware encryption or lateral movement is confirmed, escalate immediately to Security/SOC and re-image the workstation from clean golden media.'
+        ]
+      },
+      {
+        id: 'oth-ad-lockout',
+        title: 'Active Directory Account Lockout & Kerberos Time Skew',
+        category: 'Other',
+        severity: 'Medium',
+        estTime: '15–25 mins',
+        tools: 'ADUC, Event Viewer (DC Security Log), w32tm',
+        tags: ['Active Directory', 'Account Lockout', 'Kerberos', 'NTP'],
+        symptoms: 'User account repeatedly locks out minutes after unlocking, or domain login fails with "The trust relationship between this workstation and the primary domain failed".',
+        causes: 'Old password cached on mobile phone email app, scheduled task, or mapped drive; or workstation clock drifted >5 minutes from Domain Controller.',
+        steps: [
+          'Query the Domain Controller Security log for Event ID `4740` (A user account was locked out) to identify the exact Caller Computer Name.',
+          'On the source machine, open Credential Manager and clear outdated domain passwords, saved RDP sessions, and Outlook/Teams cached logins.',
+          'Check workstation-to-DC time synchronization (`w32tm /query /status`); Kerberos authentication fails if clock skew exceeds 5 minutes.',
+          'Force time resync with domain hierarchy: `w32tm /resync /force`, then unlock account in Active Directory Users and Computers (`dsa.msc`).'
+        ]
+      },
+      {
+        id: 'oth-printer-offline',
+        title: 'Network Printer Offline / Print Spooler Queue Jammed',
+        category: 'Other',
+        severity: 'Low',
+        estTime: '10–15 mins',
+        tools: 'Services (`services.msc`), Print Management, Web UI',
+        tags: ['Printer', 'Spooler', 'WSD', 'TCP/IP'],
+        symptoms: 'Documents remain stuck in "Printing" or "Error" state, or Windows shows the network printer as "Offline" despite being powered on.',
+        causes: 'Corrupted `.spl` spool file crashing the Print Spooler service, or Windows WSD port losing track of a DHCP-assigned printer IP.',
+        steps: [
+          'Ping the printer’s IP address (`ping 192.168.x.x`) and open its embedded web server in a browser to confirm the hardware is online and free of paper jams.',
+          'Open Command Prompt (Admin) and stop the spooler: `net stop spooler`.',
+          'Delete stuck spooler files: `del /Q /F /S "%systemroot%\\System32\\spool\\PRINTERS\\*.*"` and restart service: `net start spooler`.',
+          'In Printer Properties -> Ports, replace unreliable WSD ports with a Standard TCP/IP Port pointing to the printer’s static IP address.'
+        ]
+      },
+      {
+        id: 'oth-mfa-loop',
+        title: 'SSO / Multi-Factor Authentication (MFA) Endless Login Loop',
+        category: 'Other',
+        severity: 'Low',
+        estTime: '10–15 mins',
+        tools: 'Browser DevTools / Incognito, Authenticator App, Entra/Okta Admin',
+        tags: ['MFA', 'SSO', '2FA', 'Browser', 'Login Loop'],
+        symptoms: 'User enters valid password and approves MFA prompt, but browser redirects back to the login page repeatedly or shows "AADSTS" token error.',
+        causes: 'Corrupted session cookies, third-party cookie blocking, unsynced phone clock breaking TOTP 6-digit codes, or stale Conditional Access device state.',
+        steps: [
+          'Test login in a Private/Incognito browser window to confirm whether stale browser cookies or extensions are causing the redirect loop.',
+          'Clear site cookies and cached data for `login.microsoftonline.com` (or your IdP domain) and ensure third-party cookies are permitted for SSO.',
+          'If using 6-digit TOTP codes, ensure the mobile device’s Date & Time is set to "Automatic" (TOTP codes expire every 30 seconds).',
+          'If device-bound MFA fails after a phone upgrade, verify user identity via helpdesk verification protocol and click "Require re-register MFA" in the admin portal.'
+        ]
+      }
+    ];
+
+    // Cheat Sheet Reference Data
+    const CHEAT_SHEET_DATA = {
+      windows: [
+        { cmd: 'ipconfig /all', desc: 'Display full IPv4/IPv6 addresses, MAC address, DHCP server, lease times, and DNS servers.' },
+        { cmd: 'ipconfig /flushdns && ipconfig /registerdns', desc: 'Purge stale local DNS resolver cache and re-register host A/PTR records.' },
+        { cmd: 'netsh int ip reset && netsh winsock reset', desc: 'Reset corrupted Windows TCP/IP stack and Winsock catalog (requires reboot).' },
+        { cmd: 'tracert -d 8.8.8.8', desc: 'Trace Layer 3 router hops to target IP without slow reverse-DNS lookups.' },
+        { cmd: 'pathping 8.8.8.8', desc: 'Combine tracert and ping over time to pinpoint exact hop packet loss or latency.' },
+        { cmd: 'netstat -ano | findstr :443', desc: 'List active TCP/UDP connections, listening ports, and owning Process IDs (PID).' },
+        { cmd: 'sfc /scannow', desc: 'Scan and repair protected Windows OS system files.' },
+        { cmd: 'DISM /Online /Cleanup-Image /RestoreHealth', desc: 'Repair Windows Component Store image corruption using Windows Update.' },
+        { cmd: 'gpupdate /force', desc: 'Force immediate refresh of Computer and User Group Policy Objects (GPOs).' },
+        { cmd: 'w32tm /resync /force', desc: 'Force immediate NTP time synchronization with Domain Controller (fixes Kerberos skew).' }
+      ],
+      network: [
+        { cmd: 'show vlan brief', desc: 'Cisco Switch: Display all configured VLAN IDs, names, and assigned access ports.' },
+        { cmd: 'show interfaces trunk', desc: 'Cisco Switch: Verify 802.1Q trunk status, encapsulation, native VLAN, and allowed VLANs.' },
+        { cmd: 'show ip interface brief', desc: 'Cisco Router/L3 Switch: Quick status check of physical interfaces and VLAN SVIs.' },
+        { cmd: 'show mac address-table interface Gi1/0/12', desc: 'Identify MAC addresses learned on a specific switch access port.' },
+        { cmd: 'show cdp neighbors detail', desc: 'Discover connected switches, APs, IP phones, management IPs, and remote port IDs.' },
+        { cmd: 'Test-NetConnection -ComputerName 10.10.1.1 -Port 443', desc: 'PowerShell TCP port reachability and latency diagnostic (modern telnet replacement).' },
+        { cmd: 'netsh wlan show wlanreport', desc: 'Generate an HTML diagnostic report of Windows Wi-Fi connects, roams, and drop causes.' },
+        { cmd: 'arp -a', desc: 'Inspect local Layer 2 IP-to-MAC address resolution table to detect IP conflicts.' }
+      ],
+      ports: [
+        { cmd: 'TCP 22 — SSH / SFTP', desc: 'Encrypted remote terminal management for switches, routers, firewalls, and Linux servers.' },
+        { cmd: 'UDP/TCP 53 — DNS', desc: 'Domain Name System resolution (UDP for standard queries, TCP for zone transfers/large responses).' },
+        { cmd: 'UDP 67 / 68 — DHCP', desc: 'Dynamic Host Configuration Protocol (67 = Server, 68 = Client).' },
+        { cmd: 'TCP 80 / 443 — HTTP / HTTPS', desc: 'Web traffic, SSL/TLS VPN portals, Microsoft 365, and REST APIs.' },
+        { cmd: 'TCP 88 — Kerberos', desc: 'Active Directory domain authentication and ticket granting.' },
+        { cmd: 'UDP 123 — NTP', desc: 'Network Time Protocol (critical for Active Directory Kerberos & TLS certificates).' },
+        { cmd: 'TCP/UDP 389 / 636 — LDAP / LDAPS', desc: 'Active Directory directory queries and secure SSL LDAP authentication.' },
+        { cmd: 'TCP 445 — SMB', desc: 'Windows File Sharing, mapped network drives, and GPO SYSVOL access.' },
+        { cmd: 'UDP 500 / 4500 — IPsec VPN (IKE / NAT-T)', desc: 'Site-to-Site and Client IPsec VPN tunnel negotiation and NAT traversal.' },
+        { cmd: 'TCP/UDP 3389 — RDP', desc: 'Windows Remote Desktop Protocol.' }
+      ],
+      subnets: [
+        { cmd: '/24  |  255.255.255.0  |  254 Usable Hosts', desc: 'Standard office workstation / departmental VLAN subnet block.' },
+        { cmd: '/25  |  255.255.255.128  |  126 Usable Hosts', desc: 'Medium branch office or floor Wi-Fi VLAN subnet.' },
+        { cmd: '/26  |  255.255.255.192  |  62 Usable Hosts', desc: 'Small office, server DMZ, or management VLAN.' },
+        { cmd: '/27  |  255.255.255.224  |  30 Usable Hosts', desc: 'Printer VLAN, VoIP gateway cluster, or small remote site.' },
+        { cmd: '/28  |  255.255.255.240  |  14 Usable Hosts', desc: 'Firewall / ISP public IP block allocation.' },
+        { cmd: '/30  |  255.255.255.252  |  2 Usable Hosts', desc: 'Point-to-point router uplink or Site-to-Site VPN tunnel interface.' },
+        { cmd: '/32  |  255.255.255.255  |  1 Host Route', desc: 'Loopback interface or explicit firewall host rule.' }
+      ]
+    };
+
+    const QUICK_TAGS = [
+      'BSOD', 'No POST', 'VPN', 'VLAN', 'DNS', 'Wi-Fi', 'DHCP', 'Outlook', 'Active Directory', 'Printer', 'Security'
+    ];
+
+    // Application State
+    let sopDatabase = [];
+    let activeCategory = 'All';
+    let activeSeverity = 'All';
+    let searchQuery = '';
+    let activeSop = null;
+    let checkedStepsState = {};
+
+    // Initialize App on Load
+    document.addEventListener('DOMContentLoaded', () => {
+      loadDatabase();
+      renderAll();
+      setupKeyboardShortcuts();
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value.trim();
+        document.getElementById('clear-search-btn').classList.toggle('hidden', searchQuery.length === 0);
+        renderCards();
+      });
+    });
+
+    function loadDatabase() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            sopDatabase = parsed;
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn('LocalStorage read failed, loading defaults:', err);
+      }
+      sopDatabase = [...DEFAULT_SOPS];
+      saveDatabase();
+    }
+
+    function saveDatabase() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(sopDatabase));
+      } catch (err) {
+        showToast('Warning: Could not persist changes to browser storage.', 'error');
+      }
+    }
+
+    function renderAll() {
+      updateStats();
+      renderCategoryTabs();
+      renderSeverityPills();
+      renderQuickTags();
+      renderCards();
+    }
+
+    function updateStats() {
+      document.getElementById('stat-total').textContent = sopDatabase.length;
+      document.getElementById('stat-high').textContent = sopDatabase.filter(s => s.severity === 'High').length;
+      document.getElementById('stat-medium').textContent = sopDatabase.filter(s => s.severity === 'Medium').length;
+      document.getElementById('stat-low').textContent = sopDatabase.filter(s => s.severity === 'Low').length;
+    }
+
+    function renderCategoryTabs() {
+      const categories = [
+        { id: 'All', label: 'All Domains' },
+        { id: 'Hardware', label: 'Hardware' },
+        { id: 'Software', label: 'Software' },
+        { id: 'Network', label: 'Network (VPN/LAN/Wi-Fi/VLAN)' },
+        { id: 'Other', label: 'Other (Security/AD/Printers)' }
+      ];
+
+      const container = document.getElementById('category-tabs');
+      container.innerHTML = categories.map(cat => {
+        const count = cat.id === 'All'
+          ? sopDatabase.length
+          : sopDatabase.filter(item => item.category === cat.id).length;
+        const isActive = activeCategory === cat.id;
+
+        return `
+          <button
+            onclick="setCategoryFilter('${cat.id}')"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all border ${
+              isActive
+                ? 'bg-crimson-600 text-white border-crimson-500 shadow-lg shadow-crimson-950/60'
+                : 'bg-surface/90 text-zinc-300 border-zinc-800 hover:border-zinc-700 hover:text-white'
+            }"
+          >
+            <span>${cat.label}</span>
+            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-mono ${
+              isActive ? 'bg-black/30 text-white' : 'bg-void text-zinc-400'
+            }">${count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderSeverityPills() {
+      const severities = [
+        { id: 'All', label: 'All Ratings', dot: 'bg-zinc-400' },
+        { id: 'High', label: 'High', dot: 'bg-crimson-500' },
+        { id: 'Medium', label: 'Medium', dot: 'bg-amber-400' },
+        { id: 'Low', label: 'Low', dot: 'bg-emerald-400' }
+      ];
+
+      const container = document.getElementById('severity-pills');
+      container.innerHTML = severities.map(sev => {
+        const isActive = activeSeverity === sev.id;
+        return `
+          <button
+            onclick="setSeverityFilter('${sev.id}')"
+            class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all border ${
+              isActive
+                ? 'bg-zinc-100 text-void border-white shadow-md'
+                : 'bg-surface/90 text-zinc-300 border-zinc-800 hover:border-zinc-700 hover:text-white'
+            }"
+          >
+            <span class="w-2 h-2 rounded-full ${sev.dot}"></span>
+            <span>${sev.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderQuickTags() {
+      const container = document.getElementById('quick-tags');
+      container.innerHTML = QUICK_TAGS.map(tag => {
+        const isSelected = searchQuery.toLowerCase() === tag.toLowerCase();
+        return `
+          <button
+            onclick="applyQuickTag('${tag}')"
+            class="px-2.5 py-1 rounded-lg text-[11px] font-mono transition-all border ${
+              isSelected
+                ? 'bg-crimson-950 text-crimson-300 border-crimson-600'
+                : 'bg-void/90 text-zinc-400 border-zinc-800 hover:border-crimson-500/50 hover:text-zinc-200'
+            }"
+          >
+            #${tag}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function getFilteredSops() {
+      return sopDatabase.filter(sop => {
+        const matchesCat = activeCategory === 'All' || sop.category === activeCategory;
+        const matchesSev = activeSeverity === 'All' || sop.severity === activeSeverity;
+        if (!matchesCat || !matchesSev) return false;
+
+        if (!searchQuery) return true;
+        const q = searchQuery.toLowerCase();
+        const searchableBlob = [
+          sop.title,
+          sop.category,
+          sop.severity,
+          sop.symptoms,
+          sop.causes,
+          ...(sop.tags || []),
+          ...(sop.steps || [])
+        ].join(' ').toLowerCase();
+
+        return searchableBlob.includes(q);
+      });
+    }
+
+    function getSeverityBadgeHtml(severity) {
+      if (severity === 'High') {
+        return `
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-crimson-950/90 text-crimson-400 border border-crimson-700/70">
+            <span class="w-1.5 h-1.5 rounded-full bg-crimson-500 animate-pulse"></span>
+            High
+          </span>
+        `;
+      }
+      if (severity === 'Medium') {
+        return `
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-amber-950/70 text-amber-400 border border-amber-700/60">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+            Medium
+          </span>
+        `;
+      }
+      return `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-emerald-950/70 text-emerald-400 border border-emerald-700/60">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          Low
+        </span>
+      `;
+    }
+
+    function getCategoryBadgeHtml(category) {
+      const styles = {
+        Hardware: 'bg-zinc-900 text-zinc-200 border-zinc-700',
+        Software: 'bg-zinc-900 text-sky-300 border-sky-900/70',
+        Network: 'bg-zinc-900 text-crimson-300 border-crimson-900/70',
+        Other: 'bg-zinc-900 text-purple-300 border-purple-900/70'
+      };
+      const cls = styles[category] || styles.Other;
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-mono font-semibold border ${cls}">${escapeHtml(category)}</span>`;
+    }
+
+    function renderCards() {
+      const filtered = getFilteredSops();
+      const grid = document.getElementById('cards-grid');
+      const emptyState = document.getElementById('empty-state');
+      const summary = document.getElementById('results-summary');
+      const resetBtn = document.getElementById('reset-filters-btn');
+
+      const hasFilters = activeCategory !== 'All' || activeSeverity !== 'All' || searchQuery.length > 0;
+      resetBtn.classList.toggle('hidden', !hasFilters);
+
+      summary.innerHTML = `Showing <strong class="text-white">${filtered.length}</strong> of <strong class="text-white">${sopDatabase.length}</strong> troubleshooting guides`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map((sop, idx) => {
+        const borderAccent = sop.severity === 'High'
+          ? 'hover:border-crimson-500/80'
+          : sop.severity === 'Medium'
+            ? 'hover:border-amber-500/60'
+            : 'hover:border-emerald-500/60';
+
+        return `
+          <article
+            onclick="openSopModal('${sop.id}')"
+            style="animation-delay: ${Math.min(idx * 25, 250)}ms"
+            class="animate-fade-in group cursor-pointer bg-carbon/95 hover:bg-surface/90 border border-zinc-800/95 ${borderAccent} rounded-2xl p-5 flex flex-col justify-between transition-all duration-200 shadow-lg shadow-black/40 hover:-translate-y-0.5"
+          >
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                ${getCategoryBadgeHtml(sop.category)}
+                ${getSeverityBadgeHtml(sop.severity)}
+              </div>
+
+              <h3 class="text-base font-bold text-white group-hover:text-crimson-400 transition-colors leading-snug">
+                ${escapeHtml(sop.title)}
+              </h3>
+
+              <p class="text-xs text-zinc-400 line-clamp-2 leading-relaxed">
+                ${escapeHtml(sop.symptoms)}
+              </p>
+            </div>
+
+            <div class="pt-4 mt-4 border-t border-zinc-800/80 space-y-3">
+              <div class="flex flex-wrap gap-1.5">
+                ${(sop.tags || []).slice(0, 4).map(t => `
+                  <span class="px-2 py-0.5 rounded bg-void border border-zinc-800 text-[10px] font-mono text-zinc-400">
+                    ${escapeHtml(t)}
+                  </span>
+                `).join('')}
+              </div>
+
+              <div class="flex items-center justify-between text-[11px] font-mono text-zinc-400">
+                <span>${sop.steps.length} Fix Steps • ${escapeHtml(sop.estTime)}</span>
+                <span class="text-crimson-400 font-semibold group-hover:translate-x-0.5 transition-transform">
+                  Open SOP &rarr;
+                </span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Filter Controls
+    function setCategoryFilter(cat) {
+      activeCategory = cat;
+      renderCategoryTabs();
+      renderCards();
+    }
+
+    function setSeverityFilter(sev) {
+      activeSeverity = sev;
+      renderSeverityPills();
+      renderCards();
+    }
+
+    function applyQuickTag(tag) {
+      const input = document.getElementById('search-input');
+      if (searchQuery.toLowerCase() === tag.toLowerCase()) {
+        searchQuery = '';
+        input.value = '';
+      } else {
+        searchQuery = tag;
+        input.value = tag;
+      }
+      document.getElementById('clear-search-btn').classList.toggle('hidden', searchQuery.length === 0);
+      renderQuickTags();
+      renderCards();
+    }
+
+    function clearSearch() {
+      searchQuery = '';
+      document.getElementById('search-input').value = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      renderQuickTags();
+      renderCards();
+    }
+
+    function resetAllFilters() {
+      activeCategory = 'All';
+      activeSeverity = 'All';
+      searchQuery = '';
+      document.getElementById('search-input').value = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      renderAll();
+    }
+
+    // =====================================================================
+    // SOP DETAIL MODAL & INTERACTIVE CHECKLIST + TICKET GENERATOR
+    // =====================================================================
+    function formatStepWithInlineCode(stepText) {
+      const escaped = escapeHtml(stepText);
+      // Convert `command` into styled copyable code blocks
+      return escaped.replace(/`([^`]+)`/g, (match, code) => {
+        const safeCode = code.replace(/'/g, "\\'");
+        return `
+          <span class="inline-flex items-center gap-1.5 my-0.5 px-2 py-0.5 rounded-md bg-void border border-zinc-700/90 font-mono text-xs text-crimson-300">
+            <code>${code}</code>
+            <button
+              type="button"
+              onclick="event.stopPropagation(); copyText('${safeCode}', 'Command copied to clipboard!')"
+              class="ml-1 px-1.5 py-0.5 rounded bg-zinc-800 hover:bg-crimson-600 text-[10px] text-zinc-200 hover:text-white transition"
+              title="Copy command"
+            >
+              Copy
+            </button>
+          </span>
+        `;
+      });
+    }
+
+    function openSopModal(sopId) {
+      const sop = sopDatabase.find(s => s.id === sopId);
+      if (!sop) return;
+      activeSop = sop;
+      checkedStepsState = {};
+
+      document.getElementById('modal-badges').innerHTML = `
+        ${getCategoryBadgeHtml(sop.category)}
+        ${getSeverityBadgeHtml(sop.severity)}
+        ${sop.isCustom ? '<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-zinc-800 text-zinc-300 border border-zinc-700">Custom SOP</span>' : ''}
+      `;
+      document.getElementById('modal-title').textContent = sop.title;
+      document.getElementById('modal-time').textContent = sop.estTime || '15–30 mins';
+      document.getElementById('modal-tools').textContent = sop.tools || 'Standard Admin Toolkit';
+      document.getElementById('modal-symptoms').textContent = sop.symptoms;
+      document.getElementById('modal-causes').textContent = sop.causes;
+      document.getElementById('ticket-tech-note').value = '';
+
+      // Show Delete button only for user-created custom SOPs
+      document.getElementById('modal-delete-btn').classList.toggle('hidden', !sop.isCustom);
+
+      renderModalSteps();
+      updateChecklistProgress();
+      updateTicketNotePreview();
+
+      const modal = document.getElementById('sop-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function renderModalSteps() {
+      const list = document.getElementById('modal-steps-list');
+      list.innerHTML = activeSop.steps.map((step, index) => {
+        const isChecked = !!checkedStepsState[index];
+        return `
+          <label class="flex items-start gap-3 p-3.5 rounded-xl bg-void/90 hover:bg-surface/80 border border-zinc-800/90 cursor-pointer transition">
+            <input
+              type="checkbox"
+              ${isChecked ? 'checked' : ''}
+              onchange="toggleStepCheck(${index})"
+              class="step-checkbox mt-1 w-4 h-4 rounded accent-crimson-600 cursor-pointer shrink-0"
+            />
+            <div class="step-label text-sm text-zinc-200 leading-relaxed flex-1">
+              <span class="font-mono text-xs font-bold text-crimson-500 mr-1.5">0${index + 1}.</span>
+              ${formatStepWithInlineCode(step)}
+            </div>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function toggleStepCheck(index) {
+      checkedStepsState[index] = !checkedStepsState[index];
+      updateChecklistProgress();
+      updateTicketNotePreview();
+    }
+
+    function resetChecklist() {
+      checkedStepsState = {};
+      renderModalSteps();
+      updateChecklistProgress();
+      updateTicketNotePreview();
+    }
+
+    function updateChecklistProgress() {
+      if (!activeSop) return;
+      const total = activeSop.steps.length;
+      const completed = Object.values(checkedStepsState).filter(Boolean).length;
+      const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+      document.getElementById('modal-progress-bar').style.width = `${pct}%`;
+      document.getElementById('modal-progress-text').textContent = `${pct}% (${completed}/${total})`;
+    }
+
+    function updateTicketNotePreview() {
+      if (!activeSop) return;
+      const status = document.getElementById('ticket-status-select').value;
+      const techNote = document.getElementById('ticket-tech-note').value.trim();
+      const timestamp = new Date().toLocaleString();
+
+      const completedSteps = activeSop.steps
+        .map((step, idx) => checkedStepsState[idx] ? `  [x] ${step.replace(/`/g, '')}` : null)
+        .filter(Boolean);
+
+      const stepsSection = completedSteps.length > 0
+        ? completedSteps.join('\n')
+        : '  [ ] Initial triage & diagnostics performed';
+
+      const note = [
+        `=== J-SUPPORT INCIDENT WORKLOG ===`,
+        `Issue: ${activeSop.title}`,
+        `Domain: ${activeSop.category} | Severity: ${activeSop.severity}`,
+        `Ticket Status: ${status}`,
+        `Timestamp: ${timestamp}`,
+        ``,
+        `Troubleshooting Actions Completed:`,
+        stepsSection,
+        techNote ? `\nTechnician Notes:\n  ${techNote}` : ''
+      ].filter(line => line !== '').join('\n');
+
+      document.getElementById('ticket-note-preview').textContent = note;
+    }
+
+    function copyTicketNote() {
+      const text = document.getElementById('ticket-note-preview').textContent;
+      copyText(text, 'IT Ticket Worklog copied to clipboard!');
+    }
+
+    function closeSopModal() {
+      const modal = document.getElementById('sop-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      activeSop = null;
+    }
+
+    function deleteCurrentCustomSop() {
+      if (!activeSop || !activeSop.isCustom) return;
+      sopDatabase = sopDatabase.filter(s => s.id !== activeSop.id);
+      saveDatabase();
+      closeSopModal();
+      renderAll();
+      showToast('Custom SOP deleted.', 'info');
+    }
+
+    // =====================================================================
+    // CHEAT SHEET MODAL
+    // =====================================================================
+    function openCheatSheetModal() {
+      switchCheatTab('windows');
+      const modal = document.getElementById('cheatsheet-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCheatSheetModal() {
+      const modal = document.getElementById('cheatsheet-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchCheatTab(tabKey) {
+      document.querySelectorAll('.cheat-tab').forEach(btn => {
+        btn.classList.remove('border-crimson-500', 'text-white', 'bg-surface');
+        btn.classList.add('border-transparent', 'text-zinc-400');
+      });
+      const activeBtn = document.getElementById(`cheat-tab-${tabKey}`);
+      activeBtn.classList.add('border-crimson-500', 'text-white', 'bg-surface');
+      activeBtn.classList.remove('border-transparent', 'text-zinc-400');
+
+      const items = CHEAT_SHEET_DATA[tabKey] || [];
+      const container = document.getElementById('cheatsheet-content');
+      container.innerHTML = items.map(item => {
+        const safeCmd = item.cmd.replace(/'/g, "\\'");
+        return `
+          <div
+            onclick="copyText('${safeCmd}', 'Copied: ${safeCmd}')"
+            class="group cursor-pointer p-3.5 rounded-xl bg-void hover:bg-surface border border-zinc-800 hover:border-crimson-500/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition"
+          >
+            <div class="space-y-1">
+              <code class="text-xs sm:text-sm font-mono font-bold text-crimson-400 group-hover:text-crimson-300">
+                ${escapeHtml(item.cmd)}
+              </code>
+              <p class="text-xs text-zinc-400">${escapeHtml(item.desc)}</p>
+            </div>
+            <span class="self-start sm:self-center shrink-0 px-2.5 py-1 rounded-lg bg-surface group-hover:bg-crimson-600 border border-zinc-700 group-hover:border-crimson-500 text-[11px] font-mono text-zinc-300 group-hover:text-white transition">
+              Copy
+            </span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =====================================================================
+    // ADD CUSTOM SOP MODAL & JSON BACKUP / RESTORE
+    // =====================================================================
+    function openAddSopModal() {
+      document.getElementById('add-sop-form').reset();
+      const modal = document.getElementById('add-sop-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAddSopModal() {
+      const modal = document.getElementById('add-sop-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleCreateSop(event) {
+      event.preventDefault();
+      const formData = new FormData(event.target);
+
+      const rawSteps = formData.get('steps').toString()
+        .split('\n')
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      const rawTags = formData.get('tags').toString()
+        .split(',')
+        .map(t => t.trim())
+        .filter(Boolean);
+
+      const newSop = {
+        id: 'custom-' + Date.now(),
+        title: formData.get('title').toString().trim(),
+        category: formData.get('category').toString(),
+        severity: formData.get('severity').toString(),
+        estTime: formData.get('estTime').toString().trim() || '15–25 mins',
+        tools: formData.get('tools').toString().trim() || 'Standard IT Toolkit',
+        tags: rawTags.length > 0 ? rawTags : [formData.get('category').toString()],
+        symptoms: formData.get('symptoms').toString().trim(),
+        causes: formData.get('causes').toString().trim(),
+        steps: rawSteps,
+        isCustom: true
+      };
+
+      sopDatabase.unshift(newSop);
+      saveDatabase();
+      closeAddSopModal();
+      renderAll();
+      showToast('New SOP added to J-Support!', 'success');
+    }
+
+    function openBackupModal() {
+      const modal = document.getElementById('backup-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBackupModal() {
+      const modal = document.getElementById('backup-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function exportKnowledgeBaseJson() {
+      const dataStr = JSON.stringify(sopDatabase, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `j-support-knowledge-base-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Knowledge Base exported as JSON.', 'success');
+    }
+
+    function importKnowledgeBaseJson(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (!Array.isArray(imported)) throw new Error('Invalid format');
+          sopDatabase = imported;
+          saveDatabase();
+          renderAll();
+          closeBackupModal();
+          showToast(`Imported ${imported.length} SOPs successfully!`, 'success');
+        } catch (err) {
+          showToast('Invalid JSON backup file.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetToDefaultKnowledgeBase() {
+      sopDatabase = [...DEFAULT_SOPS];
+      saveDatabase();
+      renderAll();
+      closeBackupModal();
+      showToast('Restored default 21 IT troubleshooting SOPs.', 'info');
+    }
+
+    // =====================================================================
+    // CLIPBOARD, TOAST NOTIFICATIONS & KEYBOARD SHORTCUTS
+    // =====================================================================
+    function copyText(text, message = 'Copied to clipboard!') {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(message, 'success');
+      } catch (err) {
+        showToast('Failed to copy text.', 'error');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const accent = type === 'error'
+        ? 'border-crimson-500 bg-crimson-950/95 text-crimson-200'
+        : 'border-zinc-700 bg-surface/95 text-zinc-100';
+
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-2.5 rounded-xl border ${accent} shadow-2xl text-xs font-semibold animate-fade-in`;
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full ${type === 'error' ? 'bg-crimson-500' : 'bg-emerald-400'}"></span>
+        <span>${escapeHtml(message)}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 250);
+      }, 2600);
+    }
+
+    function setupKeyboardShortcuts() {
+      document.addEventListener('keydown', (e) => {
+        const activeTag = document.activeElement.tagName.toLowerCase();
+        const isTyping = activeTag === 'input' || activeTag === 'textarea' || activeTag === 'select';
+
+        // '/' focuses search bar when not typing in an input
+        if (e.key === '/' && !isTyping) {
+          e.preventDefault();
+          document.getElementById('search-input').focus();
+        }
+
+        // 'Esc' closes any open modal
+        if (e.key === 'Escape') {
+          closeSopModal();
+          closeCheatSheetModal();
+          closeAddSopModal();
+          closeBackupModal();
+        }
+      });
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>
