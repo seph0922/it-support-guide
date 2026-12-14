@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>J-Support | Tiered IT Support SOPs &amp; Dual-Dock Troubleshooting Hub</title>
-  <meta name="description" content="J-Support: Beginner-to-Pro Level 1, Level 2, and Level 3 IT Troubleshooting Knowledge Base for Hardware, Software, Network (VPN, LAN, Wi-Fi, VLAN), and Printers." />
+  <title>J-Support | Tiered IT Support SOPs &amp; Troubleshooting Hub</title>
+  <meta name="description" content="J-Support: Beginner-to-Pro Level 1, Level 2, and Level 3 IT Troubleshooting Knowledge Base for Hardware, Software, Network (VPN, LAN, Wi-Fi, VLAN), Printers, and Security." />
   <meta name="theme-color" content="#060608" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b' stroke='%23dc2626' stroke-width='4'/%3E%3Cpath d='M36 14L20 34h12l-4 16 16-20H32l4-16z' fill='%23ef4444'/%3E%3C/svg%3E" />
 
@@ -38,7 +38,7 @@
   <style>
     :root {
       --bg-base: #060608;
-      --bg-surface: #0d0d11;
+      --bg-surface: #0e0e13;
       --bg-elevated: #14141b;
       --border-subtle: #20202b;
       --accent-red: #dc2626;
@@ -69,21 +69,41 @@
       touch-action: manipulation;
     }
 
-    /* Full-Viewport Fluid Container (Maximizes 1920x1080, Ultrawide, Tablet & Mobile) */
-    .fluid-shell {
+    /* Clean Centered Container Using Available Viewport Space Effectively */
+    .centered-shell {
       width: 100%;
-      max-width: 100%;
-      padding-left: max(clamp(0.75rem, 1.5vw, 1.75rem), env(safe-area-inset-left));
-      padding-right: max(clamp(0.75rem, 1.5vw, 1.75rem), env(safe-area-inset-right));
+      max-width: 80rem; /* max-w-7xl equivalent */
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: max(1rem, env(safe-area-inset-left));
+      padding-right: max(1rem, env(safe-area-inset-right));
     }
 
-    /* Auto-Scaling Responsive Card Grid */
+    @media (min-width: 640px) {
+      .centered-shell {
+        padding-left: max(1.5rem, env(safe-area-inset-left));
+        padding-right: max(1.5rem, env(safe-area-inset-right));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .centered-shell {
+        padding-left: max(2rem, env(safe-area-inset-left));
+        padding-right: max(2rem, env(safe-area-inset-right));
+      }
+    }
+
+    /* Auto-Scaling Responsive Card Grid with Balanced Proportions */
     .auto-sop-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 355px), 1fr));
-      gap: clamp(0.75rem, 1.1vw, 1.25rem);
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+      gap: 1.15rem;
       align-items: stretch;
       contain: layout style;
+    }
+
+    .auto-sop-grid > article {
+      min-height: 224px;
     }
 
     /* Custom Scrollbars */
@@ -120,7 +140,7 @@
       box-shadow: 0 0 28px -6px rgba(220, 38, 38, 0.38);
     }
 
-    /* GPU-composited hover transition (transform + opacity + border-color only) */
+    /* GPU-composited hover transition */
     .card-hover {
       transform: translate3d(0, 0, 0);
       transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.16s ease, opacity 0.16s ease;
@@ -139,7 +159,7 @@
     .tier-border-3 { border-left: 3px solid #ef4444; }
 
     /* ===================================================================== */
-    /* SIDE-BY-SIDE DUAL-DOCK SLIDE-OVER SYSTEM (GPU TRANSFORM SHIFT)       */
+    /* SIDE-BY-SIDE LEFT DRAWER & RIGHT SHIFT SYSTEM (GPU TRANSFORM)       */
     /* ===================================================================== */
     #appShell {
       transform: translate3d(0, 0, 0);
@@ -178,32 +198,27 @@
       transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.18s ease;
     }
 
-    /* On Desktop (>=1024px), Left Slide-Over docks at 46vw (max 860px) and shifts Main App & SOP Modal cleanly to the Right via GPU transform */
     @media (min-width: 1024px) {
       #leftSlideOver {
         width: 46vw;
-        max-width: 860px;
+        max-width: 780px;
       }
 
       body.left-drawer-open #appShell {
-        transform: translate3d(min(46vw, 860px), 0, 0);
-        will-change: transform;
+        transform: translate3d(23vw, 0, 0);
+        opacity: 0.72;
+        pointer-events: none;
       }
 
       body.left-drawer-open #sopModal {
         justify-content: flex-end;
-        padding-left: calc(min(46vw, 860px) + 0.75rem);
-        padding-right: 1rem;
-        background-color: rgba(0, 0, 0, 0.55);
+        padding-left: calc(46vw + 1rem);
+        padding-right: 1.5rem;
       }
 
       body.left-drawer-open #sopModalCard {
-        width: 100%;
         max-width: 100%;
-        margin-left: 0;
-        margin-right: 0;
-        transform: translate3d(0, 0, 0);
-        will-change: transform;
+        width: 100%;
       }
     }
 
@@ -223,7 +238,6 @@
   <!-- LEFT SLIDE-OVER HELPER DRAWER (DOCKS LEFT WHILE SHIFTING SOP RIGHT)   -->
   <!-- ===================================================================== -->
   <aside id="leftSlideOver" aria-hidden="true" class="bg-[#09090d] border-r-2 border-red-600/70 shadow-[20px_0_60px_rgba(0,0,0,0.9)] flex flex-col">
-    <!-- Left Drawer Top Header -->
     <div class="p-3.5 sm:p-4 bg-[#0f0f15] border-b border-zinc-800 flex items-center justify-between gap-2 shrink-0">
       <div class="flex items-center gap-2.5 min-w-0">
         <span class="w-8 h-8 rounded-lg bg-red-600/20 border border-red-500/50 flex items-center justify-center text-red-400 text-sm shrink-0">🧭</span>
@@ -244,7 +258,6 @@
       </button>
     </div>
 
-    <!-- Left Drawer Quick Switch Tabs -->
     <div class="px-3.5 py-2 bg-[#0b0b10] border-b border-zinc-800/90 flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
       <button onclick="openLeftSlideOver('admin-tools')" data-drawer-tab="admin-tools" class="drawer-tab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-red-600 text-white whitespace-nowrap transition">
         🧭 Open Admin CMD / PowerShell
@@ -260,19 +273,17 @@
       </button>
     </div>
 
-    <!-- Left Drawer Scrollable Body -->
     <div id="leftDrawerBody" class="scroll-smooth-pane flex-1 overflow-y-auto p-4 sm:p-5 space-y-3 text-xs"></div>
   </aside>
 
   <!-- ===================================================================== -->
-  <!-- MAIN APPLICATION SHELL (SHIFTS RIGHT AUTOMATICALLY WHEN DRAWER OPENS) -->
+  <!-- MAIN APPLICATION SHELL (CENTERED CONTAINER, SHIFTS RIGHT WITH DRAWER) -->
   <!-- ===================================================================== -->
   <div id="appShell" class="flex flex-col min-h-dvh">
 
     <!-- TOP COMMAND HEADER -->
     <header class="sticky top-0 z-40 w-full bg-[#07070a]/95 backdrop-blur-md border-b border-zinc-800/90">
-      <div class="fluid-shell py-3 flex flex-wrap items-center justify-between gap-3">
-        <!-- Brand Identity -->
+      <div class="centered-shell py-3.5 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-red-900 flex items-center justify-center border border-red-500/40 red-glow shrink-0">
             <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
@@ -294,16 +305,13 @@
           </div>
         </div>
 
-        <!-- Global Action Toolbar -->
         <div class="flex items-center gap-2 flex-wrap">
-          <!-- Beginner Mode Toggle -->
           <button id="toggleBeginnerBtn" onclick="toggleBeginnerMode()" title="Show/hide step-by-step Windows click paths"
             class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition flex items-center gap-1.5 bg-emerald-950/50 border-emerald-700/60 text-emerald-300 hover:bg-emerald-900/60">
             <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
             <span>Beginner Guide: <strong id="beginnerModeLabel">ON</strong></span>
           </button>
 
-          <!-- Left-Dock Helper Triggers -->
           <button onclick="openLeftSlideOver('admin-tools')"
             class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700/80 hover:border-red-500/60 transition flex items-center gap-1.5">
             <span>🧭 How to Open Admin Tools</span>
@@ -314,7 +322,6 @@
             <span>⌨️ CMD / VLAN / Ports</span>
           </button>
 
-          <!-- Add New SOP Button -->
           <button onclick="openAddSopModal()"
             class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-red-600 hover:bg-red-500 text-white shadow-lg shadow-red-900/40 transition flex items-center gap-1">
             <span>+ New SOP</span>
@@ -324,61 +331,61 @@
     </header>
 
     <!-- MAIN WORKSPACE -->
-    <main class="flex-1 fluid-shell py-4 flex flex-col gap-4">
+    <main class="flex-1 centered-shell py-5 flex flex-col gap-5">
 
       <!-- TELEMETRY & ESCALATION TIER OVERVIEW BAR -->
-      <section class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
-        <div onclick="setTierFilter('ALL')" class="cursor-pointer bg-[#0e0e13] hover:border-zinc-600 border border-zinc-800/90 rounded-xl p-3 flex flex-col justify-between transition">
+      <section class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+        <div onclick="setTierFilter('ALL')" class="cursor-pointer bg-[#0e0e13] hover:border-zinc-600 border border-zinc-800/90 rounded-xl p-3.5 flex flex-col justify-between transition">
           <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Total Guides</span>
-          <div class="flex items-baseline justify-between mt-1">
+          <div class="flex items-baseline justify-between mt-1.5">
             <span id="statTotal" class="text-2xl font-black text-white">0</span>
             <span class="text-[11px] font-mono text-zinc-500">SOPs</span>
           </div>
         </div>
 
-        <div onclick="setTierFilter('L1')" class="cursor-pointer bg-[#0e0e13] hover:border-emerald-500/60 border border-zinc-800/90 rounded-xl p-3 flex flex-col justify-between transition">
+        <div onclick="setTierFilter('L1')" class="cursor-pointer bg-[#0e0e13] hover:border-emerald-500/60 border border-zinc-800/90 rounded-xl p-3.5 flex flex-col justify-between transition">
           <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400">Level 1 Fix</span>
-          <div class="flex items-baseline justify-between mt-1">
+          <div class="flex items-baseline justify-between mt-1.5">
             <span id="statL1" class="text-2xl font-black text-emerald-400">0</span>
             <span class="text-[10px] font-mono text-zinc-400">Help Desk</span>
           </div>
         </div>
 
-        <div onclick="setTierFilter('L2')" class="cursor-pointer bg-[#0e0e13] hover:border-amber-500/60 border border-zinc-800/90 rounded-xl p-3 flex flex-col justify-between transition">
+        <div onclick="setTierFilter('L2')" class="cursor-pointer bg-[#0e0e13] hover:border-amber-500/60 border border-zinc-800/90 rounded-xl p-3.5 flex flex-col justify-between transition">
           <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-400">Level 2 Fix</span>
-          <div class="flex items-baseline justify-between mt-1">
+          <div class="flex items-baseline justify-between mt-1.5">
             <span id="statL2" class="text-2xl font-black text-amber-400">0</span>
             <span class="text-[10px] font-mono text-zinc-400">Admin CLI</span>
           </div>
         </div>
 
-        <div onclick="setTierFilter('L3')" class="cursor-pointer bg-[#0e0e13] hover:border-red-500/60 border border-zinc-800/90 rounded-xl p-3 flex flex-col justify-between transition">
+        <div onclick="setTierFilter('L3')" class="cursor-pointer bg-[#0e0e13] hover:border-red-500/60 border border-zinc-800/90 rounded-xl p-3.5 flex flex-col justify-between transition">
           <span class="text-[11px] font-semibold uppercase tracking-wider text-red-400">Level 3 Fix</span>
-          <div class="flex items-baseline justify-between mt-1">
+          <div class="flex items-baseline justify-between mt-1.5">
             <span id="statL3" class="text-2xl font-black text-red-400">0</span>
             <span class="text-[10px] font-mono text-zinc-400">Engineering</span>
           </div>
         </div>
 
-        <div onclick="setSeverityFilter('Low')" class="cursor-pointer bg-[#0e0e13] hover:border-sky-500/60 border border-zinc-800/90 rounded-xl p-3 flex flex-col justify-between transition">
+        <div onclick="setSeverityFilter('Low')" class="cursor-pointer bg-[#0e0e13] hover:border-sky-500/60 border border-zinc-800/90 rounded-xl p-3.5 flex flex-col justify-between transition">
           <span class="text-[11px] font-semibold uppercase tracking-wider text-sky-400">Low Severity</span>
-          <div class="flex items-baseline justify-between mt-1">
+          <div class="flex items-baseline justify-between mt-1.5">
             <span id="statLow" class="text-2xl font-black text-sky-400">0</span>
             <span class="text-[10px] font-mono text-zinc-500">Minor</span>
           </div>
         </div>
 
-        <div onclick="setSeverityFilter('Medium')" class="cursor-pointer bg-[#0e0e13] hover:border-orange-500/60 border border-zinc-800/90 rounded-xl p-3 flex flex-col justify-between transition">
+        <div onclick="setSeverityFilter('Medium')" class="cursor-pointer bg-[#0e0e13] hover:border-orange-500/60 border border-zinc-800/90 rounded-xl p-3.5 flex flex-col justify-between transition">
           <span class="text-[11px] font-semibold uppercase tracking-wider text-orange-400">Medium Severity</span>
-          <div class="flex items-baseline justify-between mt-1">
+          <div class="flex items-baseline justify-between mt-1.5">
             <span id="statMed" class="text-2xl font-black text-orange-400">0</span>
             <span class="text-[10px] font-mono text-zinc-500">Degraded</span>
           </div>
         </div>
 
-        <div onclick="setSeverityFilter('High')" class="cursor-pointer bg-[#0e0e13] hover:border-red-500/60 border border-zinc-800/90 rounded-xl p-3 flex flex-col justify-between transition col-span-2 sm:col-span-1">
+        <div onclick="setSeverityFilter('High')" class="cursor-pointer bg-[#0e0e13] hover:border-red-500/60 border border-zinc-800/90 rounded-xl p-3.5 flex flex-col justify-between transition col-span-2 sm:col-span-1">
           <span class="text-[11px] font-semibold uppercase tracking-wider text-red-500">High Severity</span>
-          <div class="flex items-baseline justify-between mt-1">
+          <div class="flex items-baseline justify-between mt-1.5">
             <span id="statHigh" class="text-2xl font-black text-red-500">0</span>
             <span class="text-[10px] font-mono text-zinc-500">Critical</span>
           </div>
@@ -386,21 +393,19 @@
       </section>
 
       <!-- SEARCH & MULTI-AXIS FILTER BAR -->
-      <section class="bg-[#0d0d12] border border-zinc-800/90 rounded-2xl p-3 sm:p-4 flex flex-col gap-3">
+      <section class="bg-[#0e0e13] border border-zinc-800/90 rounded-2xl p-3.5 sm:p-4 flex flex-col gap-3">
         <div class="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center">
-          <!-- Search Input -->
           <div class="relative flex-1">
             <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
             </svg>
             <input id="searchInput" type="text" placeholder="Search symptoms, errors, commands, or protocols (e.g., BSOD, sfc /scannow, pnputil, VLAN, VPN, Printer Offline)... [Press /]"
-              class="w-full bg-[#07070a] border border-zinc-700/80 focus:border-red-500 focus:ring-1 focus:ring-red-500 rounded-xl pl-10 pr-20 py-2.5 text-sm text-white placeholder-zinc-500 outline-none transition" />
+              class="w-full bg-[#060608] border border-zinc-700/80 focus:border-red-500 focus:ring-1 focus:ring-red-500 rounded-xl pl-10 pr-20 py-2.5 text-sm text-white placeholder-zinc-500 outline-none transition" />
             <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs px-2 py-1 rounded bg-zinc-800 text-zinc-300 hover:bg-red-600 hover:text-white">
               Clear
             </button>
           </div>
 
-          <!-- Support Tier Filter Pills -->
           <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
             <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400 mr-1">Support Tier:</span>
             <button onclick="setTierFilter('ALL')" data-tier-btn="ALL" class="tier-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-red-600 text-white transition">All Tiers</button>
@@ -410,9 +415,7 @@
           </div>
         </div>
 
-        <!-- Category & Severity Filter Row -->
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5 pt-2 border-t border-zinc-800/80">
-          <!-- Category Pills -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5 pt-2.5 border-t border-zinc-800/80">
           <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
             <button onclick="setCategoryFilter('ALL')" data-cat-btn="ALL" class="cat-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-red-600 text-white whitespace-nowrap transition">All Domains</button>
             <button onclick="setCategoryFilter('Hardware')" data-cat-btn="Hardware" class="cat-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-red-500/50 whitespace-nowrap transition">🖥️ Hardware</button>
@@ -422,7 +425,6 @@
             <button onclick="setCategoryFilter('Other')" data-cat-btn="Other" class="cat-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-red-500/50 whitespace-nowrap transition">🛡️ Security, AD &amp; Other</button>
           </div>
 
-          <!-- Severity Pills + Reset -->
           <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
             <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400 mr-1">Severity:</span>
             <button onclick="setSeverityFilter('ALL')" data-sev-btn="ALL" class="sev-filter-btn px-2.5 py-1 rounded-md text-xs font-bold bg-zinc-800 text-white transition">All</button>
@@ -436,49 +438,34 @@
         </div>
       </section>
 
-      <!-- CONTENT AREA (Supports Full-Width Grid OR 1080p Side-by-Side Split Workspace) -->
-      <section id="workspaceContainer" class="flex-1 flex flex-col xl:flex-row gap-4 min-h-0">
-        <!-- SOP CARDS LIST -->
-        <div id="sopListWrapper" class="w-full transition-all">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 px-0.5">
-            <p class="text-xs text-zinc-400">
-              Showing <strong id="visibleCount" class="text-white">0</strong> tiered troubleshooting runbooks
-            </p>
-            <div class="flex items-center gap-3 text-[11px] text-zinc-400">
-              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>Level 1 (Help Desk)</span>
-              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Level 2 (Admin CLI)</span>
-              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-500"></span>Level 3 (Engineering)</span>
-      <!-- FULL-WIDTH AUTO-SCALING SOP CARD GRID -->
-      <section id="workspaceContainer" class="flex-1 flex flex-col min-h-0">
-        <div id="sopListWrapper" class="w-full">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 px-0.5">
-            <p class="text-xs text-zinc-400">
-              Showing <strong id="visibleCount" class="text-white">0</strong> tiered troubleshooting runbooks
-            </p>
-            <div class="flex items-center gap-3 text-[11px] text-zinc-400">
-              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>Level 1 (Help Desk)</span>
-              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Level 2 (Admin CLI)</span>
-              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-500"></span>Level 3 (Engineering)</span>
-            </div>
+      <!-- AUTO-SCALING SOP CARD GRID -->
+      <section class="flex-1 flex flex-col">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-0.5">
+          <p class="text-xs text-zinc-400">
+            Showing <strong id="visibleCount" class="text-white">0</strong> tiered troubleshooting runbooks
+          </p>
+          <div class="flex items-center gap-3 text-[11px] text-zinc-400">
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>Level 1 (Help Desk)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Level 2 (Admin CLI)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-500"></span>Level 3 (Engineering)</span>
           </div>
+        </div>
 
-          <div id="sopGrid" class="auto-sop-grid"></div>
+        <div id="sopGrid" class="auto-sop-grid"></div>
 
-          <!-- Empty State -->
-          <div id="emptyState" class="hidden bg-[#0d0d12] border border-zinc-800 rounded-2xl p-10 text-center my-4">
-            <p class="text-lg font-bold text-white mb-1">No matching troubleshooting guides found</p>
-            <p class="text-sm text-zinc-400 mb-4">Try clearing your search terms or resetting the Category, Severity, or Support Tier filters.</p>
-            <button onclick="resetAllFilters()" class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-bold">
-              Reset All Filters
-            </button>
-          </div>
+        <div id="emptyState" class="hidden bg-[#0e0e13] border border-zinc-800 rounded-2xl p-10 text-center my-4">
+          <p class="text-lg font-bold text-white mb-1">No matching troubleshooting guides found</p>
+          <p class="text-sm text-zinc-400 mb-4">Try clearing your search terms or resetting the Category, Severity, or Support Tier filters.</p>
+          <button onclick="resetAllFilters()" class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-bold">
+            Reset All Filters
+          </button>
         </div>
       </section>
     </main>
 
     <!-- FOOTER -->
-    <footer class="border-t border-zinc-900 bg-[#07070a] py-3 mt-6">
-      <div class="fluid-shell flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500">
+    <footer class="border-t border-zinc-900 bg-[#07070a] py-3.5 mt-8">
+      <div class="centered-shell flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500">
         <div>
           <strong class="text-zinc-300">J-Support</strong> • Level 1 / Level 2 / Level 3 IT Troubleshooting &amp; Field Runbook
         </div>
@@ -792,7 +779,7 @@
     };
 
     // =========================================================================
-    // 2. COMPLETE 28-SOP TIERED KNOWLEDGE BASE (LEVEL 1 / LEVEL 2 / LEVEL 3)
+    // 2. COMPLETE 36-SOP TIERED KNOWLEDGE BASE (LEVEL 1 / LEVEL 2 / LEVEL 3)
     // =========================================================================
     const DEFAULT_SOPS = [
       // -------------------- HARDWARE (7 SOPs) --------------------
@@ -1031,7 +1018,7 @@
         ]
       },
 
-      // -------------------- SOFTWARE & OS (6 SOPs) --------------------
+      // -------------------- SOFTWARE & OS (9 SOPs) --------------------
       {
         id: 'sw-1',
         title: '8. Windows Stuck in Automatic Repair / Boot Loop',
@@ -1224,107 +1211,139 @@
           }
         ]
       },
-
-      // -------------------- NETWORK: VPN, LAN, WI-FI, VLAN (6 SOPs) --------------------
       {
-        id: 'net-1',
-        title: '14. VPN Connects But No Internet or Internal Company Resources Won\'t Load',
-        category: 'Network',
+        id: 'sw-7',
+        title: '14. Excel / Word / Office Activation Error or Read-Only Mode',
+        category: 'Software',
         severity: 'Medium',
-        estTime: '15–30 mins',
-        tags: ['VPN', 'Split Tunnel', 'DNS', 'MTU', 'IPv6', 'AnyConnect', 'GlobalProtect'],
-        symptoms: 'VPN client shows "Connected", but internal intranet portals, RDP servers, or public websites time out.',
-        causes: 'VPN DNS suffix not registering, oversized MTU packets fragmenting over home ISP, IPv6 leak, or home LAN subnet overlapping office LAN.',
+        estTime: '10–20 mins',
+        tags: ['Office', 'Activation', 'Product Key', 'Read-Only', 'Microsoft 365'],
+        symptoms: 'Word or Excel banner says "Product Deactivated" or "MOST DOCUMENTS ARE READ-ONLY", preventing editing or saving.',
+        causes: 'Expired Microsoft 365 license token, leftover pre-installed trial license, or clock/account mismatch.',
         steps: [
           {
             tier: 1,
-            title: 'Test Home Wi-Fi vs. Mobile Hotspot & Reconnect VPN',
-            beginnerPath: 'Disconnect VPN -> Toggle Wi-Fi off/on -> Reconnect VPN. If it still fails, test connecting via your smartphone\'s mobile hotspot to check if your home ISP router is blocking VPN traffic.',
-            detail: 'Quickly isolates local home router/ISP blocks from laptop VPN client issues.'
+            title: 'Sign Out & Sign Back Into Your Work/School Microsoft Account',
+            beginnerPath: 'Open Word -> Click your Name/Profile icon at top-right -> Sign out -> Click Sign in -> Enter your licensed Microsoft 365 email and password.',
+            detail: 'Refreshes your active subscription entitlement.'
           },
           {
             tier: 2,
-            title: 'Flush DNS, Disable IPv6 on VPN Adapter & Lower MTU to 1350',
-            beginnerPath: 'Open Command Prompt as Administrator -> Paste the command below and press Enter. Also open `ncpa.cpl` -> VPN Adapter Properties -> Uncheck IPv6.',
-            detail: 'Lowering MTU prevents encrypted IPsec/SSL VPN packets from being dropped by PPPoE/DSL home routers.',
-            cmd: 'ipconfig /flushdns && ipconfig /registerdns && ipconfig /all',
-            cmdExplain: 'Flushes stale DNS records and displays VPN adapter IP, DNS servers, and interface names.'
+            title: 'Run OSPP License Status Check via Admin CMD',
+            beginnerPath: 'Open Command Prompt as Administrator -> Paste the command below to inspect installed Office product keys and activation status.',
+            detail: 'Removes stale trial keys and forces license re-validation.',
+            cmd: 'cscript "C:\\Program Files\\Microsoft Office\\Office16\\OSPP.VBS" /dstatus',
+            cmdExplain: 'Displays installed Microsoft Office product keys and license activation status.'
           },
           {
             tier: 3,
-            title: 'Resolve Subnet Overlap (192.168.1.0/24) & Verify Split-Tunnel Routes',
-            beginnerPath: 'Run `route print -4` in Admin CMD to verify corporate internal subnets (e.g., 10.0.0.0/8) point to the VPN virtual interface gateway.',
-            detail: 'If user\'s home router uses the exact same subnet as the corporate LAN, re-IP the home router to 192.168.55.1 or update split-tunnel ACLs on the VPN concentrator.'
+            title: 'Reassign Microsoft 365 Admin License & Purge Conflicting Office Keys',
+            beginnerPath: 'Verify in Microsoft 365 Admin Center that the user has an enabled Office desktop license assigned.',
+            detail: 'Purges conflicting Office 2016/2019/2021 MSI/C2R licenses via Microsoft official cleanup scripts when multiple suites collide.'
+          }
+        ]
+      },
+      {
+        id: 'sw-8',
+        title: '15. Remote Desktop (RDP) Fails to Connect or "CredSSP Encryption Oracle Remediation"',
+        category: 'Software',
+        severity: 'Medium',
+        estTime: '15–25 mins',
+        tags: ['RDP', 'Remote Desktop', '3389', 'CredSSP', 'Black Screen RDP'],
+        symptoms: 'Remote Desktop Connection times out, shows "An authentication error has occurred (CredSSP)", or displays a black screen after login.',
+        causes: 'RDP disabled on target PC, Windows Firewall blocking TCP 3389, or unpatched client/server CredSSP mismatch.',
+        steps: [
+          {
+            tier: 1,
+            title: 'Verify Target PC Is Powered On & Connected to Network/VPN',
+            beginnerPath: 'Confirm the remote computer is not asleep/powered off, verify the exact computer name or IP address, and connect to corporate VPN if outside the office.',
+            detail: 'RDP cannot reach machines in deep sleep or behind unrouted subnets.'
+          },
+          {
+            tier: 2,
+            title: 'Test TCP Port 3389 Reachability & Enable RDP Service',
+            beginnerPath: 'Open PowerShell as Administrator -> Paste the command below to test if TCP port 3389 responds on the target host.',
+            detail: 'Also check `sysdm.cpl` -> Remote tab -> Allow remote connections to this computer.',
+            cmd: 'Test-NetConnection -ComputerName <TARGET_IP_OR_HOST> -Port 3389',
+            cmdExplain: 'Tests whether TCP port 3389 (Remote Desktop) is open and reachable on the destination PC.'
+          },
+          {
+            tier: 3,
+            title: 'Audit Windows Firewall RDP Rule, NLA & CredSSP Group Policy',
+            beginnerPath: 'On the target PC, verify "Remote Desktop - User Mode (TCP-In)" is enabled in Windows Defender Firewall and check `services.msc` -> Remote Desktop Services.',
+            detail: 'For legacy CredSSP errors, align Windows patching on both client and host rather than weakening NLA permanently.'
+          }
+        ]
+      },
+      {
+        id: 'sw-9',
+        title: '16. High RAM / Memory Leak Causing Stutter or "Out of Memory" Errors',
+        category: 'Software',
+        severity: 'Medium',
+        estTime: '15–25 mins',
+        tags: ['High RAM', 'Memory Leak', 'Task Manager', 'Pagefile', 'Out of Memory'],
+        symptoms: 'Memory usage sits at 85%–98% even with few tabs open, causing browser tabs to reload or apps to crash with Out of Memory.',
+        causes: 'Memory leak in browser/background agent, overly small virtual memory pagefile, or insufficient physical RAM capacity.',
+        steps: [
+          {
+            tier: 1,
+            title: 'Close Unused Browser Tabs & Restart Memory-Heavy Apps',
+            beginnerPath: 'Close unneeded browser windows/tabs and restart applications that have been open for days.',
+            detail: 'Frees accumulated heap allocations immediately.'
+          },
+          {
+            tier: 2,
+            title: 'Sort Top RAM Consumers in Task Manager & Check Commit Charge',
+            beginnerPath: 'Press Ctrl + Shift + Esc -> Performance tab -> Memory -> Check "In use" vs "Committed" (e.g., 14.2/18.0 GB). Switch to Processes tab and sort by Memory.',
+            detail: 'Identifies exact processes leaking memory over time.',
+            cmd: 'systeminfo | findstr /i "Total Physical Memory"',
+            cmdExplain: 'Displays total installed physical RAM available to Windows.'
+          },
+          {
+            tier: 3,
+            title: 'Configure System-Managed Pagefile & Plan RAM Upgrade',
+            beginnerPath: 'Open `sysdm.cpl` -> Advanced -> Performance Settings -> Advanced -> Virtual memory -> Change -> Select "Automatically manage paging file size for all drives".',
+            detail: 'If sustained working set exceeds 8 GB on office workloads, upgrade to 16 GB or 32 GB matched DDR4/DDR5 RAM.'
+          }
+        ]
+      },
+
+      // -------------------- NETWORK: VPN, LAN, WI-FI, VLAN (10 SOPs) --------------------
+      {
+        id: 'net-1',
+        title: '17. Corporate VPN Connects But Cannot Reach Internal Servers / Shared Drives',
+        category: 'Network',
+        severity: 'High',
+        estTime: '15–30 mins',
+        tags: ['VPN', 'SSL VPN', 'IPsec', 'Split Tunnel', 'Routes', 'DNS'],
+        symptoms: 'VPN client shows "Connected", but internal intranet sites, RDP hosts, or `\\\\fileserver` paths time out.',
+        causes: 'Missing pushed internal subnet routes, local home router using the same 192.168.1.0/24 subnet as corporate LAN, or split-tunnel DNS failure.',
+        steps: [
+          {
+            tier: 1,
+            title: 'Reconnect VPN & Test Reaching Server by IP Address First',
+            beginnerPath: 'Disconnect VPN -> Wait 5 seconds -> Reconnect VPN -> Open CMD and run `ping <INTERNAL_SERVER_IP>` before testing the server name.',
+            detail: 'If IP ping works but hostname fails, the issue is internal DNS resolution over VPN.'
+          },
+          {
+            tier: 2,
+            title: 'Inspect IPv4 Routing Table & Flush DNS Over VPN',
+            beginnerPath: 'Open Command Prompt as Administrator -> Paste the command below to view active routes and flush DNS cache.',
+            detail: 'Verify corporate subnet prefixes appear with the VPN TAP/Wintun/WAN-Miniport interface gateway.',
+            cmd: 'route print -4 && ipconfig /flushdns',
+            cmdExplain: 'Displays the IPv4 routing table and flushes stale DNS entries.'
+          },
+          {
+            tier: 3,
+            title: 'Resolve Home vs. Corporate Subnet Overlap & VPN Gateway Policy',
+            beginnerPath: 'Check if the user\'s home Wi-Fi uses `192.168.1.x` while the office VPN also uses `192.168.1.x` (route collision).',
+            detail: 'Re-number overlapping home/branch subnets, adjust VPN MTU/MSS clamping if TLS/HTTPS stalls, and verify firewall security policies.'
           }
         ]
       },
       {
         id: 'net-2',
-        title: '15. VPN Keeps Disconnecting or Fails with IKEv2 / SSL Certificate Error',
-        category: 'Network',
-        severity: 'Medium',
-        estTime: '15–25 mins',
-        tags: ['VPN Disconnect', 'IKEv2', 'TLS', 'Clock Sync', 'UDP 500', 'Port 443'],
-        symptoms: 'VPN drops every few minutes on hotel/home Wi-Fi or rejects login with certificate/authentication failure.',
-        causes: 'PC system clock drifted >5 minutes (breaking TLS/IKEv2 certs), Wi-Fi adapter power-saving sleep, or firewall blocking UDP 500/4500.',
-        steps: [
-          {
-            tier: 1,
-            title: 'Sync Windows System Clock & Time Zone',
-            beginnerPath: 'Right-click the Clock on the bottom-right taskbar -> Click "Adjust date and time" -> Click "Sync now".',
-            detail: 'SSL/TLS and IPsec VPN certificates fail validation immediately if the PC clock is inaccurate.'
-          },
-          {
-            tier: 2,
-            title: 'Disable Wi-Fi Power Saving & Test VPN Port Reachability',
-            beginnerPath: 'Press Win + X -> Device Manager -> Network adapters -> Right-click Wi-Fi card -> Properties -> Power Management -> Uncheck "Allow the computer to turn off this device to save power".',
-            detail: 'Run PowerShell `Test-NetConnection` to verify TCP 443 reachability to the VPN gateway.',
-            cmd: 'w32tm /resync /force',
-            cmdExplain: 'Forces immediate Windows time synchronization with NTP servers.'
-          },
-          {
-            tier: 3,
-            title: 'Switch IPsec UDP (500/4500) to SSL/TLS TCP 443 Fallback & Check RADIUS',
-            beginnerPath: 'Configure VPN client profile to allow TLS/TCP 443 fallback when hotel/airport firewalls block UDP 500/4500.',
-            detail: 'Inspect firewall/VPN gateway logs for Phase 1/Phase 2 lifetime mismatches or RADIUS/MFA timeout.'
-          }
-        ]
-      },
-      {
-        id: 'net-3',
-        title: '16. VLAN Misconfiguration: Wrong IP Subnet or Can\'t Reach Internal Servers',
-        category: 'Network',
-        severity: 'High',
-        estTime: '20–45 mins',
-        tags: ['VLAN', '802.1Q', 'Trunk', 'Access Port', 'Native VLAN', 'Switch', 'DHCP Relay'],
-        symptoms: 'Workstation, printer, or IP phone receives an IP from the wrong VLAN (e.g., Guest subnet), gets 169.254.x.x, or cannot reach servers in another VLAN.',
-        causes: 'Switch access port assigned to wrong VLAN ID, uplink trunk missing `allowed vlan`, Native VLAN mismatch, or missing `ip helper-address`.',
-        steps: [
-          {
-            tier: 1,
-            title: 'Verify Wall Jack Label & Check PC IPv4 Subnet',
-            beginnerPath: 'Check the physical label sticker on the wall Ethernet jack (e.g., SW1-P14). On the PC, open CMD and run `ipconfig` to check the 3rd number of the IP address.',
-            detail: 'The 3rd octet (e.g., 10.10.20.x vs 10.10.99.x) immediately shows which VLAN the switch placed the device into.'
-          },
-          {
-            tier: 2,
-            title: 'Renew DHCP Lease & Verify Port/Switch VLAN Assignment',
-            beginnerPath: 'On the PC, open Admin CMD and run the command below to force a fresh DHCP request after port verification.',
-            detail: 'On the access switch, verify `switchport mode access` and `switchport access vlan <ID>`.',
-            cmd: 'ipconfig /release && ipconfig /renew && ipconfig | findstr /i "IPv4 Gateway"',
-            cmdExplain: 'Renews the DHCP IP lease and prints the active IPv4 address and VLAN Default Gateway.'
-          },
-          {
-            tier: 3,
-            title: 'Audit 802.1Q Trunk Allowed VLANs, Native VLAN & L3 SVI Helper-Address',
-            beginnerPath: 'SSH into the access and distribution switches -> Run `show interfaces trunk` and `show ip interface brief`.',
-            detail: 'Ensure the target VLAN ID is permitted across all uplink trunks, Native VLANs match on both sides, and the L3 SVI has `ip helper-address <DHCP_IP>` configured.'
-          }
-        ]
-      },
-      {
-        id: 'net-4',
-        title: '17. LAN Ethernet "Unidentified Network" / No Internet (169.254.x.x APIPA)',
+        title: '18. LAN Ethernet "Unidentified Network" / No Internet (169.254.x.x APIPA)',
         category: 'Network',
         severity: 'Medium',
         estTime: '15–25 mins',
@@ -1355,8 +1374,8 @@
         ]
       },
       {
-        id: 'net-5',
-        title: '18. Wi-Fi Connected, No Internet / Frequent Drops & Weak Signal',
+        id: 'net-3',
+        title: '19. Wi-Fi Connected, No Internet / Frequent Drops & Weak Signal',
         category: 'Network',
         severity: 'Low',
         estTime: '10–20 mins',
@@ -1387,8 +1406,40 @@
         ]
       },
       {
-        id: 'net-6',
-        title: '19. Websites Fail to Load ("DNS_PROBE_FINISHED_NXDOMAIN") or Shared Drive Denied',
+        id: 'net-4',
+        title: '20. VLAN Assignment / Inter-VLAN Routing / 802.1Q Trunk Mismatch',
+        category: 'Network',
+        severity: 'High',
+        estTime: '20–45 mins',
+        tags: ['VLAN', '802.1Q', 'Trunk', 'Access Port', 'Subnet', 'Gateway', 'Cisco'],
+        symptoms: 'Device gets an IP from the wrong VLAN subnet, cannot reach its default gateway, or switch trunk link fails to pass tagged VLAN traffic.',
+        causes: 'Switch port assigned to wrong access VLAN ID, Native VLAN mismatch on 802.1Q trunk, or missing allowed VLAN on trunk link.',
+        steps: [
+          {
+            tier: 1,
+            title: 'Verify Assigned IP Subnet & Default Gateway on Workstation',
+            beginnerPath: 'Open Command Prompt -> Type `ipconfig` and press Enter -> Compare your IPv4 Address and Default Gateway against the expected department/VLAN subnet.',
+            detail: 'Confirms whether the endpoint is receiving an IP from the intended VLAN DHCP pool.'
+          },
+          {
+            tier: 2,
+            title: 'Refresh DHCP Lease & Inspect Adapter VLAN Tagging Properties',
+            beginnerPath: 'Open CMD as Administrator -> Run `ipconfig /release && ipconfig /renew` -> Check `ncpa.cpl` -> NIC Properties -> Advanced to ensure no unintended manual VLAN ID is set on the host NIC.',
+            detail: 'Access ports should carry untagged traffic unless a VoIP phone + PC LLDP/Voice VLAN is configured.',
+            cmd: 'ipconfig /all | findstr /i "IPv4 Default Gateway DHCP Server"',
+            cmdExplain: 'Displays assigned IPv4 address, default gateway, and DHCP server IP.'
+          },
+          {
+            tier: 3,
+            title: 'Audit Switch Access VLAN, Trunk Allowed List & Native VLAN (802.1Q)',
+            beginnerPath: 'Log into managed switch CLI and inspect `show vlan brief`, `show interfaces trunk`, and `show ip interface brief`.',
+            detail: 'Ensure `switchport access vlan <ID>` matches the target VLAN, `switchport trunk allowed vlan` includes required VLANs, and Native VLAN matches on both ends of trunks.'
+          }
+        ]
+      },
+      {
+        id: 'net-5',
+        title: '21. Websites Fail to Load ("DNS_PROBE_FINISHED_NXDOMAIN") or Shared Drive Denied',
         category: 'Network',
         severity: 'Low',
         estTime: '10–20 mins',
@@ -1418,75 +1469,235 @@
           }
         ]
       },
-
-      // -------------------- PRINTERS & PERIPHERALS (5 SOPs) --------------------
       {
-        id: 'prt-1',
-        title: '20. Printer Shows "Offline" or Print Jobs Stuck in Queue (Spooler Reset)',
-        category: 'Printers',
+        id: 'net-6',
+        title: '22. Wi-Fi Captive Portal Login Page Not Appearing (Hotel / Guest Wi-Fi)',
+        category: 'Network',
         severity: 'Low',
         estTime: '5–15 mins',
-        tags: ['Printer Offline', 'Spooler', 'Print Queue', 'Stuck', 'Print'],
-        symptoms: 'Documents remain stuck at "Printing" or "Deleting" forever, or Windows displays the printer status as "Offline".',
-        causes: 'Corrupted print job wedged in C:\\Windows\\System32\\spool\\PRINTERS or "Use Printer Offline" toggled on.',
+        tags: ['Captive Portal', 'Guest Wi-Fi', 'Login Page', 'NCSI', 'DNS'],
+        symptoms: 'Connected to Guest or Hotel Wi-Fi, but no sign-in page pops up and websites fail to load.',
+        causes: 'Browser forcing HTTPS/DNS-over-HTTPS before captive portal redirects HTTP, or NCSI probe blocked.',
         steps: [
           {
             tier: 1,
-            title: 'Uncheck "Use Printer Offline" & Power-Cycle Printer',
-            beginnerPath: 'Press Win + R -> Type "control printers" -> Press Enter -> Right-click your printer -> "See what\'s printing" -> Click "Printer" menu -> Uncheck "Use Printer Offline" and "Pause Printing".',
-            detail: 'Also check that the printer has paper, no blinking red warning LED, and is powered on.'
+            title: 'Open Plain HTTP Trigger URL in Browser',
+            beginnerPath: 'Open Chrome or Edge -> Type http://neverssl.com or http://captive.apple.com in the address bar and press Enter.',
+            detail: 'Plain HTTP requests trigger router captive portal login redirects reliably.'
           },
           {
             tier: 2,
-            title: 'Purge Stuck Print Queue & Restart Print Spooler (One-Line Admin Fix)',
-            beginnerPath: 'Open Command Prompt as Administrator -> Copy and paste the command below -> Press Enter -> Print a Test Page.',
-            detail: 'Stops the Print Spooler service, wipes all jammed spool files, and restarts printing cleanly.',
-            cmd: 'net stop spooler && del /Q /F /S "%systemroot%\\System32\\spool\\PRINTERS\\*.*" && net start spooler',
-            cmdExplain: 'Stops the Print Spooler service, deletes stuck print queue files, and restarts the service.'
+            title: 'Renew IP & Temporarily Disable Private DNS / DoH During Portal Login',
+            beginnerPath: 'Open Command Prompt as Administrator -> Run `ipconfig /release && ipconfig /renew` -> Complete the captive portal sign-in page.',
+            detail: 'Ensures DHCP assigns a temporary captive-walled IP and DNS resolver.',
+            cmd: 'ipconfig /release && ipconfig /renew',
+            cmdExplain: 'Releases and renews the Wi-Fi DHCP lease so the captive portal redirect triggers cleanly.'
           },
           {
             tier: 3,
-            title: 'Clean Corrupt Printer Drivers via Print Management (`printmanagement.msc`)',
-            beginnerPath: 'Open `printmanagement.msc` (or `pnputil /enum-drivers`) -> Remove corrupted third-party printer driver packages and install clean Type-3/Type-4 OEM PCL6 drivers.',
-            detail: 'Prevents recurring spooler service crashes caused by buggy universal drivers.'
+            title: 'Check Walled-Garden Bypass ACLs & MAC Caching on Guest SSID',
+            beginnerPath: 'On the wireless gateway/controller, verify walled-garden hostnames for SSO/MFA providers are whitelisted pre-authentication.',
+            detail: 'Confirm MAC caching timeout and client session limits on the guest WLAN profile.'
+          }
+        ]
+      },
+      {
+        id: 'net-7',
+        title: '23. Slow Network Speeds / High Packet Loss or Duplex Mismatch',
+        category: 'Network',
+        severity: 'Medium',
+        estTime: '15–30 mins',
+        tags: ['Slow Internet', 'Packet Loss', 'Duplex', '100Mbps', 'Speedtest', 'Ping'],
+        symptoms: 'File transfers or internet speeds are sluggish (capped around 10–100 Mbps) or ping shows dropped packets / high jitter.',
+        causes: 'Ethernet link negotiated at 100Mbps Half-Duplex due to bad cable pair, background cloud sync saturating upload, or congested Wi-Fi.',
+        steps: [
+          {
+            tier: 1,
+            title: 'Pause Cloud Sync (OneDrive/Google Drive) & Run Speed Test',
+            beginnerPath: 'Right-click OneDrive or backup icons in the taskbar -> Click "Pause syncing" -> Test speed at fast.com or speedtest.net.',
+            detail: 'Saturated upstream bandwidth often makes downloads appear completely stalled.'
+          },
+          {
+            tier: 2,
+            title: 'Check Link Speed & Run Continuous Ping Diagnostic in CMD',
+            beginnerPath: 'Open Command Prompt as Administrator -> Run the ping command below to observe packet loss % and latency spikes.',
+            detail: 'Also check `ncpa.cpl` -> Double-click Ethernet adapter -> Verify "Speed" shows 1.0 Gbps (not 100.0 Mbps).',
+            cmd: 'ping -n 25 8.8.8.8 && netsh interface ipv4 show interfaces',
+            cmdExplain: 'Sends 25 test packets to measure packet loss/latency and lists active IPv4 network interfaces.'
+          },
+          {
+            tier: 3,
+            title: 'Inspect Switch Port CRC/Input Errors & Auto-Negotiation / Cabling',
+            beginnerPath: 'Check switch interface counters (`show interfaces Gi1/0/10`) for FCS/CRC errors, run-ts, or duplex mismatches.',
+            detail: 'Re-terminate or replace damaged Cat5e/Cat6 cabling causing CRC frame drops and link downshifts.'
+          }
+        ]
+      },
+      {
+        id: 'net-8',
+        title: '24. VPN Authentication Fails (Certificate Expired / EAP-TLS / Wrong Pre-Shared Key)',
+        category: 'Network',
+        severity: 'Medium',
+        estTime: '15–30 mins',
+        tags: ['VPN Auth', 'Certificate', 'Clock Skew', '802.1X', 'RADIUS'],
+        symptoms: 'VPN rejects login with authentication error, invalid machine/user certificate, or credential timeout.',
+        causes: 'System date/time drifted too far from VPN/RADIUS server, expired client/root certificate, or wrong MFA/password.',
+        steps: [
+          {
+            tier: 1,
+            title: 'Check Windows Date, Time & Time Zone Accuracy',
+            beginnerPath: 'Look at the clock on the bottom-right of your screen -> Right-click -> Adjust date/time -> Ensure "Set time automatically" and "Set time zone automatically" are ON.',
+            detail: 'TLS certificates and Kerberos/RADIUS tokens fail if the clock is off by more than a few minutes.'
+          },
+          {
+            tier: 2,
+            title: 'Inspect Local Machine Certificates & Force Time Sync',
+            beginnerPath: 'Open Command Prompt as Administrator -> Run `w32tm /resync` -> Press Win + R, type `certlm.msc`, and check Personal & Trusted Root Certification Authorities for expired certs.',
+            detail: 'Ensures machine/user certificates are present and not past their expiration date.',
+            cmd: 'w32tm /resync',
+            cmdExplain: 'Forces Windows Time service to synchronize immediately with a configured time source.'
+          },
+          {
+            tier: 3,
+            title: 'Renew PKI/Intune/ADCS Certificate & Check RADIUS/VPN Server Logs',
+            beginnerPath: 'Re-enroll the device/user certificate via Intune/SCEP or AD Certificate Services.',
+            detail: 'Inspect VPN gateway and NPS/RADIUS authentication logs for exact EAP/MS-CHAPv2/PSK rejection reason codes.'
+          }
+        ]
+      },
+      {
+        id: 'net-9',
+        title: '25. Static IP Conflict ("IP Address Conflict Detected") on LAN',
+        category: 'Network',
+        severity: 'Medium',
+        estTime: '10–20 mins',
+        tags: ['IP Conflict', 'ARP', 'DHCP Reservation', 'Static IP', 'LAN'],
+        symptoms: 'Windows pops up "There is an IP address conflict with another system on the network" and internet drops intermittently.',
+        causes: 'Two devices configured with the same static IP, or a static IP set inside the active DHCP dynamic pool range.',
+        steps: [
+          {
+            tier: 1,
+            title: 'Switch Adapter Back to Automatic DHCP (If Not Requiring Static IP)',
+            beginnerPath: 'Press Win + R -> Type `ncpa.cpl` -> Right-click Ethernet/Wi-Fi -> Properties -> Double-click "Internet Protocol Version 4 (TCP/IPv4)" -> Select "Obtain an IP address automatically".',
+            detail: 'Prevents workstations from accidentally camping on reserved or assigned IPs.'
+          },
+          {
+            tier: 2,
+            title: 'Query ARP Table & Renew DHCP Lease via Admin CMD',
+            beginnerPath: 'Open Command Prompt as Administrator -> Run the command below to inspect MAC-to-IP mappings and renew the lease.',
+            detail: 'Helps spot duplicate MAC/IP entries on the local broadcast segment.',
+            cmd: 'arp -a && ipconfig /release && ipconfig /renew',
+            cmdExplain: 'Displays the local ARP cache table and refreshes the DHCP IP assignment.'
+          },
+          {
+            tier: 3,
+            title: 'Exclude Static Range in DHCP Scope & Create Proper DHCP Reservation',
+            beginnerPath: 'On the DHCP server/firewall, add static/printers/servers to DHCP Exclusion Ranges or create MAC-based DHCP Reservations.',
+            detail: 'Use switch MAC table (`show mac address-table`) to locate and unplug or reconfigure the conflicting device.'
+          }
+        ]
+      },
+      {
+        id: 'net-10',
+        title: '26. Firewall Blocking Legitimate App, Game, or Internal Tool',
+        category: 'Network',
+        severity: 'Low',
+        estTime: '10–15 mins',
+        tags: ['Firewall', 'wf.msc', 'Blocked Port', 'Domain Profile', 'Public Network'],
+        symptoms: 'Specific software, printer discovery, or internal port fails to communicate while internet browsing works normally.',
+        causes: 'Network profile set to "Public" (strictest firewall rules) instead of Private/Domain, or Windows Defender Firewall blocking the executable/port.',
+        steps: [
+          {
+            tier: 1,
+            title: 'Check Network Profile (Private vs. Public) in Windows Settings',
+            beginnerPath: 'Press Win + I -> Network & internet -> Ethernet or Wi-Fi -> Ensure network profile type is set appropriately for your trusted network (Private/Domain vs Public).',
+            detail: 'Public networks block file/printer sharing and discovery protocols by default.'
+          },
+          {
+            tier: 2,
+            title: 'Allow App or Port in Windows Defender Firewall',
+            beginnerPath: 'Press Win + R -> Type `wf.msc` -> Press Enter -> Check Inbound Rules for the blocked app or port.',
+            detail: 'Test temporarily only if safe, then create a scoped rule for the specific app/port.',
+            cmd: 'wf.msc',
+            cmdExplain: 'Opens Windows Defender Firewall with Advanced Security.'
+          },
+          {
+            tier: 3,
+            title: 'Audit Endpoint EDR / Firewall Policy & Enable Firewall Drop Logging',
+            beginnerPath: 'Enable firewall dropped-packet logging (`pfirewall.log`) under `wf.msc` -> Properties -> Logging -> Log dropped packets = Yes.',
+            detail: 'Confirm whether blocks come from Windows Firewall, corporate EDR/MDM policy, or perimeter firewall ACLs.'
+          }
+        ]
+      },
+
+      // -------------------- PRINTERS & PERIPHERALS (7 SOPs) --------------------
+      {
+        id: 'prt-1',
+        title: '27. Printer Shows "Offline" or Print Jobs Stuck in Queue ("Deleting" / "Error")',
+        category: 'Printers',
+        severity: 'Medium',
+        estTime: '10–20 mins',
+        tags: ['Printer Offline', 'Print Spooler', 'Spool', 'Stuck Job', 'Printers'],
+        symptoms: 'Printer status displays "Offline" or "Error — Printing", and documents stay stuck in the print queue even after clicking Cancel.',
+        causes: 'Hung Windows Print Spooler (`spooler`) service or corrupted print job files stuck in `C:\\Windows\\System32\\spool\\PRINTERS`.',
+        steps: [
+          {
+            tier: 1,
+            title: 'Check Printer Power, Ready Light & Uncheck "Use Printer Offline"',
+            beginnerPath: 'Press Win + R -> Type `control printers` -> Press Enter -> Right-click your printer -> Click "See what\'s printing" -> Click "Printer" menu at top-left -> Make sure "Use Printer Offline" is UNCHECKED.',
+            detail: 'Verify the printer hardware display shows "Ready" with no paper/toner warning.'
+          },
+          {
+            tier: 2,
+            title: 'Restart Print Spooler & Clear Stuck Spool Files (Admin CMD)',
+            beginnerPath: 'Press Windows Key -> Type `cmd` -> Click "Run as administrator" -> Click Yes -> Paste the command below and press Enter.',
+            detail: 'Stops the print spooler, clears stuck `.shd`/`.spl` queue files, and restarts the spooler service.',
+            cmd: 'net stop spooler && del /Q /F %systemroot%\\System32\\spool\\PRINTERS\\*.* && net start spooler',
+            cmdExplain: 'Stops Print Spooler, deletes stuck print jobs in the spool folder, and starts Print Spooler again.'
+          },
+          {
+            tier: 3,
+            title: 'Assign Static IP / Standard TCP-IP Port & Reinstall OEM Driver',
+            beginnerPath: 'Print a Network Configuration page from the printer -> In Printer Properties -> Ports -> Add Standard TCP/IP Port using the printer\'s IP address.',
+            detail: 'Prevents dynamic DHCP IP changes from breaking network printer queues; install official manufacturer PCL6/PostScript driver.'
           }
         ]
       },
       {
         id: 'prt-2',
-        title: '21. Network / Wi-Fi Printer Not Found or Breaks After Router Reboot',
+        title: '28. Network / Wi-Fi Printer Not Found on PC ("Printer Driver Unavailable")',
         category: 'Printers',
         severity: 'Medium',
-        estTime: '15–20 mins',
-        tags: ['Wi-Fi Printer', 'TCP/IP Port', 'WSD', 'IP Address', 'Network Printer'],
-        symptoms: 'Windows cannot locate the wireless/network printer, or printing stops working every time the router restarts.',
-        causes: 'Windows auto-installed the printer using an unstable WSD port, and DHCP assigned the printer a new IP address.',
+        estTime: '15–25 mins',
+        tags: ['Network Printer', 'Wi-Fi Printer', 'TCP/IP Port', 'Printer Driver', 'WSD'],
+        symptoms: 'Windows cannot discover the Wi-Fi/LAN printer or fails with "Windows cannot connect to the printer" / driver installation error.',
+        causes: 'PC and printer on isolated subnets/VLANs without mDNS/WSD discovery, WSD port flakiness, or missing manufacturer driver.',
         steps: [
           {
             tier: 1,
-            title: 'Print Network Configuration Page from Printer Screen',
-            beginnerPath: 'On the printer\'s physical display/buttons, go to Settings -> Reports -> Print "Network Configuration Page" and note its IPv4 address (e.g., 192.168.1.140).',
-            detail: 'Verify the printer is connected to the exact same Wi-Fi network name (SSID) as your computer.'
+            title: 'Confirm Printer Is Joined to the Same Wi-Fi / LAN & Print Config Page',
+            beginnerPath: 'On the printer touchscreen/panel, open Wireless/Network settings -> Confirm it is connected to the right Wi-Fi network and print a "Network Status / Config" sheet showing its IP address.',
+            detail: 'Writes down the printer\'s exact IPv4 address (e.g., 192.168.1.50).'
           },
           {
             tier: 2,
-            title: 'Add Printer via Permanent Standard TCP/IP Port',
-            beginnerPath: 'Press Win + R -> Type "control printers" -> Click "Add a printer" -> "The printer that I want isn\'t listed" -> "Add a printer using an IP address or hostname" -> Select "TCP/IP Device" and enter the printer IP.',
-            detail: 'Replaces fragile WSD auto-discovery with a direct, reliable IP port.',
-            cmd: 'control printers',
-            cmdExplain: 'Opens Devices and Printers to configure a Standard TCP/IP printer port.'
+            title: 'Ping Printer IP & Add Standard TCP/IP Port Manually',
+            beginnerPath: 'Open CMD and run `ping <PRINTER_IP>`. Then open `control printers` -> Add a printer -> "The printer that I want isn\'t listed" -> "Add a printer using a TCP/IP address or hostname" -> Enter the printer IP.',
+            detail: 'Bypasses unreliable WSD auto-discovery and binds directly to the printer IP.',
+            cmd: 'printui.exe /s /t2',
+            cmdExplain: 'Opens Windows Print Server Properties to inspect installed print drivers and ports.'
           },
           {
             tier: 3,
-            title: 'Configure DHCP Reservation on Router / Windows DHCP Server',
-            beginnerPath: 'Log into your router or DHCP server and bind the printer\'s MAC address to a static DHCP IP reservation.',
-            detail: 'Guarantees the printer retains the exact same IP address permanently across reboots and power outages.'
+            title: 'Check Inter-VLAN Print ACLs, PrintNightmare/Driver Policy & Print Server',
+            beginnerPath: 'If workstation and printer sit in different VLANs, verify firewall/ACL rules allow printing ports (TCP 9100 Raw / 631 IPP / 445 SMB).',
+            detail: 'Deploy signed V3/V4 manufacturer print drivers via Print Server / MDM rather than untrusted unsigned INFs.'
           }
         ]
       },
       {
         id: 'prt-3',
-        title: '22. Printer Printing Blank Pages, Streaky Lines, or Garbled Symbols',
+        title: '29. Printer Printing Blank Pages, Streaky Lines, or Garbled Symbols',
         category: 'Printers',
         severity: 'Low',
         estTime: '15–20 mins',
@@ -1516,7 +1727,7 @@
       },
       {
         id: 'prt-4',
-        title: '23. Paper Jam Error With No Paper Stuck / Pickup Roller Slipping',
+        title: '30. Paper Jam Error With No Paper Stuck / Pickup Roller Slipping',
         category: 'Printers',
         severity: 'Low',
         estTime: '10–15 mins',
@@ -1546,7 +1757,7 @@
       },
       {
         id: 'prt-5',
-        title: '24. Missing Audio / Microphone Not Working on Headset, Speakers, or Zoom/Teams',
+        title: '31. Missing Audio / Microphone Not Working on Headset, Speakers, or Zoom/Teams',
         category: 'Printers',
         severity: 'Low',
         estTime: '10–15 mins',
@@ -1576,37 +1787,165 @@
           }
         ]
       },
-
-      // -------------------- SECURITY, AD & OTHER (4 SOPs) --------------------
       {
-        id: 'oth-4',
-        title: '28. Corrupt Windows User Profile ("We can\'t sign into your account" Temp Profile)',
-        category: 'Other',
-        severity: 'High',
-        estTime: '20–40 mins',
-        tags: ['Temp Profile', 'User Profile', 'Sign In', 'Registry', 'ProfileList'],
-        symptoms: 'User logs in and sees a blank default desktop with popup "We can\'t sign into your account" and files appear missing.',
-        causes: 'Windows loaded a temporary profile (`C:\\Users\\TEMP`) because `NTUSER.DAT` was locked during a previous restart or update.',
+        id: 'prt-6',
+        title: '32. Scanner Not Detected or "Scan to Email / Network Folder" Failing',
+        category: 'Printers',
+        severity: 'Medium',
+        estTime: '15–25 mins',
+        tags: ['Scanner', 'WIA', 'TWAIN', 'Scan to Folder', 'SMTP', 'MFP'],
+        symptoms: 'Windows Scan app says "Connect a scanner", or office MFP fails "Scan to SMB Folder" or "Scan to Email".',
+        causes: 'Windows Image Acquisition (WIA) service stopped, SMBv1/SMB signing mismatch on scan folder, or expired SMTP relay credentials.',
         steps: [
           {
             tier: 1,
-            title: 'DO NOT Save New Files on Desktop — Restart PC Cleanly Twice',
-            beginnerPath: 'Do NOT save documents onto the temporary desktop (they will be erased on sign-out!). Click Start -> Power -> Restart (not Shut down) twice.',
-            detail: 'Often releases the file lock on NTUSER.DAT and loads your real profile back automatically.'
+            title: 'Check Scanner Lid Closed & USB/Network Cable Connected',
+            beginnerPath: 'Ensure the scanner top lid is fully closed, power is on with no error code on the screen, and USB/Ethernet cable is seated firmly.',
+            detail: 'An open ADF/flatbed cover prevents scan carriage initialization.'
           },
           {
             tier: 2,
-            title: 'Verify Real User Folder Intact in C:\\Users & Run SFC',
-            beginnerPath: 'Open File Explorer -> C:\\Users -> Confirm your original username folder still contains your Desktop, Documents, and Downloads.',
-            detail: 'Reassures the user their data is safe while repairing system files.',
-            cmd: 'sfc /scannow',
-            cmdExplain: 'Scans and repairs corrupted user profile service files.'
+            title: 'Restart Windows Image Acquisition (stisvc) & Test WIA Scan',
+            beginnerPath: 'Open Command Prompt as Administrator -> Run the command below to restart the Windows scanning service.',
+            detail: 'Open Windows Fax and Scan or Windows Scan app and test a scan.',
+            cmd: 'net stop stisvc && net start stisvc',
+            cmdExplain: 'Restarts the Windows Image Acquisition (WIA) service used by desktop scanners.'
           },
           {
             tier: 3,
-            title: 'Repair ProfileList `.bak` SID Key in Registry Editor (`regedit`)',
-            beginnerPath: 'Log in as local Admin -> Open `regedit` -> Navigate to `HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\ProfileList` -> Find the SID ending in `.bak`, delete the duplicate temp SID without `.bak`, remove `.bak` from the original, and set `State` = `0`.',
-            detail: 'Restores the original user profile mapping cleanly upon next reboot.'
+            title: 'Verify MFP SMB Folder Permissions / SMTP Relay & Firmware',
+            beginnerPath: 'On the MFP web admin panel, verify Scan-to-SMB target path, credentials, and SMTP server/TLS settings.',
+            detail: 'Ensure the destination folder grants Read/Write permissions to the scan service account.'
+          }
+        ]
+      },
+      {
+        id: 'prt-7',
+        title: '33. Wireless Mouse / Keyboard Lagging, Double-Typing, or Not Pairing',
+        category: 'Printers',
+        severity: 'Low',
+        estTime: '10–15 mins',
+        tags: ['Mouse', 'Keyboard', 'Bluetooth', 'Dongle', 'Double Click', 'HID'],
+        symptoms: 'Cursor stutters/jumps, keys repeat or miss letters, or Bluetooth keyboard/mouse fails to pair.',
+        causes: 'Low batteries, USB 3.0 interference on nearby receiver dongle, or stale Bluetooth HID pairing cache.',
+        steps: [
+          {
+            tier: 1,
+            title: 'Replace Batteries & Move USB Receiver Away from USB 3.0 Ports',
+            beginnerPath: 'Install fresh alkaline/lithium batteries and move the wireless USB dongle to a front/top USB 2.0 port or a short USB extension cable away from USB 3.0 cables.',
+            detail: 'USB 3.0 data signals (2.4–5GHz harmonics) can interfere with 2.4GHz wireless receivers.'
+          },
+          {
+            tier: 2,
+            title: 'Remove & Re-Pair Bluetooth Device or Reset Filter Keys',
+            beginnerPath: 'Press Win + I -> Bluetooth & devices -> Click "..." next to the device -> Remove device -> Put device into pairing mode -> Add device.',
+            detail: 'Also check `access.cpl` -> Keyboard to ensure Filter Keys is not delaying keystrokes.',
+            cmd: 'control bthprops.cpl',
+            cmdExplain: 'Opens classic Bluetooth Devices settings to manage paired peripherals.'
+          },
+          {
+            tier: 3,
+            title: 'Test on Known-Good PC to Rule Out Switch Bounce / Hardware Failure',
+            beginnerPath: 'Test the mouse or keyboard on another computer to check if double-clicking or dead keys follow the hardware.',
+            detail: 'If double-clicking or key chatter follows the peripheral across PCs, replace the hardware unit.'
+          }
+        ]
+      },
+
+      // -------------------- SECURITY, AD & OTHER (3 SOPs) --------------------
+      {
+        id: 'oth-1',
+        title: '34. Suspected Malware, Phishing Link, or Ransomware / Pop-Up Alert',
+        category: 'Other',
+        severity: 'High',
+        estTime: '20–60 mins',
+        tags: ['Malware', 'Virus', 'Phishing', 'Security', 'Defender', 'Isolation'],
+        symptoms: 'Unexpected browser pop-ups, unauthorized remote sessions, high CPU/network spikes from unknown .exe, or suspicious script execution.',
+        causes: 'Malicious email attachment/link, trojanized installer, or compromised account credentials.',
+        steps: [
+          {
+            tier: 1,
+            title: 'Disconnect Network Immediately (Unplug LAN & Turn Off Wi-Fi / Airplane Mode)',
+            beginnerPath: 'Turn on Airplane Mode or unplug the Ethernet cable immediately so malware cannot spread across the network or exfiltrate data.',
+            detail: 'Containment is the #1 priority during a suspected security incident.'
+          },
+          {
+            tier: 2,
+            title: 'Run Windows Defender Scan & Update Threat Definitions',
+            beginnerPath: 'Open Command Prompt as Administrator -> Run the command below to trigger a Windows Defender signature update and quick scan.',
+            detail: 'Also open Windows Security -> Virus & threat protection -> Scan options -> Microsoft Defender Offline scan.',
+            cmd: 'MpCmdRun.exe -SignatureUpdate && MpCmdRun.exe -Scan -ScanType 1',
+            cmdExplain: 'Updates Windows Defender threat definitions and runs a command-line malware scan.'
+          },
+          {
+            tier: 3,
+            title: 'Escalate to Security/IR, Revoke Sessions & Re-Image If Compromised',
+            beginnerPath: 'Notify IT Security/Engineering immediately, reset compromised passwords from a clean device, and revoke active tokens/sessions.',
+            detail: 'For confirmed persistent malware or ransomware indicators, wipe and re-image from trusted gold media rather than trusting partial cleanup.'
+          }
+        ]
+      },
+      {
+        id: 'oth-2',
+        title: '35. Active Directory Account Lockout or Domain Trust / Sign-In Failure',
+        category: 'Other',
+        severity: 'High',
+        estTime: '15–30 mins',
+        tags: ['Active Directory', 'Account Lockout', 'Domain', 'Kerberos', 'Credential Manager'],
+        symptoms: 'User gets "The referenced account is currently locked out" or "The trust relationship between this workstation and the primary domain failed".',
+        causes: 'Old saved password in Credential Manager, phone/mail app, or mapped drive repeatedly retrying bad credentials.',
+        steps: [
+          {
+            tier: 1,
+            title: 'Lock PC & Sign Out of Stale Saved Logins on Phone/Tablet/Laptops',
+            beginnerPath: 'Ensure you are not typing your old password on a phone email app, Wi-Fi tablet, or shared PC while an admin unlocks your account.',
+            detail: 'A single device retrying an old password every few minutes will immediately re-lock the account.'
+          },
+          {
+            tier: 2,
+            title: 'Clear Stale Windows Credentials & Force Group Policy Refresh',
+            beginnerPath: 'Press Win + R -> Type "control keymgr.dll" -> Press Enter -> Remove outdated domain/network credentials -> Run the command below in Admin CMD.',
+            detail: 'Refreshes machine policy and checks domain logon status.',
+            cmd: 'gpupdate /force',
+            cmdExplain: 'Forces an immediate refresh of Windows Group Policy settings.'
+          },
+          {
+            tier: 3,
+            title: 'Unlock in ADUC, Trace Lockout Source Event ID 4740 & Reset Computer Trust',
+            beginnerPath: 'In Active Directory Users and Computers (ADUC), unlock the user account and check Domain Controller Security logs for Event ID 4740 (Caller Computer Name).',
+            detail: 'For broken workstation trust, rejoin or run `Test-ComputerSecureChannel -Repair -Credential (Get-Credential)` in Admin PowerShell.'
+          }
+        ]
+      },
+      {
+        id: 'oth-3',
+        title: '36. BitLocker Recovery Key Prompt Appearing on Boot',
+        category: 'Other',
+        severity: 'High',
+        estTime: '10–30 mins',
+        tags: ['BitLocker', 'Recovery Key', 'TPM', 'Encryption', 'Boot'],
+        symptoms: 'PC boots to a blue BitLocker screen asking for a 48-digit Recovery Key instead of loading Windows.',
+        causes: 'BIOS/UEFI update, firmware TPM reset, boot order change, or hardware component swap invalidating PCR measurements.',
+        steps: [
+          {
+            tier: 1,
+            title: 'Look Up 48-Digit BitLocker Key in Work/School or Microsoft Account',
+            beginnerPath: 'On another device or phone, sign in to account.microsoft.com/devices/recoverykey or your company device portal/Intune/AD using your account.',
+            detail: 'Enter the matching 48-digit key shown for your device Key ID on the blue screen.'
+          },
+          {
+            tier: 2,
+            title: 'Check BitLocker Status & Protectors Once Logged Into Windows',
+            beginnerPath: 'Once booted into Windows, open Command Prompt as Administrator and run the command below to verify BitLocker protection state.',
+            detail: 'Suspend BitLocker temporarily before applying future BIOS/firmware updates.',
+            cmd: 'manage-bde -status C:',
+            cmdExplain: 'Displays BitLocker encryption status, protection state, and key protectors on drive C:.'
+          },
+          {
+            tier: 3,
+            title: 'Verify TPM 2.0 Enabled in BIOS & Re-Enable / Back Up Key Protectors',
+            beginnerPath: 'If TPM was disabled after a BIOS reset, enter BIOS -> Security/TPM -> Enable TPM 2.0 (PTT / fTPM) -> Save & reboot.',
+            detail: 'Confirm the 48-digit recovery key is backed up to Entra ID / AD / MDM and resume BitLocker protection.'
           }
         ]
       }
@@ -1615,9 +1954,9 @@
     // =========================================================================
     // 3. APPLICATION STATE, SEARCH INDEX & INITIALIZATION
     // =========================================================================
-    const STORAGE_KEY = 'jsupport_tiered_sops_v1';
+    const STORAGE_KEY = 'jsupport_tiered_sops_v2';
     let sops = [];
-    let searchIndexMap = new Map(); // Pre-lowercased search strings for zero-lag filtering
+    let searchIndexMap = new Map();
     let currentCategory = 'ALL';
     let currentSeverity = 'ALL';
     let currentTier = 'ALL';
@@ -1625,7 +1964,7 @@
     let searchDebounceTimer = null;
     let beginnerMode = true;
     let activeSopId = null;
-    let checkedSteps = {}; // { "sopId-stepIdx": true }
+    let checkedSteps = {};
 
     function rebuildSearchIndex() {
       searchIndexMap.clear();
@@ -1811,7 +2150,6 @@
             </div>
 
             <div class="space-y-2.5 pt-2 border-t border-zinc-800/80">
-              <!-- Tier Breakdown Pills -->
               <div class="flex items-center gap-1.5 flex-wrap text-[10px] font-mono font-bold">
                 <span class="px-2 py-0.5 rounded bg-emerald-950/70 text-emerald-400 border border-emerald-800/60">L1: ${l1Count}</span>
                 <span class="px-2 py-0.5 rounded bg-amber-950/70 text-amber-400 border border-amber-800/60">L2: ${l2Count}</span>
@@ -1958,7 +2296,6 @@
 
       container.innerHTML = `
         <div class="space-y-4">
-          <!-- Header -->
           <div class="flex items-start justify-between gap-3 border-b border-zinc-800 pb-4">
             <div class="space-y-2">
               <div class="flex flex-wrap items-center gap-2">
@@ -1981,7 +2318,6 @@
             ` : ''}
           </div>
 
-          <!-- Symptoms & Causes -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
             <div class="bg-[#121218] border border-zinc-800 rounded-xl p-3.5">
               <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-red-400 block mb-1">Symptoms</span>
@@ -1993,7 +2329,6 @@
             </div>
           </div>
 
-          <!-- Quick Side-by-Side Helper Strip -->
           <div class="bg-zinc-900/80 border border-zinc-800 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-red-500"></span>
@@ -2014,12 +2349,10 @@
             </div>
           </div>
 
-          <!-- Level 1 / Level 2 / Level 3 Step Sectors -->
           <div class="space-y-4">
             ${tiersHtml}
           </div>
 
-          <!-- Automated IT Ticket Worklog Generator -->
           <div class="bg-[#101016] border border-zinc-800 rounded-2xl p-4 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
@@ -2253,7 +2586,7 @@
       sops = [...DEFAULT_SOPS];
       rebuildSearchIndex();
       renderAll();
-      showToast('Restored default 28 tiered SOPs');
+      showToast('Restored default 36 tiered SOPs');
     }
 
     function copyCommand(text, customMsg) {
