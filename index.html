@@ -48,6 +48,10 @@
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     html, body {
       width: 100%;
       min-height: 100dvh;
@@ -58,6 +62,11 @@
       font-family: 'Inter', system-ui, sans-serif;
       overflow-x: hidden;
       -webkit-tap-highlight-color: transparent;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, a, input, select, textarea, label, [role="button"] {
+      touch-action: manipulation;
     }
 
     /* Full-Viewport Fluid Container (Maximizes 1920x1080, Ultrawide, Tablet & Mobile) */
@@ -74,6 +83,7 @@
       grid-template-columns: repeat(auto-fill, minmax(min(100%, 355px), 1fr));
       gap: clamp(0.75rem, 1.1vw, 1.25rem);
       align-items: stretch;
+      contain: layout style;
     }
 
     /* Custom Scrollbars */
@@ -92,6 +102,12 @@
       background: #dc2626;
     }
 
+    .scroll-smooth-pane {
+      scroll-behavior: smooth;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+    }
+
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -104,13 +120,17 @@
       box-shadow: 0 0 28px -6px rgba(220, 38, 38, 0.38);
     }
 
+    /* GPU-composited hover transition (transform + opacity + border-color only) */
     .card-hover {
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.16s ease, opacity 0.16s ease;
     }
     .card-hover:hover {
-      transform: translateY(-2px);
+      transform: translate3d(0, -2px, 0);
       border-color: rgba(220, 38, 38, 0.65);
-      box-shadow: 0 12px 28px -12px rgba(220, 38, 38, 0.28);
+    }
+    .card-hover:active {
+      transform: translate3d(0, 0, 0);
     }
 
     /* Tier Left-Border Accents */
@@ -119,10 +139,11 @@
     .tier-border-3 { border-left: 3px solid #ef4444; }
 
     /* ===================================================================== */
-    /* SIDE-BY-SIDE DUAL-DOCK SLIDE-OVER SYSTEM (LEFT DRAWER + RIGHT SHIFT)  */
+    /* SIDE-BY-SIDE DUAL-DOCK SLIDE-OVER SYSTEM (GPU TRANSFORM SHIFT)       */
     /* ===================================================================== */
     #appShell {
-      transition: margin-left 0.32s cubic-bezier(0.22, 1, 0.36, 1), width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease;
       width: 100%;
     }
 
@@ -134,23 +155,30 @@
       z-index: 60;
       width: 100%;
       max-width: 100vw;
-      transform: translateX(-105%);
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate3d(-100%, 0, 0);
+      opacity: 0;
+      visibility: hidden;
+      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.18s ease, visibility 0s linear 0.2s;
     }
 
     #leftSlideOver.is-open {
-      transform: translateX(0);
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+      visibility: visible;
+      will-change: transform, opacity;
+      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.18s ease, visibility 0s linear 0s;
     }
 
     #sopModal {
-      transition: background-color 0.28s ease, padding 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: background-color 0.18s ease;
     }
 
     #sopModalCard {
-      transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1), max-width 0.32s cubic-bezier(0.22, 1, 0.36, 1), margin 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.18s ease;
     }
 
-    /* On Tablet/Desktop (>=1024px), Left Slide-Over docks at 46% width and shifts Main App / SOP Modal to the Right 54%! */
+    /* On Desktop (>=1024px), Left Slide-Over docks at 46vw (max 860px) and shifts Main App & SOP Modal cleanly to the Right via GPU transform */
     @media (min-width: 1024px) {
       #leftSlideOver {
         width: 46vw;
@@ -158,8 +186,8 @@
       }
 
       body.left-drawer-open #appShell {
-        margin-left: min(46vw, 860px);
-        width: calc(100% - min(46vw, 860px));
+        transform: translate3d(min(46vw, 860px), 0, 0);
+        will-change: transform;
       }
 
       body.left-drawer-open #sopModal {
@@ -174,6 +202,17 @@
         max-width: 100%;
         margin-left: 0;
         margin-right: 0;
+        transform: translate3d(0, 0, 0);
+        will-change: transform;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html, .scroll-smooth-pane {
+        scroll-behavior: auto;
+      }
+      .card-hover, #appShell, #leftSlideOver, #sopModal, #sopModalCard {
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
@@ -222,7 +261,7 @@
     </div>
 
     <!-- Left Drawer Scrollable Body -->
-    <div id="leftDrawerBody" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3 text-xs"></div>
+    <div id="leftDrawerBody" class="scroll-smooth-pane flex-1 overflow-y-auto p-4 sm:p-5 space-y-3 text-xs"></div>
   </aside>
 
   <!-- ===================================================================== -->
@@ -260,19 +299,9 @@
           <!-- Beginner Mode Toggle -->
           <button id="toggleBeginnerBtn" onclick="toggleBeginnerMode()" title="Show/hide step-by-step Windows click paths"
             class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition flex items-center gap-1.5 bg-emerald-950/50 border-emerald-700/60 text-emerald-300 hover:bg-emerald-900/60">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
             <span>Beginner Guide: <strong id="beginnerModeLabel">ON</strong></span>
           </button>
-
-          <!-- Desktop Layout Switcher (Grid vs 1080p Split Workspace) -->
-          <div class="hidden xl:flex items-center bg-zinc-900 border border-zinc-800 rounded-lg p-0.5 text-xs">
-            <button id="viewGridBtn" onclick="setLayoutMode('grid')" class="px-2.5 py-1 rounded-md font-semibold bg-red-600 text-white transition">
-              Grid View
-            </button>
-            <button id="viewSplitBtn" onclick="setLayoutMode('split')" class="px-2.5 py-1 rounded-md font-semibold text-zinc-400 hover:text-white transition">
-              1080p Split View
-            </button>
-          </div>
 
           <!-- Left-Dock Helper Triggers -->
           <button onclick="openLeftSlideOver('admin-tools')"
@@ -419,6 +448,17 @@
               <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>Level 1 (Help Desk)</span>
               <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Level 2 (Admin CLI)</span>
               <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-500"></span>Level 3 (Engineering)</span>
+      <!-- FULL-WIDTH AUTO-SCALING SOP CARD GRID -->
+      <section id="workspaceContainer" class="flex-1 flex flex-col min-h-0">
+        <div id="sopListWrapper" class="w-full">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 px-0.5">
+            <p class="text-xs text-zinc-400">
+              Showing <strong id="visibleCount" class="text-white">0</strong> tiered troubleshooting runbooks
+            </p>
+            <div class="flex items-center gap-3 text-[11px] text-zinc-400">
+              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>Level 1 (Help Desk)</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Level 2 (Admin CLI)</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-500"></span>Level 3 (Engineering)</span>
             </div>
           </div>
 
@@ -433,17 +473,6 @@
             </button>
           </div>
         </div>
-
-        <!-- 1080P SPLIT WORKSPACE DETAIL PANE (Visible when 1080p Split View is active) -->
-        <aside id="splitDetailPane" class="hidden xl:flex flex-col w-[62%] bg-[#0c0c10] border border-zinc-800 rounded-2xl overflow-hidden sticky top-[76px] max-h-[calc(100dvh-96px)]">
-          <div id="splitDetailContent" class="flex-1 overflow-y-auto p-5">
-            <div class="h-full flex flex-col items-center justify-center text-center text-zinc-500 py-16">
-              <div class="w-12 h-12 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-red-500 mb-3">⚡</div>
-              <p class="text-sm font-bold text-zinc-300">Select any SOP card on the left</p>
-              <p class="text-xs text-zinc-500 max-w-md mt-1">View Level 1, Level 2, and Level 3 step-by-step procedures, copy admin CMD/PowerShell commands, and generate IT ticket notes side-by-side.</p>
-            </div>
-          </div>
-        </aside>
       </section>
     </main>
 
@@ -470,16 +499,16 @@
   <!-- ===================================================================== -->
   <!-- SOP DETAIL MODAL (SHIFTS TO RIGHT HALF WHEN LEFT HELPER DRAWER OPENS) -->
   <!-- ===================================================================== -->
-  <div id="sopModal" onclick="handleBackdropClick(event)" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+  <div id="sopModal" onclick="handleBackdropClick(event)" class="fixed inset-0 z-50 hidden bg-black/80 flex items-center justify-center p-2 sm:p-4">
     <div id="sopModalCard" class="bg-[#0c0c10] border border-zinc-800 rounded-2xl w-full max-w-5xl max-h-[94dvh] flex flex-col overflow-hidden shadow-2xl">
-      <div id="modalContent" class="flex-1 overflow-y-auto p-4 sm:p-6"></div>
+      <div id="modalContent" class="scroll-smooth-pane flex-1 overflow-y-auto p-4 sm:p-6"></div>
     </div>
   </div>
 
   <!-- ===================================================================== -->
   <!-- ADD CUSTOM TIERED SOP MODAL                                           -->
   <!-- ===================================================================== -->
-  <div id="addSopModal" onclick="if(event.target===this) closeAddSopModal()" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+  <div id="addSopModal" onclick="if(event.target===this) closeAddSopModal()" class="fixed inset-0 z-50 hidden bg-black/80 flex items-center justify-center p-2 sm:p-4">
     <div class="bg-[#0c0c10] border border-zinc-800 rounded-2xl w-full max-w-3xl max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl">
       <div class="p-4 sm:p-5 border-b border-zinc-800 flex items-center justify-between bg-[#101016]">
         <div>
@@ -488,7 +517,7 @@
         </div>
         <button onclick="closeAddSopModal()" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-red-600 text-xs font-bold text-white">Close [Esc]</button>
       </div>
-      <form onsubmit="saveCustomSop(event)" class="p-4 sm:p-6 overflow-y-auto space-y-4 text-xs">
+      <form onsubmit="saveCustomSop(event)" class="scroll-smooth-pane p-4 sm:p-6 overflow-y-auto space-y-4 text-xs">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div class="sm:col-span-2">
             <label class="block font-bold text-zinc-300 mb-1">Problem Title *</label>
@@ -1550,98 +1579,6 @@
 
       // -------------------- SECURITY, AD & OTHER (4 SOPs) --------------------
       {
-        id: 'oth-1',
-        title: '25. Suspected Malware, Ransomware, or Phishing Link Clicked (Containment)',
-        category: 'Other',
-        severity: 'High',
-        estTime: '20–60 mins',
-        tags: ['Malware', 'Ransomware', 'Phishing', 'Security', 'Virus', 'Defender'],
-        symptoms: 'Fake full-screen virus scareware popup, files encrypted with unknown extensions, rogue processes running, or credentials entered on a phishing site.',
-        causes: 'Malicious email attachment/link, fake browser notification, or trojanized software download.',
-        steps: [
-          {
-            tier: 1,
-            title: 'IMMEDIATE CONTAINMENT: Disconnect Network & Turn On Airplane Mode',
-            beginnerPath: 'Unplug the Ethernet cable immediately AND click the Wi-Fi icon on the taskbar -> Turn ON "Airplane mode". Do NOT shut down the PC if ransomware is suspected.',
-            detail: 'Stops lateral spread to network file shares and other workstations while preserving volatile RAM.'
-          },
-          {
-            tier: 2,
-            title: 'Reset Passwords from a Clean Phone & Run Defender Offline Scan',
-            beginnerPath: 'Using your mobile phone on cellular data, change your Microsoft 365 / Email password immediately. On the PC, open Windows Security -> Virus & threat protection -> Scan options -> "Microsoft Defender Offline scan".',
-            detail: 'Also kill browser scareware popups via Task Manager (`Ctrl + Shift + Esc`) and clear browser site notifications.'
-          },
-          {
-            tier: 3,
-            title: 'Revoke Entra ID / AD Sessions, Audit Persistence & Re-Image Endpoint',
-            beginnerPath: 'Admin: Open Entra ID / M365 Admin -> Revoke all refresh tokens -> Inspect Scheduled Tasks, Run keys, and EDR telemetry.',
-            detail: 'Wipe and re-image compromised endpoints from clean golden media before rejoining the corporate domain.'
-          }
-        ]
-      },
-      {
-        id: 'oth-2',
-        title: '26. Active Directory / Windows Domain Account Locked Out Repeatedly',
-        category: 'Other',
-        severity: 'Medium',
-        estTime: '15–25 mins',
-        tags: ['Active Directory', 'Account Locked', 'Password', 'Kerberos', 'Event 4740'],
-        symptoms: 'User sees "The referenced account is currently locked out" repeatedly within minutes of IT unlocking it.',
-        causes: 'Old password cached on mobile phone mail app, Windows Credential Manager, disconnected RDP session, or >5 min Kerberos clock skew.',
-        steps: [
-          {
-            tier: 1,
-            title: 'Update Password on Smartphone Mail/Teams Apps First',
-            beginnerPath: 'Open Outlook/Mail on your smartphone and enter your new password (or remove and re-add the work account).',
-            detail: 'Phones retry cached passwords every 60 seconds and immediately trip AD lockout thresholds.'
-          },
-          {
-            tier: 2,
-            title: 'Purge Windows Credential Manager & Sync Domain Clock',
-            beginnerPath: 'Press Windows Key -> Type "Credential Manager" -> Windows Credentials -> Remove saved domain/server entries. Then run `w32tm /resync /force` in Admin CMD.',
-            detail: 'Clears stale cached credentials and fixes Kerberos >5-minute clock drift.',
-            cmd: 'w32tm /resync /force && gpupdate /force',
-            cmdExplain: 'Synchronizes workstation clock with Domain Controller and refreshes Group Policy.'
-          },
-          {
-            tier: 3,
-            title: 'Trace Lockout Source via PDC Emulator Event ID 4740',
-            beginnerPath: 'Admin: On the PDC Emulator Domain Controller, open Event Viewer -> Security Log -> Filter Event ID `4740`.',
-            detail: 'Read "Caller Computer Name" in Event 4740 to pinpoint the exact server, scheduled task, or service holding old credentials.'
-          }
-        ]
-      },
-      {
-        id: 'oth-3',
-        title: '27. Microsoft 365 / Authenticator MFA Login Loop or Rejected 6-Digit Codes',
-        category: 'Other',
-        severity: 'Low',
-        estTime: '10–15 mins',
-        tags: ['MFA', '2FA', 'Authenticator', 'Login Loop', 'Microsoft 365', 'SSO'],
-        symptoms: 'Login page refreshes endlessly after MFA approval, or 6-digit Authenticator codes are rejected as invalid.',
-        causes: 'Corrupted SSO browser cookies, smartphone clock out of sync (TOTP drift), or user switched to a new phone.',
-        steps: [
-          {
-            tier: 1,
-            title: 'Test Incognito Window & Enable Automatic Time on Smartphone',
-            beginnerPath: 'Open an Incognito/Private browser window (Ctrl + Shift + N) and test signing in. On your phone, go to Settings -> Date & Time -> Turn ON "Set Automatically".',
-            detail: 'TOTP 6-digit codes depend on exact second synchronization with UTC time.'
-          },
-          {
-            tier: 2,
-            title: 'Clear Browser Site Cookies & Reconnect Work/School Account',
-            beginnerPath: 'Press Ctrl + Shift + Delete in Chrome/Edge -> Clear Cookies and Cached files (All time). Also check Windows Settings -> Accounts -> Access work or school.',
-            detail: 'Removes corrupted Entra ID / Okta session tokens.'
-          },
-          {
-            tier: 3,
-            title: 'Trigger MFA Re-Registration & Audit Conditional Access Policies',
-            beginnerPath: 'Admin: Open Entra ID Admin Center -> Users -> Authentication methods -> Click "Require re-register multifactor authentication".',
-            detail: 'Check Sign-in Logs for Conditional Access failures (e.g., unmanaged device or blocked country).'
-          }
-        ]
-      },
-      {
         id: 'oth-4',
         title: '28. Corrupt Windows User Profile ("We can\'t sign into your account" Temp Profile)',
         category: 'Other',
@@ -1676,43 +1613,70 @@
     ];
 
     // =========================================================================
-    // 3. APPLICATION STATE & INITIALIZATION
+    // 3. APPLICATION STATE, SEARCH INDEX & INITIALIZATION
     // =========================================================================
     const STORAGE_KEY = 'jsupport_tiered_sops_v1';
     let sops = [];
+    let searchIndexMap = new Map(); // Pre-lowercased search strings for zero-lag filtering
     let currentCategory = 'ALL';
     let currentSeverity = 'ALL';
     let currentTier = 'ALL';
     let searchQuery = '';
+    let searchDebounceTimer = null;
     let beginnerMode = true;
-    let layoutMode = 'grid'; // 'grid' or 'split'
     let activeSopId = null;
     let checkedSteps = {}; // { "sopId-stepIdx": true }
+
+    function rebuildSearchIndex() {
+      searchIndexMap.clear();
+      for (let i = 0; i < sops.length; i++) {
+        const sop = sops[i];
+        const parts = [
+          sop.title,
+          sop.category,
+          sop.severity,
+          sop.symptoms,
+          sop.causes,
+          ...(sop.tags || [])
+        ];
+        for (let j = 0; j < sop.steps.length; j++) {
+          const st = sop.steps[j];
+          parts.push(st.title, st.beginnerPath || '', st.detail || '', st.cmd || '', st.cmdExplain || '');
+        }
+        searchIndexMap.set(sop.id, parts.join(' ').toLowerCase());
+      }
+    }
 
     function init() {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         try {
-          sops = JSON.parse(saved);
+          const parsed = JSON.parse(saved);
+          sops = Array.isArray(parsed) && parsed.length > 0 ? parsed : [...DEFAULT_SOPS];
         } catch (e) {
           sops = [...DEFAULT_SOPS];
         }
       } else {
         sops = [...DEFAULT_SOPS];
       }
+      rebuildSearchIndex();
 
-      document.getElementById('searchInput').addEventListener('input', (e) => {
-        searchQuery = e.target.value.trim();
-        document.getElementById('clearSearchBtn').classList.toggle('hidden', !searchQuery);
-        renderAll();
+      const searchEl = document.getElementById('searchInput');
+      searchEl.addEventListener('input', (e) => {
+        const rawVal = e.target.value;
+        document.getElementById('clearSearchBtn').classList.toggle('hidden', rawVal.trim().length === 0);
+        clearTimeout(searchDebounceTimer);
+        searchDebounceTimer = setTimeout(() => {
+          searchQuery = rawVal.trim().toLowerCase();
+          requestAnimationFrame(renderAll);
+        }, 75);
       });
 
       document.addEventListener('keydown', (e) => {
         if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
           e.preventDefault();
-          document.getElementById('searchInput').focus();
+          searchEl.focus();
         } else if (e.key === 'Escape') {
-          // Close left slide-over drawer first if open, otherwise close modals
           const drawer = document.getElementById('leftSlideOver');
           if (drawer.classList.contains('is-open')) {
             closeLeftSlideOver();
@@ -1733,9 +1697,10 @@
     function openLeftSlideOver(sectionKey = 'admin-tools') {
       const section = LEFT_DRAWER_SECTIONS[sectionKey] || LEFT_DRAWER_SECTIONS['admin-tools'];
       document.getElementById('leftDrawerTitle').textContent = section.title;
-      document.getElementById('leftDrawerBody').innerHTML = section.html;
+      const bodyEl = document.getElementById('leftDrawerBody');
+      bodyEl.innerHTML = section.html;
+      bodyEl.scrollTop = 0;
 
-      // Update active drawer tab button styling
       document.querySelectorAll('.drawer-tab-btn').forEach(btn => {
         const isActive = btn.getAttribute('data-drawer-tab') === sectionKey;
         btn.className = isActive
@@ -1760,38 +1725,41 @@
     // 5. FILTERING, STATS & RENDERING
     // =========================================================================
     function getFilteredSops() {
+      const tierNum = currentTier !== 'ALL' ? parseInt(currentTier.replace('L', ''), 10) : null;
       return sops.filter(sop => {
         if (currentCategory !== 'ALL' && sop.category !== currentCategory) return false;
         if (currentSeverity !== 'ALL' && sop.severity !== currentSeverity) return false;
-        if (currentTier !== 'ALL') {
-          const tierNum = parseInt(currentTier.replace('L', ''), 10);
-          if (!sop.steps.some(st => st.tier === tierNum)) return false;
-        }
+        if (tierNum !== null && !sop.steps.some(st => st.tier === tierNum)) return false;
         if (searchQuery) {
-          const q = searchQuery.toLowerCase();
-          const haystack = [
-            sop.title,
-            sop.category,
-            sop.severity,
-            sop.symptoms,
-            sop.causes,
-            ...(sop.tags || []),
-            ...sop.steps.map(s => `${s.title} ${s.beginnerPath || ''} ${s.detail || ''} ${s.cmd || ''}`)
-          ].join(' ').toLowerCase();
-          if (!haystack.includes(q)) return false;
+          const indexed = searchIndexMap.get(sop.id) || '';
+          if (!indexed.includes(searchQuery)) return false;
         }
         return true;
       });
     }
 
     function updateTelemetryStats() {
+      let l1 = 0, l2 = 0, l3 = 0, low = 0, med = 0, high = 0;
+      for (let i = 0; i < sops.length; i++) {
+        const s = sops[i];
+        if (s.severity === 'Low') low++;
+        else if (s.severity === 'Medium') med++;
+        else if (s.severity === 'High') high++;
+
+        for (let j = 0; j < s.steps.length; j++) {
+          const t = s.steps[j].tier;
+          if (t === 1) l1++;
+          else if (t === 2) l2++;
+          else if (t === 3) l3++;
+        }
+      }
       document.getElementById('statTotal').textContent = sops.length;
-      document.getElementById('statL1').textContent = sops.reduce((acc, s) => acc + s.steps.filter(st => st.tier === 1).length, 0);
-      document.getElementById('statL2').textContent = sops.reduce((acc, s) => acc + s.steps.filter(st => st.tier === 2).length, 0);
-      document.getElementById('statL3').textContent = sops.reduce((acc, s) => acc + s.steps.filter(st => st.tier === 3).length, 0);
-      document.getElementById('statLow').textContent = sops.filter(s => s.severity === 'Low').length;
-      document.getElementById('statMed').textContent = sops.filter(s => s.severity === 'Medium').length;
-      document.getElementById('statHigh').textContent = sops.filter(s => s.severity === 'High').length;
+      document.getElementById('statL1').textContent = l1;
+      document.getElementById('statL2').textContent = l2;
+      document.getElementById('statL3').textContent = l3;
+      document.getElementById('statLow').textContent = low;
+      document.getElementById('statMed').textContent = med;
+      document.getElementById('statHigh').textContent = high;
     }
 
     function renderAll() {
@@ -1820,11 +1788,9 @@
             ? 'bg-orange-950/80 text-orange-400 border-orange-700/60'
             : 'bg-sky-950/80 text-sky-400 border-sky-700/60';
 
-        const isSelected = activeSopId === sop.id && layoutMode === 'split';
-
         return `
           <article onclick="selectSop('${sop.id}')"
-            class="card-hover cursor-pointer bg-[#0e0e13] border ${isSelected ? 'border-red-500 ring-1 ring-red-500' : 'border-zinc-800/90'} rounded-2xl p-4 flex flex-col justify-between gap-3">
+            class="card-hover cursor-pointer bg-[#0e0e13] border border-zinc-800/90 rounded-2xl p-4 flex flex-col justify-between gap-3">
             <div>
               <div class="flex items-center justify-between gap-2 mb-2.5">
                 <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-zinc-900 text-zinc-300 border border-zinc-700/80">
@@ -1863,10 +1829,6 @@
           </article>
         `;
       }).join('');
-
-      if (layoutMode === 'split' && activeSopId) {
-        renderSopDetail(activeSopId, document.getElementById('splitDetailContent'), false);
-      }
     }
 
     // =========================================================================
@@ -1874,14 +1836,11 @@
     // =========================================================================
     function selectSop(id) {
       activeSopId = id;
-      if (layoutMode === 'split' && window.innerWidth >= 1280) {
-        renderAll();
-        renderSopDetail(id, document.getElementById('splitDetailContent'), false);
-      } else {
-        const modal = document.getElementById('sopModal');
-        modal.classList.remove('hidden');
-        renderSopDetail(id, document.getElementById('modalContent'), true);
-      }
+      const modal = document.getElementById('sopModal');
+      const modalContent = document.getElementById('modalContent');
+      modal.classList.remove('hidden');
+      renderSopDetail(id, modalContent, true);
+      modalContent.scrollTop = 0;
     }
 
     function renderSopDetail(id, container, isModal) {
@@ -2067,7 +2026,7 @@
                 <h3 class="text-xs font-bold uppercase tracking-wider text-white">📋 Auto-Generated IT Ticket Worklog &amp; Escalation Note</h3>
                 <p class="text-[11px] text-zinc-400">Check steps above to automatically build your ServiceNow / Jira / Zendesk ticket note.</p>
               </div>
-              <div class="flex items-center gap-1.5">
+              <div class="flex items-center gap-1.5 flex-wrap">
                 <button onclick="copyTicketNote('${sop.id}', 'RESOLVED AT LEVEL 1')" class="px-2.5 py-1 rounded bg-emerald-700 hover:bg-emerald-600 text-white text-[11px] font-bold">Copy L1 Resolved</button>
                 <button onclick="copyTicketNote('${sop.id}', 'RESOLVED AT LEVEL 2')" class="px-2.5 py-1 rounded bg-amber-700 hover:bg-amber-600 text-white text-[11px] font-bold">Copy L2 Resolved</button>
                 <button onclick="copyTicketNote('${sop.id}', 'ESCALATED TO LEVEL 3')" class="px-2.5 py-1 rounded bg-red-600 hover:bg-red-500 text-white text-[11px] font-bold">Copy L3 Escalation</button>
@@ -2084,11 +2043,10 @@
       checkedSteps[key] = !checkedSteps[key];
       const sop = sops.find(s => s.id === sopId);
       if (sop) {
-        if (layoutMode === 'split' && window.innerWidth >= 1280) {
-          renderSopDetail(sopId, document.getElementById('splitDetailContent'), false);
-        } else {
-          renderSopDetail(sopId, document.getElementById('modalContent'), true);
-        }
+        const modalContent = document.getElementById('modalContent');
+        const prevScroll = modalContent.scrollTop;
+        renderSopDetail(sopId, modalContent, true);
+        modalContent.scrollTop = prevScroll;
       }
     }
 
@@ -2096,11 +2054,10 @@
       Object.keys(checkedSteps).forEach(k => {
         if (k.startsWith(`${sopId}-`)) delete checkedSteps[k];
       });
-      if (layoutMode === 'split' && window.innerWidth >= 1280) {
-        renderSopDetail(sopId, document.getElementById('splitDetailContent'), false);
-      } else {
-        renderSopDetail(sopId, document.getElementById('modalContent'), true);
-      }
+      const modalContent = document.getElementById('modalContent');
+      const prevScroll = modalContent.scrollTop;
+      renderSopDetail(sopId, modalContent, true);
+      modalContent.scrollTop = prevScroll;
       showToast('Checklist boxes reset');
     }
 
@@ -2128,7 +2085,7 @@
     }
 
     // =========================================================================
-    // 7. FILTER & LAYOUT CONTROLS
+    // 7. FILTER & MODAL CONTROLS
     // =========================================================================
     function setCategoryFilter(cat) {
       currentCategory = cat;
@@ -2138,7 +2095,7 @@
           ? 'cat-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-red-600 text-white whitespace-nowrap transition'
           : 'cat-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-red-500/50 whitespace-nowrap transition';
       });
-      renderAll();
+      requestAnimationFrame(renderAll);
     }
 
     function setSeverityFilter(sev) {
@@ -2149,7 +2106,7 @@
           ? 'sev-filter-btn px-2.5 py-1 rounded-md text-xs font-bold bg-red-600 text-white transition'
           : 'sev-filter-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-red-500/50 transition';
       });
-      renderAll();
+      requestAnimationFrame(renderAll);
     }
 
     function setTierFilter(tier) {
@@ -2160,14 +2117,15 @@
           ? 'tier-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-red-600 text-white transition'
           : 'tier-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-red-500/50 transition';
       });
-      renderAll();
+      requestAnimationFrame(renderAll);
     }
 
     function clearSearch() {
+      clearTimeout(searchDebounceTimer);
       searchQuery = '';
       document.getElementById('searchInput').value = '';
       document.getElementById('clearSearchBtn').classList.add('hidden');
-      renderAll();
+      requestAnimationFrame(renderAll);
     }
 
     function resetAllFilters() {
@@ -2187,41 +2145,16 @@
       btn.className = beginnerMode
         ? 'px-3 py-1.5 rounded-lg text-xs font-semibold border transition flex items-center gap-1.5 bg-emerald-950/50 border-emerald-700/60 text-emerald-300 hover:bg-emerald-900/60'
         : 'px-3 py-1.5 rounded-lg text-xs font-semibold border transition flex items-center gap-1.5 bg-zinc-900 border-zinc-700 text-zinc-400 hover:text-white';
-      if (activeSopId) {
-        if (layoutMode === 'split' && window.innerWidth >= 1280) {
-          renderSopDetail(activeSopId, document.getElementById('splitDetailContent'), false);
-        } else if (!document.getElementById('sopModal').classList.contains('hidden')) {
-          renderSopDetail(activeSopId, document.getElementById('modalContent'), true);
-        }
+      if (activeSopId && !document.getElementById('sopModal').classList.contains('hidden')) {
+        const modalContent = document.getElementById('modalContent');
+        const prevScroll = modalContent.scrollTop;
+        renderSopDetail(activeSopId, modalContent, true);
+        modalContent.scrollTop = prevScroll;
       }
       showToast(`Beginner Click-by-Click Guide: ${beginnerMode ? 'ON' : 'OFF'}`);
     }
 
-    function setLayoutMode(mode) {
-      layoutMode = mode;
-      const listWrapper = document.getElementById('sopListWrapper');
-      const splitPane = document.getElementById('splitDetailPane');
-      const gridBtn = document.getElementById('viewGridBtn');
-      const splitBtn = document.getElementById('viewSplitBtn');
-
-      if (mode === 'split') {
-        listWrapper.className = 'w-full xl:w-[38%] transition-all';
-        splitPane.classList.remove('hidden');
-        gridBtn.className = 'px-2.5 py-1 rounded-md font-semibold text-zinc-400 hover:text-white transition';
-        splitBtn.className = 'px-2.5 py-1 rounded-md font-semibold bg-red-600 text-white transition';
-        if (!activeSopId && sops.length > 0) activeSopId = sops[0].id;
-        closeSopModal();
-      } else {
-        listWrapper.className = 'w-full transition-all';
-        splitPane.classList.add('hidden');
-        gridBtn.className = 'px-2.5 py-1 rounded-md font-semibold bg-red-600 text-white transition';
-        splitBtn.className = 'px-2.5 py-1 rounded-md font-semibold text-zinc-400 hover:text-white transition';
-      }
-      renderAll();
-    }
-
     function handleBackdropClick(e) {
-      // Only close SOP modal if user clicks outside the modal card AND outside the left slide-over
       if (e.target === document.getElementById('sopModal')) {
         closeSopModal();
       }
@@ -2275,6 +2208,7 @@
       };
 
       sops.unshift(newSop);
+      rebuildSearchIndex();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(sops));
       e.target.reset();
       closeAddSopModal();
@@ -2302,6 +2236,7 @@
           const parsed = JSON.parse(e.target.result);
           if (Array.isArray(parsed) && parsed.length > 0) {
             sops = parsed;
+            rebuildSearchIndex();
             localStorage.setItem(STORAGE_KEY, JSON.stringify(sops));
             renderAll();
             showToast(`Imported ${sops.length} SOPs successfully!`);
@@ -2316,6 +2251,7 @@
     function resetCustomData() {
       localStorage.removeItem(STORAGE_KEY);
       sops = [...DEFAULT_SOPS];
+      rebuildSearchIndex();
       renderAll();
       showToast('Restored default 28 tiered SOPs');
     }
